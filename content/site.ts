@@ -1,0 +1,163 @@
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  platform: 'linkedin' | 'github' | 'instagram' | 'portfolio';
+  isTodo?: boolean;
+}
+
+export interface BuildInPublicPost {
+  id: string;
+  title: string;
+  caption: string;
+  tag: string;
+  image?: string;
+  href: string;
+}
+
+export const siteConfig = {
+  brandName: 'MDP Solutions',
+  ownerName: 'Mohammed Dilshad P',
+  location: 'Kerala, India',
+  tagline: 'Flutter apps and websites, built end to end.',
+  availability: 'Open to new projects',
+  responseTimeNote: 'I usually reply within 24 hours.',
+  resumePath: '/Mohammed_Dilshad_P.pdf',
+  externalPortfolioUrl: 'https://mohammeddilshad-p.vercel.app/',
+  externalPortfolioLabel: 'Resume / Portfolio',
+  copyright: '(c) 2026 MDP Solutions',
+
+  contact: {
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'dilshadgb750@gmail.com',
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919778353618',
+    whatsappPrefill:
+      "Hi Dilshad, I'd like to talk about a project.",
+  },
+
+  nav: [
+    { label: 'Work', href: '/work' },
+    { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+  ] satisfies NavItem[],
+
+  socials: [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/mhd-dilshad-p',
+      platform: 'linkedin',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/mhd-dilshad-p',
+      platform: 'github',
+    },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/',
+      platform: 'instagram',
+      isTodo: true,
+    },
+  ] satisfies SocialLink[],
+
+  hero: {
+    headline: 'Flutter apps and websites, built end to end.',
+    subline:
+      "I'm Mohammed Dilshad P, a Flutter developer from Kerala. I design, build and ship mobile apps, websites and admin dashboards for businesses and startups.",
+    primaryCta: 'Start a project',
+    secondaryCta: 'See my work',
+  },
+
+  about: {
+    headline: 'Building software that ships and holds up.',
+    intro:
+      "I'm Mohammed Dilshad P, a Flutter developer from Kerala. I build apps and websites from first idea to launch, and I run my own products too, so I know what it takes to ship and keep something alive. Trained at Zoople Technologies, I work with Flutter, Firebase and Supabase. If you have an idea or a problem to solve, tell me about it.",
+    training:
+      'Flutter Development Program and internship at Zoople Technologies, Kerala, 2025 to 2026',
+    skills: [
+      'Flutter',
+      'Dart',
+      'Firebase',
+      'Supabase',
+      'Google Maps API',
+      'State management (Provider, BLoC, Riverpod)',
+      'Clean architecture',
+      'REST and Realtime APIs',
+      'Next.js & TypeScript',
+    ],
+  },
+
+  techMarquee: [
+    'Flutter',
+    'Dart',
+    'Firebase',
+    'Supabase',
+    'Google Maps API',
+    'Provider',
+    'BLoC',
+    'Riverpod',
+    'Vercel',
+    'GitHub',
+    'Next.js',
+  ],
+
+  buildInPublic: {
+    heading: 'Follow the builds.',
+    description:
+      'Progress clips, architecture notes, and product milestones shared as I build.',
+    ctaLabel: 'Follow on Instagram',
+    posts: [
+      {
+        id: 'bip-1',
+        title: 'FuelDost v1 offline-first sync & guest mode',
+        caption: 'How guest users try the app without login, then sync to cloud later.',
+        tag: 'Flutter + Firebase',
+        href: '/work/fueldost',
+      },
+      {
+        id: 'bip-2',
+        title: 'Multi-surface order routing in Alizo',
+        caption: 'Keeping customer, store, and rider states aligned in real time.',
+        tag: 'Supabase Realtime',
+        href: '/work/alizo',
+      },
+      {
+        id: 'bip-3',
+        title: 'Designing Havlo for local Kerala providers',
+        caption: 'Zero-warehouse hyperlocal discovery across food, crafts, and daily gigs.',
+        tag: 'Product Design',
+        href: '/work/havlo',
+      },
+      {
+        id: 'bip-4',
+        title: 'Building mobile-first accounting for fresh trade',
+        caption: 'Fast daily vegetable weight entries and owner breakdowns in Vilavo.',
+        tag: 'Flutter Web',
+        href: '/work/vilavo',
+      },
+    ] satisfies BuildInPublicPost[],
+  },
+
+  footer: {
+    blurb:
+      'Mobile apps, websites, and admin dashboards designed and shipped by Mohammed Dilshad P in Kerala.',
+  },
+} as const;
+
+export function getWhatsAppUrl(customMessage?: string): string {
+  const number = siteConfig.contact.whatsappNumber.replace(/\D/g, '');
+  const text = encodeURIComponent(
+    customMessage ?? siteConfig.contact.whatsappPrefill
+  );
+  return `https://wa.me/${number}?text=${text}`;
+}
+
+export function getMailtoUrl(subject?: string): string {
+  const base = `mailto:${siteConfig.contact.email}`;
+  if (!subject) return base;
+  return `${base}?subject=${encodeURIComponent(subject)}`;
+}

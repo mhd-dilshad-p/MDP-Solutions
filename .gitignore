@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Env
+.env
+.env*.local
+
+# Testing & QA
+playwright-report/
+test-results/
+.qa-screenshots/
+
+# Raw source assets (kept local; masked/optimized exports live in public/)
+assets/
+
+# OS & Logs
+.DS_Store
+*.log
+npm-debug.log*
