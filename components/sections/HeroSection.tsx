@@ -1,15 +1,33 @@
 'use client';
 
+import Image from 'next/image';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   DesktopHeroDevices,
   MobileHeroPhone,
 } from '@/components/mockups/HeroDeviceMockups';
-import { MdpMonogramLottie } from '@/components/motion/LottiePlayer';
 import { MagneticWrap } from '@/components/motion/Primitives';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
 import { siteConfig } from '@/content/site';
+
+const heroCapabilities = [
+  {
+    title: 'Mobile',
+    detail: 'Android & iOS',
+    icon: '/icons/tech/flutter.png',
+  },
+  {
+    title: 'Web',
+    detail: 'Sites & Panels',
+    icon: '/icons/tech/html.png',
+  },
+  {
+    title: 'Backend',
+    detail: 'Firebase & Supabase',
+    icon: '/icons/tech/firebase.png',
+  },
+] as const;
 
 export function HeroSection() {
   return (
@@ -27,30 +45,7 @@ export function HeroSection() {
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
           {/* Left editorial intro (shared accessible H1 across mobile and desktop) */}
           <div className="md:col-span-5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-sage)] bg-[var(--mint)] px-3.5 py-1.5 text-xs font-semibold text-[var(--deep-green)] sm:text-sm">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[var(--emerald)]"
-                />
-                <span>{siteConfig.availability}</span>
-              </div>
-              <span
-                aria-hidden="true"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-sage)] bg-white px-2.5 py-1 shadow-xs"
-              >
-                <MdpMonogramLottie
-                  variant="dark-on-light"
-                  eager
-                  className="h-5 w-8"
-                />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--charcoal-muted)]">
-                  Studio
-                </span>
-              </span>
-            </div>
-
-            <h1 className="mt-5 font-display text-[clamp(2.15rem,4.6vw,3.75rem)] font-bold leading-[1.04] tracking-tight text-[var(--charcoal)]">
+            <h1 className="font-display text-[clamp(2.15rem,4.6vw,3.75rem)] font-bold leading-[1.04] tracking-tight text-[var(--charcoal)]">
               {siteConfig.hero.headline}
             </h1>
 
@@ -80,23 +75,41 @@ export function HeroSection() {
               </ButtonLink>
             </div>
 
-            <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-[var(--border-light)] pt-5 text-xs sm:gap-4 sm:text-sm">
-              <div>
-                <dt className="font-semibold text-[var(--charcoal)]">Mobile</dt>
-                <dd className="text-[var(--charcoal-muted)]">Android &amp; iOS</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-[var(--charcoal)]">Web</dt>
-                <dd className="text-[var(--charcoal-muted)]">Sites &amp; Panels</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-[var(--charcoal)]">Backend</dt>
-                <dd className="text-[var(--charcoal-muted)]">Firebase &amp; Supabase</dd>
-              </div>
-            </dl>
+            <ul
+              aria-label="Core capabilities"
+              className="mt-8 grid grid-cols-3 gap-3 border-t border-[var(--border-light)] pt-5 text-xs sm:gap-4 sm:text-sm"
+            >
+              {heroCapabilities.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-2.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-sage)] bg-white p-1.5 shadow-2xs"
+                  >
+                    <Image
+                      src={item.icon}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--charcoal)]">
+                      {item.title}
+                    </p>
+                    <p className="text-[var(--charcoal-muted)]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Mobile Hero Visual: Independent iPhone mockup */}
+          {/* Mobile Hero Visual: Floating iPhone mockup */}
           <div className="md:hidden">
             <MobileHeroPhone />
           </div>
