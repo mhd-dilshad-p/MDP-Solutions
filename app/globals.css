@@ -177,13 +177,62 @@ h4,
   animation: hero-icon-float 6s ease-in-out infinite;
 }
 
+@keyframes hero-stream-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes hero-stream-left {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-stream-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.hero-stream-right {
+  display: flex;
+  width: max-content;
+  animation: hero-stream-right 34s linear infinite;
+}
+
+.hero-stream-left {
+  display: flex;
+  width: max-content;
+  animation: hero-stream-left 36s linear infinite;
+}
+
+.hero-stream-down {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  animation: hero-stream-down 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
     flex-wrap: wrap;
     width: auto;
   }
-  .hero-icon-float {
+  .hero-icon-float,
+  .hero-stream-right,
+  .hero-stream-left,
+  .hero-stream-down {
     animation: none;
   }
   .link-wipe::after {

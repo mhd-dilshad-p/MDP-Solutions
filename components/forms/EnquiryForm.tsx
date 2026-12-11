@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import {
   AlertCircle,
   CheckCircle2,
   ChevronDown,
   Loader2,
   Mail,
-  MessageCircle,
   RotateCcw,
 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
@@ -187,7 +187,13 @@ export function EnquiryForm({
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={getWhatsAppUrl()} external variant="emerald">
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <Image
+                  src="/icons/social/whatsapp.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                />
                 Chat on WhatsApp
               </ButtonLink>
               <ActionButton
@@ -447,7 +453,13 @@ export function EnquiryForm({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-current px-3 py-1 text-xs font-semibold"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Image
+                    src="/icons/social/whatsapp.svg"
+                    alt=""
+                    width={14}
+                    height={14}
+                    className="h-3.5 w-3.5 shrink-0 rounded-[3px] object-contain"
+                  />
                   WhatsApp
                 </a>
                 <a

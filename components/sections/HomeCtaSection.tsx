@@ -1,7 +1,5 @@
 import Image from 'next/image';
-import { MessageCircle } from 'lucide-react';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
-import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
 import { getMailtoUrl, getWhatsAppUrl, siteConfig } from '@/content/site';
@@ -34,10 +32,12 @@ export function HomeCtaSection() {
                 variant="primary"
                 className="justify-center sm:justify-start"
               >
-                <LottiePlayer
-                  src="/animations/call.json"
-                  className="h-5 w-5 shrink-0"
-                  fallback={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                <Image
+                  src="/icons/social/whatsapp.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
                 />
                 Chat on WhatsApp
               </ButtonLink>

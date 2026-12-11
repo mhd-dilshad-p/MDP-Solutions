@@ -1,7 +1,8 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { getWhatsAppUrl } from '@/content/site';
@@ -90,7 +91,13 @@ export function StickyMobileBar() {
           variant="outline-light"
           className="flex-1 justify-center bg-[var(--mint)] px-3 py-2.5 text-sm font-medium"
         >
-          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <Image
+            src="/icons/social/whatsapp.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+          />
           <span>WhatsApp</span>
         </ButtonLink>
         <ButtonLink

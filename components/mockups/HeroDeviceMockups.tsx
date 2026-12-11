@@ -26,9 +26,9 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     name: 'FuelDost',
     desktopX: -148,
     desktopY: -86,
-    mobileX: -72,
-    mobileY: -136,
-    compactX: -48,
+    mobileX: -66,
+    mobileY: -138,
+    compactX: -45,
     compactY: -96,
     delay: 0,
   },
@@ -38,9 +38,9 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     desktopX: -4,
     desktopY: -112,
     mobileX: 0,
-    mobileY: -158,
+    mobileY: -166,
     compactX: 0,
-    compactY: -112,
+    compactY: -116,
     delay: 0.05,
   },
   {
@@ -48,32 +48,32 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     name: 'Alizo',
     desktopX: 146,
     desktopY: -86,
-    mobileX: 72,
-    mobileY: -136,
-    compactX: 48,
+    mobileX: 66,
+    mobileY: -138,
+    compactX: 45,
     compactY: -96,
     delay: 0.1,
   },
   {
-    src: '/projects/vilavo/logo.png',
-    name: 'Vilavo',
-    desktopX: 174,
+    src: '/projects/aquakair/logo.png',
+    name: 'Aqua Kair',
+    desktopX: -174,
     desktopY: 10,
-    mobileX: 74,
-    mobileY: 132,
-    compactX: 50,
-    compactY: 94,
+    mobileX: 0,
+    mobileY: -102,
+    compactX: 0,
+    compactY: -72,
     delay: 0.15,
   },
   {
-    src: '/projects/nadodi/logo.png',
-    name: 'Nadodi Travels',
-    desktopX: 136,
-    desktopY: 104,
+    src: '/projects/clenza/logo.png',
+    name: 'Clenza',
+    desktopX: 0,
+    desktopY: 120,
     mobileX: 0,
-    mobileY: 162,
+    mobileY: 104,
     compactX: 0,
-    compactY: 114,
+    compactY: 74,
     delay: 0.2,
   },
   {
@@ -81,32 +81,32 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     name: 'Adam Travels',
     desktopX: -136,
     desktopY: 104,
-    mobileX: -74,
-    mobileY: 132,
-    compactX: -50,
-    compactY: 94,
+    mobileX: -66,
+    mobileY: 138,
+    compactX: -45,
+    compactY: 96,
     delay: 0.25,
   },
   {
-    src: '/projects/aquakair/logo.png',
-    name: 'Aqua Kair',
-    desktopX: -174,
+    src: '/projects/vilavo/logo.png',
+    name: 'Vilavo',
+    desktopX: 174,
     desktopY: 10,
-    mobileX: -78,
-    mobileY: -6,
-    compactX: -52,
-    compactY: -4,
+    mobileX: 66,
+    mobileY: 138,
+    compactX: 45,
+    compactY: 96,
     delay: 0.3,
   },
   {
-    src: '/projects/clenza/logo.png',
-    name: 'Clenza',
-    desktopX: 0,
-    desktopY: 120,
-    mobileX: 78,
-    mobileY: -6,
-    compactX: 52,
-    compactY: -4,
+    src: '/projects/nadodi/logo.png',
+    name: 'Nadodi Travels',
+    desktopX: 136,
+    desktopY: 104,
+    mobileX: 0,
+    mobileY: 168,
+    compactX: 0,
+    compactY: 116,
     delay: 0.35,
   },
 ];
@@ -128,7 +128,7 @@ function SplashAppOrbitLayer({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+      className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
     >
       {APP_SPLASH_LOGOS.map((app) => {
         const tx =
@@ -165,19 +165,19 @@ function SplashAppOrbitLayer({
         return (
           <motion.div
             key={app.name}
-            initial={{ x: 0, y: 0, scale: 0.15, opacity: 0 }}
+            initial={{ x: 0, y: 0, scale: 0.12, opacity: 0 }}
             animate={{
               x: [0, tx, tx, 0, 0],
-              y: [0, ty, ty - 5, 0, 0],
-              scale: [0.15, 1.04, 1, 0.2, 0.15],
-              opacity: [0, 1, 1, 0, 0],
+              y: [0, ty, ty - 4, 0, 0],
+              scale: [0.12, 1.04, 1, 0.18, 0.12],
+              opacity: [0, 1, 1, 0.9, 0],
             }}
             transition={{
               duration: 6.4,
               repeat: Infinity,
               repeatDelay: 0.4,
               delay: app.delay,
-              times: [0, 0.14, 0.66, 0.82, 1],
+              times: [0, 0.15, 0.66, 0.81, 1],
               ease: [0.22, 1, 0.36, 1],
             }}
             className={`absolute flex items-center justify-center border border-[var(--border-sage)] bg-white ${pillClass}`}
@@ -198,7 +198,7 @@ function SplashAppOrbitLayer({
 
 /**
  * Pure white MacBook screen displaying a centered dark-green (#012F22) card
- * with the looping MDP monogram animation and Vi-splash-style app logos jumping out & back in.
+ * with the looping MDP monogram animation and Vi-splash-style app logos jumping out & back behind the card.
  */
 function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean | null }) {
   return (
@@ -206,7 +206,7 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-6 text-[var(--charcoal)] select-none"
     >
-      <div className="pointer-events-none absolute inset-0 z-20 scale-[0.68] lg:scale-100">
+      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.68] lg:scale-100">
         <SplashAppOrbitLayer mode="desktop" prefersReduced={prefersReduced} />
       </div>
 
@@ -227,7 +227,7 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
           />
         </div>
 
-        <p className="mt-2 rounded-full bg-white/95 px-2.5 py-0.5 font-display text-[11px] font-bold tracking-tight text-[var(--charcoal)] lg:mt-3 lg:text-[15px]">
+        <p className="mt-2 rounded-full bg-white px-2.5 py-0.5 font-display text-[11px] font-bold tracking-tight text-[var(--charcoal)] lg:mt-3 lg:text-[15px]">
           MDP Solutions
         </p>
       </div>
@@ -236,8 +236,8 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
 }
 
 /**
- * Pure white phone screen housing a centered dark-green (#012F22) card
- * with the looping MDP monogram animation and synchronized orbiting app logos.
+ * Pure white phone screen housing a wider centered dark-green (#012F22) card
+ * with the looping MDP monogram animation and 4-top / 4-bottom orbiting app logos receding behind the card.
  */
 function MdpWebsiteMobileScreen({
   compact = false,
@@ -259,7 +259,7 @@ function MdpWebsiteMobileScreen({
       <div className="relative z-10 flex w-full flex-col items-center">
         <div
           className={`relative flex aspect-square items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.36)] ring-1 ring-black/10 ${
-            compact ? 'w-[58%] rounded-2xl p-2.5' : 'w-[56%] rounded-[1.4rem] p-3.5'
+            compact ? 'w-[64%] rounded-2xl p-2.5' : 'w-[62%] rounded-[1.5rem] p-3.5'
           }`}
         >
           <div
@@ -273,13 +273,13 @@ function MdpWebsiteMobileScreen({
             variant="apple-icon"
             eager
             loop
-            className={compact ? 'relative z-10 h-10 w-16' : 'relative z-10 h-14 w-24'}
+            className={compact ? 'relative z-10 h-10 w-16' : 'relative z-10 h-16 w-24'}
           />
         </div>
 
         <p
-          className={`rounded-full bg-white/95 px-2 py-0.5 font-display font-bold tracking-tight text-[var(--charcoal)] ${
-            compact ? 'mt-1.5 text-[9px]' : 'mt-2.5 text-[11.5px]'
+          className={`rounded-full bg-white px-2 py-0.5 font-display font-bold tracking-tight text-[var(--charcoal)] ${
+            compact ? 'mt-1.5 text-[9px]' : 'mt-2 text-[11.5px]'
           }`}
         >
           MDP Solutions
@@ -386,7 +386,7 @@ export function MobileHeroPhone() {
         initial={prefersReduced ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-[206px] sm:w-[224px]"
+        className="relative z-10 w-[218px] sm:w-[236px]"
       >
         <IphoneProShell
           size="hero"

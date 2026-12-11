@@ -12,7 +12,6 @@ import {
   Layers,
   LayoutDashboard,
   Lock,
-  MessageCircle,
   Smartphone,
 } from 'lucide-react';
 import { MonogramMark } from '@/components/BrandMark';
@@ -754,7 +753,13 @@ export default async function CaseStudyPage({
                   variant="outline-dark"
                   className="w-full sm:w-auto"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <Image
+                    src="/icons/social/whatsapp.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                  />
                   WhatsApp
                 </ButtonLink>
               </div>

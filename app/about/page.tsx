@@ -6,7 +6,6 @@ import {
   Award,
   FileText,
   MapPin,
-  MessageCircle,
 } from 'lucide-react';
 import Image from 'next/image';
 import {
@@ -373,7 +372,13 @@ export default function AboutPage() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href={getWhatsAppUrl()} external variant="outline-dark">
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <Image
+                  src="/icons/social/whatsapp.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                />
                 WhatsApp
               </ButtonLink>
             </div>

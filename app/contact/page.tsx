@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ArrowUpRight, Clock, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Clock } from 'lucide-react';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ButtonLink } from '@/components/ui/Button';
@@ -81,9 +81,15 @@ export default async function ContactPage({
 
             <aside aria-label="Direct contact options" className="space-y-6 lg:col-span-5">
               <div className="rounded-3xl border border-[var(--border-sage)] bg-white p-6 shadow-xs sm:p-7">
-                <h2 className="font-display text-xl font-semibold text-[var(--charcoal)]">
-                  Prefer a direct message?
-                </h2>
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="font-display text-xl font-semibold text-[var(--charcoal)]">
+                    Prefer a direct message?
+                  </h2>
+                  <LottiePlayer
+                    src="/animations/call.json"
+                    className="h-8 w-8 shrink-0"
+                  />
+                </div>
                 <p className="mt-2 flex items-center gap-2 text-sm text-[var(--charcoal-muted)]">
                   <Clock className="h-4 w-4 shrink-0 text-[var(--emerald-accessible)]" aria-hidden="true" />
                   <span>{siteConfig.responseTimeNote}</span>
@@ -96,10 +102,12 @@ export default async function ContactPage({
                     variant="primary"
                     className="w-full justify-center"
                   >
-                    <LottiePlayer
-                      src="/animations/call.json"
-                      className="h-5 w-5 shrink-0"
-                      fallback={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                    <Image
+                      src="/icons/social/whatsapp.svg"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
                     />
                     Message on WhatsApp
                   </ButtonLink>

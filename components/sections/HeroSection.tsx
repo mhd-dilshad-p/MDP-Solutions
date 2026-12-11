@@ -29,152 +29,80 @@ const heroCapabilities = [
   },
 ] as const;
 
-type HeroAmbientIcon = {
-  src: string;
-  positionClass: string;
-  delay: string;
-  responsiveClass: string;
-  sizeClass?: string;
-};
+const heroFlowRowOne = [
+  '/icons/tech/flutter.png',
+  '/icons/tech/dart.png',
+  '/icons/tech/firebase.png',
+  '/icons/tech/supabase.png',
+  '/icons/tech/database.png',
+  '/icons/tech/nextjs.svg',
+  '/icons/tech/react.svg',
+] as const;
 
-/**
- * Surrounding ambient tech icons scattered organically across Hero negative spaces
- * (above/under MacBook, beside companion iPhone, and flanking open margins).
- * Strictly off text/buttons and behind hardware on z-0.
- */
-const heroSurroundingIcons: readonly HeroAmbientIcon[] = [
-  /* Wide outer edges & top open pockets */
-  {
-    src: '/icons/tech/flutter.png',
-    positionClass: 'left-4 top-8 xl:left-6 xl:top-10',
-    delay: '0s',
-    responsiveClass: 'hidden xl:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/dart.png',
-    positionClass: 'left-[39%] top-5',
-    delay: '0.7s',
-    responsiveClass: 'hidden lg:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/react.svg',
-    positionClass: 'right-[40%] top-12',
-    delay: '1.2s',
-    responsiveClass: 'hidden lg:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/nextjs.svg',
-    positionClass: 'right-[24%] top-4',
-    delay: '1.8s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/firebase.png',
-    positionClass: 'right-[5%] top-8 xl:right-[6%] xl:top-9',
-    delay: '0.4s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-11 w-11',
-  },
-  {
-    src: '/icons/tech/supabase.png',
-    positionClass: 'right-3 top-[46%]',
-    delay: '1.4s',
-    responsiveClass: 'hidden 2xl:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/figma.svg',
-    positionClass: 'left-4 top-[48%]',
-    delay: '2.1s',
-    responsiveClass: 'hidden 2xl:flex',
-    sizeClass: 'h-9 w-9',
-  },
+const heroFlowRowTwo = [
+  '/icons/tech/android.png',
+  '/icons/tech/apple-dark.svg',
+  '/icons/tech/nodejs.svg',
+  '/icons/tech/python.svg',
+  '/icons/tech/figma.svg',
+  '/icons/tech/vscode.png',
+  '/icons/tech/chrome.svg',
+] as const;
 
-  /* Spaces beside companion iPhone & left bottom gap */
-  {
-    src: '/icons/tech/android.png',
-    positionClass: 'left-6 bottom-6 xl:left-10 xl:bottom-8',
-    delay: '0.9s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/apple-dark.svg',
-    positionClass: 'right-[50%] top-[28%]',
-    delay: '1.6s',
-    responsiveClass: 'hidden xl:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/antigravity.png',
-    positionClass: 'right-[41%] bottom-16 xl:right-[42%] xl:bottom-20',
-    delay: '2.2s',
-    responsiveClass: 'hidden xl:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/nodejs.svg',
-    positionClass: 'left-[48%] bottom-6',
-    delay: '2.4s',
-    responsiveClass: 'hidden lg:flex',
-    sizeClass: 'h-10 w-10',
-  },
+const heroFlowRowThree = [
+  '/icons/tech/canva.svg',
+  '/icons/tech/vercel-dark.svg',
+  '/icons/tech/antigravity.png',
+  '/icons/tech/playstore.png',
+  '/icons/tech/google.png',
+  '/icons/tech/html.png',
+  '/icons/tech/github.png',
+] as const;
 
-  /* Blank area directly under the MacBook deck & bottom-right quadrant */
-  {
-    src: '/icons/tech/database.png',
-    positionClass: 'right-[33%] bottom-16 xl:right-[35%] xl:bottom-20',
-    delay: '0.5s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/python.svg',
-    positionClass: 'right-[23%] bottom-8',
-    delay: '1.1s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/vscode.png',
-    positionClass: 'right-[12%] bottom-16 xl:right-[13%] xl:bottom-20',
-    delay: '1.5s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-10 w-10',
-  },
-  {
-    src: '/icons/tech/chrome.svg',
-    positionClass: 'right-4 bottom-6 xl:right-8 xl:bottom-7',
-    delay: '1.9s',
-    responsiveClass: 'hidden md:flex',
-    sizeClass: 'h-11 w-11',
-  },
-  {
-    src: '/icons/tech/canva.svg',
-    positionClass: 'right-[3%] top-[32%]',
-    delay: '2.7s',
-    responsiveClass: 'hidden 2xl:flex',
-    sizeClass: 'h-9 w-9',
-  },
-  {
-    src: '/icons/tech/vercel-dark.svg',
-    positionClass: 'left-[22%] bottom-5',
-    delay: '0.8s',
-    responsiveClass: 'hidden xl:flex',
-    sizeClass: 'h-9 w-9',
-  },
-];
+const heroVerticalLeft = [
+  '/icons/tech/flutter.png',
+  '/icons/tech/dart.png',
+  '/icons/tech/android.png',
+  '/icons/tech/apple-dark.svg',
+  '/icons/tech/figma.svg',
+  '/icons/tech/vscode.png',
+] as const;
+
+const heroVerticalRight = [
+  '/icons/tech/firebase.png',
+  '/icons/tech/supabase.png',
+  '/icons/tech/database.png',
+  '/icons/tech/nextjs.svg',
+  '/icons/tech/nodejs.svg',
+  '/icons/tech/chrome.svg',
+] as const;
+
+function HeroIconPill({ src, compact = false }: { src: string; compact?: boolean }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center justify-center border border-[#CBE2D2] bg-white/90 shadow-[0_8px_18px_-12px_rgba(16,59,43,0.22)] ${
+        compact
+          ? 'h-7 w-7 rounded-xl p-1.5 2xl:h-9 2xl:w-9 2xl:rounded-2xl 2xl:p-2'
+          : 'h-9 w-9 rounded-2xl p-2'
+      }`}
+    >
+      <Image
+        src={src}
+        alt=""
+        width={20}
+        height={20}
+        className="h-full w-full object-contain"
+      />
+    </span>
+  );
+}
 
 export function HeroSection() {
   return (
     <section
       id="hero-section"
       data-band="ivory"
-      className="relative overflow-hidden bg-[var(--ivory)] pb-12 pt-6 text-[var(--charcoal)] sm:pb-16 sm:pt-10 lg:pb-24 lg:pt-16"
+      className="relative overflow-hidden bg-[var(--ivory)] pb-16 pt-6 text-[var(--charcoal)] sm:pb-20 sm:pt-10 lg:pb-28 lg:pt-16"
     >
       {/* Subtle top-right mint atmospheric glow */}
       <div
@@ -182,58 +110,77 @@ export function HeroSection() {
         className="pointer-events-none absolute right-0 top-0 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(234,248,239,0.95)_0%,transparent_70%)]"
       />
 
-      {/* Surrounding ambient tech stack icons — scattered cleanly across Hero negative space */}
+      {/* Flowing Hero background icon streams matching open perimeter & under-MacBook negative spaces */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
       >
-        {heroSurroundingIcons.map((item, idx) => (
-          <div
-            key={`${item.src}-${idx}`}
-            style={{ animationDelay: item.delay }}
-            className={`hero-icon-float absolute items-center justify-center rounded-2xl border border-[#C6DFCD] bg-white/90 p-2 opacity-75 shadow-[0_10px_22px_-12px_rgba(16,59,43,0.22)] ${item.sizeClass ?? 'h-10 w-10'} ${item.responsiveClass} ${item.positionClass}`}
-          >
-            <Image
-              src={item.src}
-              alt=""
-              width={24}
-              height={24}
-              className="h-full w-full object-contain"
-            />
+        {/* Left outer vertical stream (top -> bottom, strictly in outer margin outside text container) */}
+        <div className="absolute inset-y-4 left-1.5 hidden overflow-hidden opacity-65 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] xl:block 2xl:left-5">
+          <div className="hero-stream-down gap-6">
+            {[...heroVerticalLeft, ...heroVerticalLeft].map((src, idx) => (
+              <HeroIconPill key={`vl-${idx}`} src={src} compact />
+            ))}
           </div>
-        ))}
+        </div>
+
+        {/* Right outer vertical stream (top -> bottom, far outside MacBook hardware) */}
+        <div className="absolute inset-y-4 right-1.5 hidden overflow-hidden opacity-65 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] xl:block 2xl:right-5">
+          <div className="hero-stream-down gap-6">
+            {[...heroVerticalRight, ...heroVerticalRight].map((src, idx) => (
+              <HeroIconPill key={`vr-${idx}`} src={src} compact />
+            ))}
+          </div>
+        </div>
+
+        {/* Multi-lane horizontal alternating flow filling empty area directly below the MacBook deck */}
+        <div className="absolute bottom-14 right-[4%] hidden w-[42%] flex-col gap-2.5 overflow-hidden opacity-60 [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)] lg:flex">
+          <div className="hero-stream-right gap-4">
+            {[...heroFlowRowOne, ...heroFlowRowOne].map((src, idx) => (
+              <HeroIconPill key={`um1-${idx}`} src={src} />
+            ))}
+          </div>
+          <div className="hero-stream-left gap-4">
+            {[...heroFlowRowTwo, ...heroFlowRowTwo].map((src, idx) => (
+              <HeroIconPill key={`um2-${idx}`} src={src} />
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom continuous left -> right flow track across Hero lower margin */}
+        <div className="absolute inset-x-0 bottom-2.5 hidden overflow-hidden opacity-65 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] md:block">
+          <div className="hero-stream-right gap-6">
+            {[...heroFlowRowThree, ...heroFlowRowOne, ...heroFlowRowThree, ...heroFlowRowOne].map(
+              (src, idx) => (
+                <HeroIconPill key={`hb-${idx}`} src={src} />
+              )
+            )}
+          </div>
+        </div>
       </div>
 
       <Container className="relative z-10">
         <div className="grid items-center gap-7 md:grid-cols-12 md:gap-8 lg:gap-10">
-          {/* Mobile Hero Visual FIRST on mobile (< md), framed cleanly on both sides by tech icons */}
+          {/* Mobile Hero Visual FIRST on mobile (< md), flanked by subtle top->bottom vertical icon streams */}
           <div className="relative order-1 pb-1 pt-1 md:hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0 select-none"
+              className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
             >
-              {[
-                { src: '/icons/tech/flutter.png', cls: 'left-2 top-5', delay: '0s' },
-                { src: '/icons/tech/firebase.png', cls: 'right-2 top-7', delay: '0.7s' },
-                { src: '/icons/tech/dart.png', cls: 'left-1 top-1/2 -translate-y-1/2', delay: '1.1s' },
-                { src: '/icons/tech/react.svg', cls: 'right-1 top-[46%]', delay: '1.4s' },
-                { src: '/icons/tech/database.png', cls: 'left-3 bottom-6', delay: '1.8s' },
-                { src: '/icons/tech/nextjs.svg', cls: 'right-3 bottom-5', delay: '2.2s' },
-              ].map((badge) => (
-                <span
-                  key={badge.src}
-                  style={{ animationDelay: badge.delay }}
-                  className={`hero-icon-float absolute flex h-9 w-9 items-center justify-center rounded-xl border border-[#C6DFCD] bg-white/90 p-1.5 opacity-80 shadow-xs ${badge.cls}`}
-                >
-                  <Image
-                    src={badge.src}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="h-full w-full object-contain"
-                  />
-                </span>
-              ))}
+              <div className="absolute inset-y-4 left-2 overflow-hidden opacity-65 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]">
+                <div className="hero-stream-down gap-5">
+                  {[...heroVerticalLeft, ...heroVerticalLeft].map((src, idx) => (
+                    <HeroIconPill key={`mvl-${idx}`} src={src} />
+                  ))}
+                </div>
+              </div>
+              <div className="absolute inset-y-4 right-2 overflow-hidden opacity-65 [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_84%,transparent)]">
+                <div className="hero-stream-down gap-5">
+                  {[...heroVerticalRight, ...heroVerticalRight].map((src, idx) => (
+                    <HeroIconPill key={`mvr-${idx}`} src={src} />
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="relative z-10">
               <MobileHeroPhone />

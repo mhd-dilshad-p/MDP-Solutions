@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrandWordmark } from '@/components/BrandMark';
@@ -277,7 +278,13 @@ export function Header() {
               variant="outline-dark"
               className="w-full justify-center py-3.5 text-base"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <Image
+                src="/icons/social/whatsapp.svg"
+                alt=""
+                width={18}
+                height={18}
+                className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+              />
               Message on WhatsApp
             </ButtonLink>
             <p className="mt-2 text-center text-xs text-[var(--soft-sage)]">

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { BrandWordmark } from '@/components/BrandMark';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { Container } from '@/components/ui/Section';
@@ -103,9 +103,12 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="link-wipe inline-flex min-h-[36px] items-center gap-2 text-sm text-[var(--ivory)]"
                   >
-                    <MessageCircle
-                      className="h-3.5 w-3.5 shrink-0 text-[var(--mint)]"
-                      aria-hidden="true"
+                    <Image
+                      src="/icons/social/whatsapp.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
                     />
                     <span>WhatsApp</span>
                   </a>

@@ -3,7 +3,6 @@ import Image from 'next/image';
 import {
   ArrowUpRight,
   Check,
-  MessageCircle,
 } from 'lucide-react';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ProcessSection } from '@/components/sections/ProcessSection';
@@ -282,10 +281,12 @@ export default function ServicesPage() {
                 variant="outline-light"
                 className="bg-white"
               >
-                <LottiePlayer
-                  src="/animations/call.json"
-                  className="h-4 w-4 shrink-0"
-                  fallback={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                <Image
+                  src="/icons/social/whatsapp.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
                 />
                 WhatsApp
               </ButtonLink>
