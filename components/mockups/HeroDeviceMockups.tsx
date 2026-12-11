@@ -1,79 +1,290 @@
 'use client';
 
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import { MdpMonogramLottie } from '@/components/motion/LottiePlayer';
 import { IphoneProShell } from '@/components/project/DeviceFrame';
 
+type AppSplashLogo = {
+  src: string;
+  name: string;
+  /** Offset from card center on MacBook Pro white viewport */
+  desktopX: number;
+  desktopY: number;
+  /** Offset from card center on full Mobile Hero iPhone viewport */
+  mobileX: number;
+  mobileY: number;
+  /** Offset from card center on compact companion iPhone on Desktop */
+  compactX: number;
+  compactY: number;
+  delay: number;
+};
+
+const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
+  {
+    src: '/projects/fueldost/logo.png',
+    name: 'FuelDost',
+    desktopX: -148,
+    desktopY: -86,
+    mobileX: -72,
+    mobileY: -136,
+    compactX: -48,
+    compactY: -96,
+    delay: 0,
+  },
+  {
+    src: '/projects/havlo/logo.png',
+    name: 'Havlo',
+    desktopX: -4,
+    desktopY: -112,
+    mobileX: 0,
+    mobileY: -158,
+    compactX: 0,
+    compactY: -112,
+    delay: 0.05,
+  },
+  {
+    src: '/projects/alizo/logo.png',
+    name: 'Alizo',
+    desktopX: 146,
+    desktopY: -86,
+    mobileX: 72,
+    mobileY: -136,
+    compactX: 48,
+    compactY: -96,
+    delay: 0.1,
+  },
+  {
+    src: '/projects/vilavo/logo.png',
+    name: 'Vilavo',
+    desktopX: 174,
+    desktopY: 10,
+    mobileX: 74,
+    mobileY: 132,
+    compactX: 50,
+    compactY: 94,
+    delay: 0.15,
+  },
+  {
+    src: '/projects/nadodi/logo.png',
+    name: 'Nadodi Travels',
+    desktopX: 136,
+    desktopY: 104,
+    mobileX: 0,
+    mobileY: 162,
+    compactX: 0,
+    compactY: 114,
+    delay: 0.2,
+  },
+  {
+    src: '/projects/adamtravels/logo-adam.png',
+    name: 'Adam Travels',
+    desktopX: -136,
+    desktopY: 104,
+    mobileX: -74,
+    mobileY: 132,
+    compactX: -50,
+    compactY: 94,
+    delay: 0.25,
+  },
+  {
+    src: '/projects/aquakair/logo.png',
+    name: 'Aqua Kair',
+    desktopX: -174,
+    desktopY: 10,
+    mobileX: -78,
+    mobileY: -6,
+    compactX: -52,
+    compactY: -4,
+    delay: 0.3,
+  },
+  {
+    src: '/projects/clenza/logo.png',
+    name: 'Clenza',
+    desktopX: 0,
+    desktopY: 120,
+    mobileX: 78,
+    mobileY: -6,
+    compactX: 52,
+    compactY: -4,
+    delay: 0.35,
+  },
+];
+
+function SplashAppOrbitLayer({
+  mode,
+  prefersReduced,
+}: {
+  mode: 'desktop' | 'mobile' | 'compact';
+  prefersReduced: boolean | null;
+}) {
+  const pillClass =
+    mode === 'desktop'
+      ? 'h-9 w-9 lg:h-11 lg:w-11 rounded-xl p-1.5 shadow-[0_10px_22px_-8px_rgba(16,59,43,0.28)]'
+      : mode === 'mobile'
+        ? 'h-8 w-8 rounded-xl p-1 shadow-[0_8px_18px_-6px_rgba(16,59,43,0.28)]'
+        : 'h-6 w-6 rounded-lg p-1 shadow-[0_6px_12px_-5px_rgba(16,59,43,0.28)]';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+    >
+      {APP_SPLASH_LOGOS.map((app) => {
+        const tx =
+          mode === 'desktop'
+            ? app.desktopX
+            : mode === 'mobile'
+              ? app.mobileX
+              : app.compactX;
+        const ty =
+          mode === 'desktop'
+            ? app.desktopY
+            : mode === 'mobile'
+              ? app.mobileY
+              : app.compactY;
+
+        if (prefersReduced) {
+          return (
+            <div
+              key={app.name}
+              style={{ transform: `translate3d(${tx}px, ${ty}px, 0)` }}
+              className={`absolute flex items-center justify-center border border-[var(--border-sage)] bg-white ${pillClass}`}
+            >
+              <Image
+                src={app.src}
+                alt=""
+                width={36}
+                height={36}
+                className="h-full w-full object-contain"
+              />
+            </div>
+          );
+        }
+
+        return (
+          <motion.div
+            key={app.name}
+            initial={{ x: 0, y: 0, scale: 0.15, opacity: 0 }}
+            animate={{
+              x: [0, tx, tx, 0, 0],
+              y: [0, ty, ty - 5, 0, 0],
+              scale: [0.15, 1.04, 1, 0.2, 0.15],
+              opacity: [0, 1, 1, 0, 0],
+            }}
+            transition={{
+              duration: 6.4,
+              repeat: Infinity,
+              repeatDelay: 0.4,
+              delay: app.delay,
+              times: [0, 0.14, 0.66, 0.82, 1],
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`absolute flex items-center justify-center border border-[var(--border-sage)] bg-white ${pillClass}`}
+          >
+            <Image
+              src={app.src}
+              alt=""
+              width={36}
+              height={36}
+              className="h-full w-full object-contain"
+            />
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * Pure white MacBook screen displaying a centered dark-green (#012F22) card
- * with the looping MDP monogram animation and bold MDP Solutions brand name.
+ * with the looping MDP monogram animation and Vi-splash-style app logos jumping out & back in.
  */
-function MdpWebsiteDesktopScreen() {
+function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean | null }) {
   return (
     <div
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-6 text-[var(--charcoal)] select-none"
     >
-      <div className="relative flex h-[108px] w-[148px] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#012F22] p-4 shadow-[0_22px_44px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 lg:h-[136px] lg:w-[184px] lg:rounded-[1.75rem] lg:p-5">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 44%, rgba(21,155,85,0.24) 0%, rgba(1,47,34,0) 72%)',
-          }}
-        />
-        <MdpMonogramLottie
-          variant="apple-icon"
-          eager
-          loop
-          className="relative z-10 h-16 w-28 lg:h-24 lg:w-36"
-        />
+      <div className="pointer-events-none absolute inset-0 z-20 scale-[0.68] lg:scale-100">
+        <SplashAppOrbitLayer mode="desktop" prefersReduced={prefersReduced} />
       </div>
 
-      <p className="mt-3.5 font-display text-[13px] font-bold tracking-tight text-[var(--charcoal)] lg:mt-4 lg:text-[17px]">
-        MDP Solutions
-      </p>
+      <div className="relative z-10 flex flex-col items-center">
+        <div className="relative flex h-[84px] w-[114px] items-center justify-center overflow-hidden rounded-[1.25rem] bg-[#012F22] p-3 shadow-[0_22px_44px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 lg:h-[120px] lg:w-[162px] lg:rounded-[1.65rem] lg:p-5">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 44%, rgba(21,155,85,0.24) 0%, rgba(1,47,34,0) 72%)',
+            }}
+          />
+          <MdpMonogramLottie
+            variant="apple-icon"
+            eager
+            loop
+            className="relative z-10 h-12 w-20 lg:h-20 lg:w-32"
+          />
+        </div>
+
+        <p className="mt-2 rounded-full bg-white/95 px-2.5 py-0.5 font-display text-[11px] font-bold tracking-tight text-[var(--charcoal)] lg:mt-3 lg:text-[15px]">
+          MDP Solutions
+        </p>
+      </div>
     </div>
   );
 }
 
 /**
  * Pure white phone screen housing a centered dark-green (#012F22) card
- * with the looping MDP monogram animation and MDP Solutions brand name.
+ * with the looping MDP monogram animation and synchronized orbiting app logos.
  */
-function MdpWebsiteMobileScreen({ compact = false }: { compact?: boolean }) {
+function MdpWebsiteMobileScreen({
+  compact = false,
+  prefersReduced,
+}: {
+  compact?: boolean;
+  prefersReduced: boolean | null;
+}) {
   return (
     <div
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-3 text-center text-[var(--charcoal)] select-none"
     >
-      <div
-        className={`relative flex aspect-square w-[76%] items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.36)] ring-1 ring-black/10 ${
-          compact ? 'rounded-2xl p-3' : 'rounded-[1.65rem] p-5'
-        }`}
-      >
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 45%, rgba(21,155,85,0.24) 0%, rgba(1,47,34,0) 72%)',
-          }}
-        />
-        <MdpMonogramLottie
-          variant="apple-icon"
-          eager
-          loop
-          className={compact ? 'relative z-10 h-12 w-20' : 'relative z-10 h-20 w-32'}
-        />
-      </div>
+      <SplashAppOrbitLayer
+        mode={compact ? 'compact' : 'mobile'}
+        prefersReduced={prefersReduced}
+      />
 
-      <p
-        className={`font-display font-bold tracking-tight text-[var(--charcoal)] ${
-          compact ? 'mt-2 text-[9.5px]' : 'mt-3 text-[13px]'
-        }`}
-      >
-        MDP Solutions
-      </p>
+      <div className="relative z-10 flex w-full flex-col items-center">
+        <div
+          className={`relative flex aspect-square items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.36)] ring-1 ring-black/10 ${
+            compact ? 'w-[58%] rounded-2xl p-2.5' : 'w-[56%] rounded-[1.4rem] p-3.5'
+          }`}
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 45%, rgba(21,155,85,0.24) 0%, rgba(1,47,34,0) 72%)',
+            }}
+          />
+          <MdpMonogramLottie
+            variant="apple-icon"
+            eager
+            loop
+            className={compact ? 'relative z-10 h-10 w-16' : 'relative z-10 h-14 w-24'}
+          />
+        </div>
+
+        <p
+          className={`rounded-full bg-white/95 px-2 py-0.5 font-display font-bold tracking-tight text-[var(--charcoal)] ${
+            compact ? 'mt-1.5 text-[9px]' : 'mt-2.5 text-[11.5px]'
+          }`}
+        >
+          MDP Solutions
+        </p>
+      </div>
     </div>
   );
 }
@@ -81,7 +292,7 @@ function MdpWebsiteMobileScreen({ compact = false }: { compact?: boolean }) {
 /**
  * Desktop Hero Composition:
  * Realistic angled MacBook Pro displaying a clean white screen with the dark-green
- * MDP animated card + MDP Solutions name, paired with a synchronized companion iPhone.
+ * MDP animated card + Vi-splash-style orbiting app logos, paired with a companion iPhone.
  */
 export function DesktopHeroDevices() {
   const prefersReduced = useReducedMotion();
@@ -89,7 +300,7 @@ export function DesktopHeroDevices() {
   return (
     <div
       role="img"
-      aria-label="MDP Solutions animated monogram showcased on a MacBook Pro and iPhone"
+      aria-label="MDP Solutions animated monogram and app icons showcased on a MacBook Pro and iPhone"
       className="relative mx-auto w-full max-w-[660px] py-4 lg:py-6"
     >
       {/* Soft natural studio mint lighting behind hardware */}
@@ -116,10 +327,10 @@ export function DesktopHeroDevices() {
 
           {/* 16:10 Crisp White Screen Viewport */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[0.8rem] bg-white ring-1 ring-black/15">
-            <MdpWebsiteDesktopScreen />
+            <MdpWebsiteDesktopScreen prefersReduced={prefersReduced} />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(118deg,rgba(255,255,255,0.22)_0%,transparent_36%,transparent_100%)]"
+              className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(118deg,rgba(255,255,255,0.22)_0%,transparent_36%,transparent_100%)]"
             />
           </div>
         </div>
@@ -145,7 +356,7 @@ export function DesktopHeroDevices() {
           screenBgClass="bg-white"
           homeIndicatorTone="dark"
         >
-          <MdpWebsiteMobileScreen compact />
+          <MdpWebsiteMobileScreen compact prefersReduced={prefersReduced} />
         </IphoneProShell>
       </motion.div>
     </div>
@@ -154,8 +365,8 @@ export function DesktopHeroDevices() {
 
 /**
  * Independent Mobile-First Hero Visual:
- * Floating Apple iPhone Pro directly on the page background (no enclosing card/column),
- * showcasing a clean white screen with the dark green MDP animation card and MDP Solutions name.
+ * Compact Apple iPhone Pro showcased above the mobile headline,
+ * featuring the dark-green MDP card and synchronized orbiting product logos.
  */
 export function MobileHeroPhone() {
   const prefersReduced = useReducedMotion();
@@ -163,26 +374,26 @@ export function MobileHeroPhone() {
   return (
     <div
       role="img"
-      aria-label="MDP Solutions mobile animated logo showcase on iPhone"
-      className="relative mx-auto flex w-full max-w-[300px] items-center justify-center py-2"
+      aria-label="MDP Solutions mobile animated logo and apps showcase on iPhone"
+      className="relative mx-auto flex w-full max-w-[260px] items-center justify-center py-1"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(21,155,85,0.14)_0%,transparent_70%)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(21,155,85,0.14)_0%,transparent_70%)]"
       />
 
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-[236px]"
+        className="relative z-10 w-[206px] sm:w-[224px]"
       >
         <IphoneProShell
           size="hero"
           screenBgClass="bg-white"
           homeIndicatorTone="dark"
         >
-          <MdpWebsiteMobileScreen />
+          <MdpWebsiteMobileScreen prefersReduced={prefersReduced} />
         </IphoneProShell>
       </motion.div>
     </div>

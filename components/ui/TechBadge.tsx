@@ -125,11 +125,33 @@ function getTechMeta(label: string): TechMeta {
 
 interface TechBadgeProps {
   label: string;
-  variant?: 'pill' | 'dark-marquee';
+  variant?: 'pill' | 'dark-marquee' | 'light-marquee';
 }
 
 export function TechBadge({ label, variant = 'pill' }: TechBadgeProps) {
   const { iconSrc, darkIconSrc, invertOnDark, FallbackIcon } = getTechMeta(label);
+
+  if (variant === 'light-marquee') {
+    return (
+      <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#CBE2D2] bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--charcoal)] shadow-[0_6px_16px_-10px_rgba(16,59,43,0.2)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--emerald)] sm:text-sm">
+        {iconSrc ? (
+          <Image
+            src={iconSrc}
+            alt=""
+            width={16}
+            height={16}
+            className="h-4 w-4 shrink-0 object-contain"
+          />
+        ) : (
+          <FallbackIcon
+            className="h-3.5 w-3.5 shrink-0 text-[var(--emerald-accessible)]"
+            aria-hidden="true"
+          />
+        )}
+        <span>{label}</span>
+      </span>
+    );
+  }
 
   if (variant === 'dark-marquee') {
     const activeDarkSrc = darkIconSrc ?? iconSrc;

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrandWordmark } from '@/components/BrandMark';
 import { ButtonLink } from '@/components/ui/Button';
@@ -10,17 +11,38 @@ import { getWhatsAppUrl, siteConfig } from '@/content/site';
 
 export function Header() {
   const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
+  const isHome = pathname === '/';
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const updateVisibility = () => {
+      setScrolled(window.scrollY > 18);
+      if (!isHome) {
+        setPastHero(true);
+        return;
+      }
+      const hero = document.getElementById('hero-section');
+      if (!hero) {
+        setPastHero(window.scrollY > 420);
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      setPastHero(rect.bottom <= 96);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+    };
+  }, [isHome]);
 
   const openMenu = useCallback(() => {
     const dialog = dialogRef.current;
@@ -67,73 +89,96 @@ export function Header() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const showBar = !isHome || pastHero || isOpen;
+
   return (
     <>
-      <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6 sm:pt-4">
-        <div
-          className={`mx-auto flex max-w-[1180px] items-center justify-between gap-4 rounded-full border px-3.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
-            scrolled
-              ? 'border-[var(--border-sage)] bg-[rgba(251,252,248,0.95)] shadow-[0_14px_34px_-12px_rgba(16,59,43,0.18)] backdrop-blur-md'
-              : 'border-[var(--border-sage)] bg-[rgba(251,252,248,0.9)] shadow-[0_8px_24px_-10px_rgba(16,59,43,0.12)] backdrop-blur-md'
-          }`}
-        >
-          <Link
-            href="/"
-            className="inline-flex min-h-[44px] items-center rounded-full px-2.5 transition-opacity hover:opacity-85"
+      <AnimatePresence>
+        {showBar ? (
+          <motion.header
+            key={isHome ? 'home-floating-header' : 'inner-sticky-header'}
+            initial={
+              isHome && !prefersReduced
+                ? { y: -88, opacity: 0 }
+                : false
+            }
+            animate={{ y: 0, opacity: 1 }}
+            exit={
+              isHome && !prefersReduced
+                ? { y: -88, opacity: 0 }
+                : { opacity: 0 }
+            }
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className={`${
+              isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+            } z-40 w-full px-3 pt-3 sm:px-6 sm:pt-4`}
           >
-            <BrandWordmark theme="light" size="md" showBadge={false} />
-          </Link>
-
-          {/* Desktop & Tablet floating capsule links + CTA */}
-          <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex lg:gap-2">
-            <ul className="flex items-center gap-0.5 rounded-full bg-[var(--mint)] p-1 ring-1 ring-[var(--border-sage)] lg:gap-1">
-              {siteConfig.nav.map((item) => {
-                const active = isRouteActive(item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? 'page' : undefined}
-                      className={`inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-all duration-200 lg:px-4 ${
-                        active
-                          ? 'bg-[var(--emerald-accessible)] text-white shadow-[0_6px_14px_-4px_rgba(21,155,85,0.48)]'
-                          : 'text-[var(--charcoal)] hover:bg-[var(--ivory)] hover:text-[var(--deep-green)]'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="ml-1 lg:ml-2">
-              <ButtonLink
-                href="/contact"
-                variant="primary"
-                className="min-h-[42px] whitespace-nowrap px-4 py-2 text-sm font-semibold lg:px-5"
+            <div
+              className={`mx-auto flex max-w-[1180px] items-center justify-between gap-4 rounded-full border px-3.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
+                scrolled
+                  ? 'border-[var(--border-sage)] bg-[rgba(251,252,248,0.95)] shadow-[0_14px_34px_-12px_rgba(16,59,43,0.18)] backdrop-blur-md'
+                  : 'border-[var(--border-sage)] bg-[rgba(251,252,248,0.9)] shadow-[0_8px_24px_-10px_rgba(16,59,43,0.12)] backdrop-blur-md'
+              }`}
+            >
+              <Link
+                href="/"
+                className="inline-flex min-h-[44px] items-center rounded-full px-2.5 transition-opacity hover:opacity-85"
               >
-                Start a Project
-                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </ButtonLink>
-            </div>
-          </nav>
+                <BrandWordmark theme="light" size="md" showBadge={false} />
+              </Link>
 
-          {/* Mobile compact menu trigger */}
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={openMenu}
-            aria-label="Open navigation menu"
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav-dialog"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-sage)] bg-[var(--mint)] px-3.5 text-sm font-semibold text-[var(--deep-green)] transition-colors hover:bg-[var(--soft-sage)] md:hidden"
-          >
-            <Menu className="h-4.5 w-4.5" aria-hidden="true" />
-            <span>Menu</span>
-          </button>
-        </div>
-      </header>
+              {/* Desktop & Tablet floating capsule links + CTA */}
+              <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex lg:gap-2">
+                <ul className="flex items-center gap-0.5 rounded-full bg-[var(--mint)] p-1 ring-1 ring-[var(--border-sage)] lg:gap-1">
+                  {siteConfig.nav.map((item) => {
+                    const active = isRouteActive(item.href);
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? 'page' : undefined}
+                          className={`inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-all duration-200 lg:px-4 ${
+                            active
+                              ? 'bg-[var(--emerald-accessible)] text-white shadow-[0_6px_14px_-4px_rgba(21,155,85,0.48)]'
+                              : 'text-[var(--charcoal)] hover:bg-[var(--ivory)] hover:text-[var(--deep-green)]'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="ml-1 lg:ml-2">
+                  <ButtonLink
+                    href="/contact"
+                    variant="primary"
+                    className="min-h-[42px] whitespace-nowrap px-4 py-2 text-sm font-semibold lg:px-5"
+                  >
+                    Start a Project
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </ButtonLink>
+                </div>
+              </nav>
+
+              {/* Mobile compact menu trigger */}
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={openMenu}
+                aria-label="Open navigation menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-nav-dialog"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-sage)] bg-[var(--mint)] px-3.5 text-sm font-semibold text-[var(--deep-green)] transition-colors hover:bg-[var(--soft-sage)] md:hidden"
+              >
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+                <span>Menu</span>
+              </button>
+            </div>
+          </motion.header>
+        ) : null}
+      </AnimatePresence>
 
       <dialog
         ref={dialogRef}
