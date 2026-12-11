@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Layers, Menu, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MdpMonogramLottie } from '@/components/motion/LottiePlayer';
 import { IphoneProShell } from '@/components/project/DeviceFrame';
@@ -89,82 +89,33 @@ function MdpWebsiteDesktopScreen() {
 }
 
 /**
- * MDP Solutions animated brand splash inside the iPhone screen,
- * matching app/apple-icon.png aesthetic cleanly without tiny cramped copy.
+ * Pure white phone screen housing a centered dark-green (#012F22) card
+ * with ONLY the looping apple-icon MDP monogram animation inside.
  */
 function MdpWebsiteMobileScreen({ compact = false }: { compact?: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#012F22] text-[#FDF1DE] select-none"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white p-3 select-none"
     >
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 44%, rgba(21,155,85,0.32) 0%, rgba(16,59,43,0.4) 44%, #012F22 86%)',
-        }}
-      />
-
-      {/* Top status bar clearance + compact floating navbar */}
-      <div className={`relative z-10 ${compact ? 'px-2.5 pt-6' : 'px-3.5 pt-8'}`}>
-        <div className="flex items-center justify-between gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 backdrop-blur-sm">
-          <span className="whitespace-nowrap font-display text-[7.5px] font-bold tracking-tight text-[#FDF1DE]">
-            MDP Solutions
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white/15 px-1.5 py-0.5 text-[6px] font-semibold text-[var(--mint)]">
-            <Menu className="h-2 w-2" />
-            Menu
-          </span>
-        </div>
-      </div>
-
-      {/* Centered Looping MDP Logo Animation */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-3 text-center">
+        className={`relative flex aspect-square w-[82%] items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.38)] ring-1 ring-black/10 ${
+          compact ? 'rounded-2xl p-3' : 'rounded-[1.75rem] p-5'
+        }`}
+      >
         <div
-          className={`flex items-center justify-center rounded-2xl border border-white/15 bg-[#012F22]/90 shadow-[0_14px_30px_-8px_rgba(0,0,0,0.45)] ring-1 ring-[#159B55]/35 ${
-            compact ? 'p-3' : 'p-4'
-          }`}
-        >
-          <MdpMonogramLottie
-            variant="apple-icon"
-            eager
-            loop
-            className={compact ? 'h-12 w-20' : 'h-16 w-28'}
-          />
-        </div>
-        <p
-          className={`mt-2.5 font-display font-bold tracking-tight text-[#FDF1DE] ${
-            compact ? 'text-[10px]' : 'text-[13px]'
-          }`}
-        >
-          MDP Solutions
-        </p>
-        <p
-          className={`mt-0.5 text-[var(--mint)]/85 ${
-            compact ? 'text-[6.5px]' : 'text-[7.5px]'
-          }`}
-        >
-          Flutter apps &amp; websites
-        </p>
-      </div>
-
-      {/* Bottom app dock inside phone */}
-      <div className={`relative z-10 ${compact ? 'px-2.5 pb-3' : 'px-3.5 pb-4'}`}>
-        <div className="rounded-2xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-sm">
-          <div className="flex items-center justify-between text-[6.5px] font-semibold text-[var(--mint)]">
-            <span className="inline-flex items-center gap-1">
-              <Smartphone className="h-2.5 w-2.5 text-[var(--emerald)]" />
-              Shipped Products
-            </span>
-            <span className="rounded-full bg-[var(--emerald-accessible)] px-1.5 py-0.5 text-[6px] font-bold text-white">
-              Live
-            </span>
-          </div>
-          <p className="mt-1 text-[7px] font-medium text-[#FDF1DE]">
-            FuelDost · Havlo · Alizo · Vilavo
-          </p>
-        </div>
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 45%, rgba(21,155,85,0.24) 0%, rgba(1,47,34,0) 72%)',
+          }}
+        />
+        <MdpMonogramLottie
+          variant="apple-icon"
+          eager
+          loop
+          className={compact ? 'relative z-10 h-14 w-24' : 'relative z-10 h-24 w-36'}
+        />
       </div>
     </div>
   );
@@ -234,8 +185,8 @@ export function DesktopHeroDevices() {
       >
         <IphoneProShell
           size="compact"
-          screenBgClass="bg-[#012F22]"
-          homeIndicatorTone="light"
+          screenBgClass="bg-white"
+          homeIndicatorTone="dark"
         >
           <MdpWebsiteMobileScreen compact />
         </IphoneProShell>
@@ -246,8 +197,8 @@ export function DesktopHeroDevices() {
 
 /**
  * Enhanced Independent Mobile-First Hero Visual:
- * Flagship Apple iPhone Pro titanium hardware stage with ambient emerald depth
- * and the looping apple-icon MDP monogram splash.
+ * Floating Apple iPhone Pro directly on the page background (no enclosing card/column),
+ * showcasing a clean white screen with a dark green card housing the MDP monogram animation.
  */
 export function MobileHeroPhone() {
   const prefersReduced = useReducedMotion();
@@ -256,21 +207,12 @@ export function MobileHeroPhone() {
     <div
       role="img"
       aria-label="MDP Solutions mobile animated logo showcase on iPhone"
-      className="relative mx-auto flex w-full max-w-[336px] flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-[var(--border-sage)] bg-[radial-gradient(circle_at_50%_20%,#EAF8EF_0%,#D8EBDD_100%)] px-4 pb-6 pt-7 shadow-[0_20px_42px_-18px_rgba(16,59,43,0.22)]"
+      className="relative mx-auto flex w-full max-w-[300px] items-center justify-center py-2"
     >
-      {/* Subtle architectural grid & ambient glow behind phone */}
+      {/* Subtle soft ambient glow behind the floating hardware (no visible card box) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(16,59,43,0.2) 1px, transparent 1px)',
-          backgroundSize: '16px 16px',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[rgba(21,155,85,0.22)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(21,155,85,0.14)_0%,transparent_70%)]"
       />
 
       <motion.div
@@ -281,25 +223,12 @@ export function MobileHeroPhone() {
       >
         <IphoneProShell
           size="hero"
-          screenBgClass="bg-[#012F22]"
-          homeIndicatorTone="light"
+          screenBgClass="bg-white"
+          homeIndicatorTone="dark"
         >
           <MdpWebsiteMobileScreen />
         </IphoneProShell>
       </motion.div>
-
-      {/* Clean studio caption strip below hardware */}
-      <div
-        aria-hidden="true"
-        className="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-1.5"
-      >
-        <span className="rounded-full border border-[var(--border-sage)] bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[var(--deep-green)] shadow-2xs">
-          Flutter · Android &amp; iOS
-        </span>
-        <span className="rounded-full border border-[var(--border-sage)] bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[var(--deep-green)] shadow-2xs">
-          Next.js &amp; Dashboards
-        </span>
-      </div>
     </div>
   );
 }

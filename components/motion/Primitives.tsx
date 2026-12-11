@@ -17,7 +17,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return <div className={`min-w-0 ${className}`}>{children}</div>;
   }
 
   return (
@@ -26,7 +26,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      className={`min-w-0 ${className}`}
     >
       {children}
     </motion.div>

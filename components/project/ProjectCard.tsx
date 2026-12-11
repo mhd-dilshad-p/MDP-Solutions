@@ -314,7 +314,7 @@ export function ProjectCard({
                 : 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
             }
       }
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all active:scale-[0.99] sm:p-6 ${cardSurface}`}
+      className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all active:scale-[0.99] sm:p-6 ${cardSurface}`}
     >
       {/* Decorative soft curved wave artwork behind the surface tiles */}
       <svg
@@ -443,7 +443,7 @@ export function ProjectCard({
             return (
               <div
                 key={tile.title}
-                className="flex flex-col items-center justify-center rounded-2xl border border-black/6 bg-white/95 px-2.5 py-3.5 text-center shadow-[0_8px_20px_-10px_rgba(16,59,43,0.18)] backdrop-blur-[2px] transition-transform duration-200 group-hover:-translate-y-0.5"
+                className="flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl border border-black/6 bg-white/95 px-2.5 py-3.5 text-center shadow-[0_8px_20px_-10px_rgba(16,59,43,0.18)] backdrop-blur-[2px] transition-transform duration-200 group-hover:-translate-y-0.5"
               >
                 <TileIcon
                   className="h-6 w-6 shrink-0"
