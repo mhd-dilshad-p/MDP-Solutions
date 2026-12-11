@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { LogoShowcase } from '@/components/project/DeviceFrame';
@@ -119,6 +120,15 @@ export function WorkCatalog({
 
       {filteredPrimary.length === 0 ? (
         <div className="mt-8 rounded-3xl border border-[var(--border-sage)] bg-white p-8 text-center">
+          <div aria-hidden="true" className="mx-auto mb-4 flex justify-center">
+            <Image
+              src="/illustrations/empty.svg"
+              alt=""
+              width={160}
+              height={120}
+              className="h-28 w-auto object-contain"
+            />
+          </div>
           <p className="font-display text-xl font-semibold text-[var(--charcoal)]">
             No projects in this filter yet.
           </p>

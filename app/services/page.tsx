@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import {
   ArrowUpRight,
   Check,
-  Database,
-  Globe,
-  LayoutDashboard,
   MessageCircle,
-  Smartphone,
 } from 'lucide-react';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ProcessSection } from '@/components/sections/ProcessSection';
@@ -24,12 +21,56 @@ export const metadata: Metadata = {
   },
 };
 
-const iconMap = {
-  'mobile-apps': Smartphone,
-  'websites-web-apps': Globe,
-  'admin-dashboards': LayoutDashboard,
-  'backend-maintenance': Database,
-} as const;
+const serviceVisualMap: Record<
+  string,
+  {
+    iconSrc: string;
+    lottieSrc?: string;
+    fallbackImg: string;
+    badges: { src: string; label: string }[];
+  }
+> = {
+  'mobile-apps': {
+    iconSrc: '/icons/tech/flutter.png',
+    lottieSrc: '/animations/android-logo.json',
+    fallbackImg: '/illustrations/instant-connectivity.svg',
+    badges: [
+      { src: '/icons/tech/android.png', label: 'Android' },
+      { src: '/icons/tech/apple-dark.svg', label: 'iOS' },
+      { src: '/icons/tech/playstore.png', label: 'Play Store' },
+    ],
+  },
+  'websites-web-apps': {
+    iconSrc: '/icons/tech/chrome.svg',
+    fallbackImg: '/illustrations/web-design.svg',
+    badges: [
+      { src: '/icons/tech/nextjs.svg', label: 'Next.js' },
+      { src: '/icons/tech/react.svg', label: 'React' },
+      { src: '/icons/tech/vercel-dark.svg', label: 'Vercel' },
+    ],
+  },
+  'admin-dashboards': {
+    iconSrc: '/icons/tech/figma.svg',
+    lottieSrc: '/animations/ui-specialist.json',
+    fallbackImg: '/illustrations/visual-data.svg',
+    badges: [
+      { src: '/icons/tech/flutter.png', label: 'Flutter Web' },
+      { src: '/icons/tech/nextjs.svg', label: 'Dashboards' },
+    ],
+  },
+  'backend-maintenance': {
+    iconSrc: '/icons/tech/database.png',
+    lottieSrc: '/animations/firebase.json',
+    fallbackImg: '/illustrations/connect-members.svg',
+    badges: [
+      { src: '/icons/tech/firebase.png', label: 'Firebase' },
+      { src: '/icons/tech/supabase.png', label: 'Supabase' },
+      { src: '/icons/tech/nodejs.svg', label: 'Node.js' },
+      { src: '/icons/tech/google.png', label: 'Google Auth' },
+      { src: '/icons/social/facebook.png', label: 'OAuth' },
+    ],
+  },
+};
 
 const serviceToFormOption: Record<string, string> = {
   'mobile-apps': 'Mobile app',
@@ -66,8 +107,11 @@ export default function ServicesPage() {
         <Container>
           <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
             {services.map((service) => {
-              const Icon =
-                iconMap[service.id as keyof typeof iconMap] ?? Smartphone;
+              const visual = serviceVisualMap[service.id] ?? {
+                iconSrc: '/icons/tech/flutter.png',
+                fallbackImg: '/illustrations/web-design.svg',
+                badges: [],
+              };
               const formOption =
                 serviceToFormOption[service.id] || 'Not sure yet';
 
@@ -78,13 +122,51 @@ export default function ServicesPage() {
                   className="flex flex-col justify-between rounded-3xl border border-[var(--border-sage)] bg-white p-6 shadow-xs sm:p-8"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--deep-green)] text-[var(--mint)]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-sage)] bg-[var(--mint)] p-2 shadow-2xs">
+                        <Image
+                          src={visual.iconSrc}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="h-full w-full object-contain"
+                        />
                       </span>
-                      <span className="font-display text-sm font-bold text-[var(--emerald-accessible)]">
-                        {service.number}
-                      </span>
+
+                      <div className="flex items-center gap-3">
+                        <div
+                          aria-hidden="true"
+                          className="flex h-16 w-24 items-center justify-center rounded-2xl border border-[var(--border-sage)] bg-[var(--ivory)] p-1.5"
+                        >
+                          {visual.lottieSrc ? (
+                            <LottiePlayer
+                              src={visual.lottieSrc}
+                              loop
+                              className="h-14 w-20"
+                              fallback={
+                                <Image
+                                  src={visual.fallbackImg}
+                                  alt=""
+                                  width={80}
+                                  height={56}
+                                  className="h-full w-full object-contain"
+                                />
+                              }
+                            />
+                          ) : (
+                            <Image
+                              src={visual.fallbackImg}
+                              alt=""
+                              width={80}
+                              height={56}
+                              className="h-full w-full object-contain"
+                            />
+                          )}
+                        </div>
+                        <span className="font-display text-sm font-bold text-[var(--emerald-accessible)]">
+                          {service.number}
+                        </span>
+                      </div>
                     </div>
 
                     <h2 className="mt-6 font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
@@ -93,6 +175,26 @@ export default function ServicesPage() {
                     <p className="mt-2.5 text-base leading-relaxed text-[var(--charcoal-muted)]">
                       {service.summary}
                     </p>
+
+                    {visual.badges.length > 0 ? (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {visual.badges.map((badge) => (
+                          <span
+                            key={badge.label}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-sage)] bg-[var(--ivory)] px-2.5 py-1 text-xs font-medium text-[var(--charcoal)]"
+                          >
+                            <Image
+                              src={badge.src}
+                              alt=""
+                              width={14}
+                              height={14}
+                              className="h-3.5 w-3.5 shrink-0 object-contain"
+                            />
+                            <span>{badge.label}</span>
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
 
                     <div className="mt-6 border-t border-[var(--border-light)] pt-5">
                       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--emerald-accessible)]">
@@ -146,9 +248,18 @@ export default function ServicesPage() {
           <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[var(--border-sage)] bg-[var(--mint)] p-7 sm:p-10 lg:flex-row lg:items-center">
             <div className="flex items-center gap-5">
               <LottiePlayer
-                src="/animations/flutter-developer.json"
+                src="/animations/our-help.json"
                 loop
                 className="hidden h-24 w-24 shrink-0 sm:block"
+                fallback={
+                  <Image
+                    src="/illustrations/filling-man.svg"
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="h-24 w-24 object-contain"
+                  />
+                }
               />
               <div className="max-w-xl">
                 <h2 className="font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
@@ -171,7 +282,11 @@ export default function ServicesPage() {
                 variant="outline-light"
                 className="bg-white"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <LottiePlayer
+                  src="/animations/call.json"
+                  className="h-4 w-4 shrink-0"
+                  fallback={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                />
                 WhatsApp
               </ButtonLink>
             </div>

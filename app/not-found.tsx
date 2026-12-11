@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { MdpMonogramLottie } from '@/components/motion/LottiePlayer';
+import { LottiePlayer, MdpMonogramLottie } from '@/components/motion/LottiePlayer';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
 
@@ -8,12 +8,29 @@ export default function NotFound() {
     <Section band="ivory" className="flex min-h-[72dvh] items-center">
       <Container>
         <div className="mx-auto max-w-xl text-center">
-          <div className="mb-8 flex justify-center">
-            <span className="inline-flex h-20 w-24 items-center justify-center rounded-3xl bg-[var(--deep-green)] text-[var(--mint)] shadow-lg">
+          <div className="mb-6 flex flex-col items-center justify-center gap-4">
+            <div className="flex h-40 w-56 items-center justify-center">
+              <LottiePlayer
+                src="/animations/error-404.json"
+                loop
+                eager
+                className="h-40 w-56"
+                fallback={
+                  <span className="inline-flex h-20 w-24 items-center justify-center rounded-3xl bg-[var(--deep-green)] text-[var(--mint)] shadow-lg">
+                    <MdpMonogramLottie
+                      variant="light-on-dark"
+                      eager
+                      className="h-12 w-16"
+                    />
+                  </span>
+                }
+              />
+            </div>
+            <span className="inline-flex h-12 w-16 items-center justify-center rounded-2xl bg-[var(--deep-green)] text-[var(--mint)] shadow-md">
               <MdpMonogramLottie
                 variant="light-on-dark"
                 eager
-                className="h-12 w-16"
+                className="h-7 w-10"
               />
             </span>
           </div>

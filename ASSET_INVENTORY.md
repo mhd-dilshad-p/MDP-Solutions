@@ -58,10 +58,37 @@ Visually inspected inventory of brand logos, project screenshots, illustrations,
 
 ## 3. Existing Lottie Animations Audited & Selected
 
-| Source File Path | Dimensions / Size | Target Path (`public/animations/`) | Usage & Reduced-Motion Behaviour |
-| --- | --- | --- | --- |
-| `assets/development icon/flutter_developer.json` | 400x400 / 113.1 KB | `public/animations/flutter-developer.json` | Services & About developer highlight (lazy-loaded on viewport entry; static fallback if reduced motion) |
-| `assets/development icon/email_animation.json` | 1500x1500 / 27.2 KB | `public/animations/email-enquiry.json` | Contact page & enquiry confirmation micro-animation |
-| `assets/development icon/lottie json /calculate.json` | 480x480 / 9.5 KB | `public/animations/calculate.json` | FuelDost case study highlight accent |
-| `assets/development icon/lottie json /map distance.json` | 1000x1000 / 27.8 KB | `public/animations/map-distance.json` | FuelDost / Nadodi location & route highlight |
-| _(Custom generated from `mdp-monogram-icon.svg`)_ | 680x420 / ~6 KB | `public/animations/mdp-monogram-reveal.json` | Hero studio seal, About portrait card, and 404 page |
+| Source File Path | Target Path (`public/animations/`) | Usage & Reduced-Motion Behaviour |
+| --- | --- | --- |
+| `assets/development icon/flutter_developer.json` | `public/animations/flutter-developer.json` | Work page header highlight (lazy-loaded on viewport entry; static fallback if reduced motion) |
+| `assets/development icon/lottie json /android_logo.json` | `public/animations/android-logo.json` | Services Mobile Apps card animation |
+| `assets/development icon/lottie json /firebase.json` | `public/animations/firebase.json` | Services Backend & Maintenance card animation |
+| `assets/development icon/lottie json /ui_specialist.json` | `public/animations/ui-specialist.json` | Services Admin Dashboards card animation |
+| `assets/development icon/lottie json /our help to you.json` | `public/animations/our-help.json` | Process Step 05 (Support) & Services bottom CTA |
+| `assets/development icon/lottie json /communicating_group.json` | `public/animations/communicating-group.json` | Process Step 01 (Talk) |
+| `assets/development icon/lottie json /developer_skill_animation.json` | `public/animations/developer-skill.json` | Process Step 03 (Build) & About workflow card |
+| `assets/development icon/lottie json /educational.json` | `public/animations/educational.json` | About Training (`Zoople Technologies`) highlight |
+| `assets/development icon/lottie json /groupofpeople.json` | `public/animations/group-of-people.json` | About CTA banner |
+| `assets/development icon/lottie json /indian flag.json` | `public/animations/indian-flag.json` | Footer & About `Kerala, India` location marker |
+| `assets/development icon/lottie json /call.json` | `public/animations/call.json` | Home CTA & Contact WhatsApp direct action |
+| `assets/development icon/lottie json /sending_loading.json` | `public/animations/sending-loading.json` | Enquiry form submitting spinner animation |
+| `assets/development icon/lottie json /email_animation.json` | `public/animations/email-enquiry.json` | Enquiry form success confirmation |
+| `assets/development icon/lottie json /Error 404.json` | `public/animations/error-404.json` | Custom 404 page visual |
+| `assets/development icon/lottie json /GitHub_logo.json` | `public/animations/github-logo.json` | Light-surface GitHub links (`/contact`) |
+| `assets/development icon/linkedin.json` | `public/animations/linkedin-black.json` | Light-surface LinkedIn profile link (`/contact`) |
+| `assets/development icon/lottie json /linkedin.json` | `public/animations/linkedin-full.json` | Footer LinkedIn profile link |
+| `assets/development icon/lottie json /calculate.json` | `public/animations/calculate.json` | FuelDost mileage & budget engine card |
+| `assets/development icon/lottie json /map distance.json` | `public/animations/map-distance.json` | FuelDost, Alizo, & Nadodi route tracking card |
+| `assets/development icon/lottie json /map history.json` | `public/animations/map-history.json` | FuelDost, Alizo, & Nadodi trip/audit history card |
+| _(Custom generated from `mdp-monogram-icon.svg`)_ | `public/animations/mdp-monogram-reveal.json` | Hero studio seal, About portrait card, and 404 page |
+
+## 4. Tech Icons, Wordmarks, Social Icons & SVG Illustrations
+
+- **Hero Perimeter Background (`HeroSection.tsx` ONLY):** Ambient subtle border-framed stack marks (`flutter.png`, `dart.png`, `react.svg`, `nextjs.svg`, `firebase.png`, `supabase.png`, `figma.svg`, `android.png`, `apple-dark.svg`, `nodejs.svg`, `python.svg`, `vscode.png`, `chrome.svg`, `canva.svg`, `vercel-dark.svg`, `antigravity.png`) positioned strictly along outer edges behind `z-10` content.
+- **Database / Backend Icon (`public/icons/tech/database.png`):** Used across every backend-mentioned surface (`HeroSection` capabilities, `ServicesPreviewSection`, `/services#backend-maintenance`, `About` backend skill row, and `TechBadge` backend pills).
+- **Light vs Dark Asset Pairing (`TechBadge.tsx`, `Footer.tsx`, `About`):**
+  - Dark ink SVGs/PNGs (`apple-dark.svg`, `vercel-dark.svg`, `github.png`, `github-logo.json`, `linkedin-black.json`) on light Ivory/Mint/White cards.
+  - White/light-ink assets (`apple-light.png`, `android-light.svg`, `github-light.png`, `dart-wordmark-dark.png`, `firebase-wordmark-dark.png`, `vercel-light-text.png`) reserved exclusively for Deep Green (`#103B2B`) / dark surfaces.
+- **Social Icons (`public/icons/social/`):** Optimized `gmail.png`, `instagram.png`, and `facebook.png` used in Footer Direct, Build in Public, Services OAuth badges, and Contact page.
+- **13 SVG Illustrations (`public/illustrations/`):**
+  - `welcome.svg` (`/contact`, Process Step 01 fallback), `planning.svg` (Process Step 02), `instant-connectivity.svg` (Process Step 04 & Services Mobile fallback), `filling-man.svg` (Process Step 05 fallback & Home CTA hint card), `web-design.svg` (Services Preview & `/services` Websites), `visual-data.svg` (Services Preview, `/services` Dashboards fallback, Build in Public Vilavo card), `connect-members.svg` (Services Backend & Build in Public Alizo card), `people-select.svg` (Build in Public FuelDost card), `members.svg` (Build in Public Havlo card), `leadership.svg` (`/about` Founder card), `educational.svg` (`/about` Training fallback), `empty.svg` (`/work` empty filter state), `active-sports.svg` (`/work/clenza` club workflows card).

@@ -163,11 +163,28 @@ h4,
   animation-play-state: paused;
 }
 
+@keyframes hero-icon-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-icon-float {
+  animation: hero-icon-float 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
     flex-wrap: wrap;
     width: auto;
+  }
+  .hero-icon-float {
+    animation: none;
   }
   .link-wipe::after {
     transition: none;

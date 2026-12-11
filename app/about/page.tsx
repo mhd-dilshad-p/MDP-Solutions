@@ -55,9 +55,14 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[var(--deep-green)]">
-                <span className="inline-flex items-center gap-1.5 font-medium">
+                <span className="inline-flex items-center gap-2 font-medium">
                   <MapPin className="h-4 w-4 text-[var(--emerald-accessible)]" aria-hidden="true" />
-                  {siteConfig.location}
+                  <span>{siteConfig.location}</span>
+                  <LottiePlayer
+                    src="/animations/indian-flag.json"
+                    className="h-4 w-5 shrink-0"
+                    fallback={<span className="sr-only">India</span>}
+                  />
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <Award className="h-4 w-4 text-[var(--emerald-accessible)]" aria-hidden="true" />
@@ -123,8 +128,20 @@ export default function AboutPage() {
                       <MdpMonogramLottie
                         variant="light-on-dark"
                         eager
-                        className="h-24 w-36"
+                        className="h-20 w-32"
                       />
+                      <div
+                        aria-hidden="true"
+                        className="mt-4 flex h-24 w-36 items-center justify-center rounded-2xl bg-[var(--ivory)] p-2 shadow-xs"
+                      >
+                        <Image
+                          src="/illustrations/leadership.svg"
+                          alt=""
+                          width={120}
+                          height={84}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
                       <p className="mt-4 font-display text-2xl font-semibold text-[var(--ivory)]">
                         {siteConfig.ownerName}
                       </p>
@@ -154,6 +171,7 @@ export default function AboutPage() {
               <h2 className="mt-3 font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
                 Tools I rely on in production.
               </h2>
+
               <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-5 shadow-xs">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[var(--emerald-accessible)]">
@@ -164,28 +182,162 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <LottiePlayer
-                  src="/animations/flutter-developer.json"
+                  src="/animations/educational.json"
                   loop
                   className="hidden h-24 w-24 shrink-0 sm:block"
+                  fallback={
+                    <Image
+                      src="/illustrations/educational.svg"
+                      alt=""
+                      width={96}
+                      height={96}
+                      className="h-24 w-24 object-contain"
+                    />
+                  }
                 />
+              </div>
+
+              <div className="mt-4 rounded-2xl border border-[var(--border-dark)] bg-[var(--deep-green)] p-5 text-[var(--ivory)] shadow-xs">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--soft-sage)]">
+                  Core runtime &amp; targets
+                </p>
+                <div className="mt-4 grid grid-cols-3 items-center gap-4">
+                  <div className="flex h-12 items-center justify-center rounded-xl bg-white/8 px-2.5 py-2">
+                    <Image
+                      src="/icons/tech/dart-wordmark-dark.png"
+                      alt="Dart"
+                      width={60}
+                      height={36}
+                      className="h-8 w-auto object-contain"
+                    />
+                  </div>
+                  <div className="flex h-12 items-center justify-center rounded-xl bg-white/8 px-2.5 py-2">
+                    <Image
+                      src="/icons/tech/firebase-wordmark-dark.png"
+                      alt="Firebase"
+                      width={60}
+                      height={36}
+                      className="h-8 w-auto object-contain"
+                    />
+                  </div>
+                  <div className="flex h-12 items-center justify-center rounded-xl bg-white/8 px-2.5 py-2">
+                    <Image
+                      src="/icons/tech/vercel-light-text.png"
+                      alt="Vercel"
+                      width={88}
+                      height={24}
+                      className="h-4 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--border-dark)] pt-3 text-xs text-[var(--soft-sage)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Image
+                      src="/icons/tech/android-light.svg"
+                      alt=""
+                      width={14}
+                      height={14}
+                      className="h-3.5 w-3.5 object-contain"
+                    />
+                    Android
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Image
+                      src="/icons/tech/apple-light.png"
+                      alt=""
+                      width={14}
+                      height={14}
+                      className="h-3.5 w-3.5 object-contain"
+                    />
+                    iOS
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Image
+                      src="/icons/tech/github-light.png"
+                      alt=""
+                      width={14}
+                      height={14}
+                      className="h-3.5 w-3.5 object-contain"
+                    />
+                    GitHub CI
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="space-y-4 lg:col-span-7">
               <ul className="grid gap-3 sm:grid-cols-2">
-                {siteConfig.about.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="flex items-center gap-3 rounded-2xl border border-[var(--border-sage)] bg-white px-5 py-4 text-sm font-medium text-[var(--charcoal)] shadow-xs sm:text-base"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 shrink-0 rounded-full bg-[var(--emerald)]"
-                    />
-                    <span>{skill}</span>
-                  </li>
-                ))}
+                {siteConfig.about.skills.map((skill) => {
+                  const lower = skill.toLowerCase();
+                  let iconSrc = '/icons/tech/flutter.png';
+                  if (lower.includes('dart')) iconSrc = '/icons/tech/dart.png';
+                  else if (lower.includes('firebase')) iconSrc = '/icons/tech/firebase.png';
+                  else if (lower.includes('supabase')) iconSrc = '/icons/tech/supabase.png';
+                  else if (lower.includes('maps')) iconSrc = '/icons/tech/google.png';
+                  else if (lower.includes('rest') || lower.includes('database')) iconSrc = '/icons/tech/database.png';
+                  else if (lower.includes('next')) iconSrc = '/icons/tech/nextjs.svg';
+                  else if (lower.includes('clean')) iconSrc = '/icons/tech/figma.svg';
+
+                  return (
+                    <li
+                      key={skill}
+                      className="flex items-center gap-3 rounded-2xl border border-[var(--border-sage)] bg-white px-5 py-4 text-sm font-medium text-[var(--charcoal)] shadow-xs sm:text-base"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-sage)] bg-[var(--mint)] p-1.5"
+                      >
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          width={20}
+                          height={20}
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                      <span>{skill}</span>
+                    </li>
+                  );
+                })}
               </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-5 shadow-xs">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--emerald-accessible)]">
+                    Daily design &amp; dev workflow
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    {[
+                      { src: '/icons/tech/vscode.png', label: 'VS Code' },
+                      { src: '/icons/tech/antigravity.png', label: 'Antigravity' },
+                      { src: '/icons/tech/figma.svg', label: 'Figma' },
+                      { src: '/icons/tech/canva.svg', label: 'Canva' },
+                      { src: '/icons/tech/chrome.svg', label: 'Chrome DevTools' },
+                      { src: '/icons/tech/nodejs.svg', label: 'Node.js' },
+                      { src: '/icons/tech/python.svg', label: 'Python' },
+                    ].map((tool) => (
+                      <span
+                        key={tool.label}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-sage)] bg-[var(--ivory)] px-3 py-1.5 text-xs font-medium text-[var(--charcoal)]"
+                      >
+                        <Image
+                          src={tool.src}
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="h-3.5 w-3.5 object-contain"
+                        />
+                        {tool.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <LottiePlayer
+                  src="/animations/developer-skill.json"
+                  loop
+                  className="hidden h-20 w-24 shrink-0 sm:block"
+                />
+              </div>
             </div>
           </div>
         </Container>
@@ -194,14 +346,26 @@ export default function AboutPage() {
       <Section band="ivory" bordered compact>
         <Container>
           <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[var(--border-sage)] bg-[var(--deep-green)] p-7 text-[var(--ivory)] sm:p-10 lg:flex-row lg:items-center">
-            <div className="max-w-xl">
-              <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-                Have a project or role in mind?
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--soft-sage)] sm:text-base">
-                Send a short note about what you are building, or review my
-                broader developer portfolio anytime.
-              </p>
+            <div className="flex items-center gap-5">
+              <div
+                aria-hidden="true"
+                className="hidden h-20 w-24 shrink-0 items-center justify-center rounded-2xl bg-[var(--ivory)] p-2 sm:flex"
+              >
+                <LottiePlayer
+                  src="/animations/group-of-people.json"
+                  loop
+                  className="h-16 w-20"
+                />
+              </div>
+              <div className="max-w-xl">
+                <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+                  Have a project or role in mind?
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--soft-sage)] sm:text-base">
+                  Send a short note about what you are building, or review my
+                  broader developer portfolio anytime.
+                </p>
+              </div>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact" variant="emerald">

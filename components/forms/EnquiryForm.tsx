@@ -472,7 +472,13 @@ export function EnquiryForm({
         >
           {status === 'submitting' ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <LottiePlayer
+                src="/animations/sending-loading.json"
+                loop
+                eager
+                className="h-5 w-5 shrink-0"
+                fallback={<Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              />
               Sending enquiry...
             </>
           ) : (

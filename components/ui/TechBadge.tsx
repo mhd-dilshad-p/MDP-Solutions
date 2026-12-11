@@ -13,6 +13,7 @@ import {
 
 interface TechMeta {
   iconSrc?: string;
+  darkIconSrc?: string;
   invertOnDark?: boolean;
   FallbackIcon: typeof Smartphone;
 }
@@ -26,26 +27,79 @@ function getTechMeta(label: string): TechMeta {
   if (lower.includes('dart')) {
     return { iconSrc: '/icons/tech/dart.png', FallbackIcon: Cpu };
   }
-  if (lower.includes('firebase')) {
+  if (lower.includes('firebase') || lower.includes('firestore')) {
     return { iconSrc: '/icons/tech/firebase.png', FallbackIcon: Database };
   }
   if (lower.includes('supabase')) {
     return { iconSrc: '/icons/tech/supabase.png', FallbackIcon: Database };
   }
+  if (lower.includes('backend') || lower.includes('database') || lower.includes('rest')) {
+    return { iconSrc: '/icons/tech/database.png', FallbackIcon: Database };
+  }
   if (lower.includes('google maps')) {
     return { iconSrc: '/icons/tech/google.png', FallbackIcon: Globe };
   }
+  if (lower.includes('next')) {
+    return {
+      iconSrc: '/icons/tech/nextjs.svg',
+      invertOnDark: true,
+      FallbackIcon: Globe,
+    };
+  }
+  if (lower.includes('react')) {
+    return { iconSrc: '/icons/tech/react.svg', FallbackIcon: Cpu };
+  }
+  if (lower.includes('node')) {
+    return { iconSrc: '/icons/tech/nodejs.svg', FallbackIcon: Cpu };
+  }
+  if (lower.includes('python')) {
+    return { iconSrc: '/icons/tech/python.svg', FallbackIcon: Cpu };
+  }
+  if (lower.includes('figma')) {
+    return { iconSrc: '/icons/tech/figma.svg', FallbackIcon: Layers };
+  }
+  if (lower.includes('canva')) {
+    return { iconSrc: '/icons/tech/canva.svg', FallbackIcon: Layers };
+  }
+  if (lower.includes('chrome')) {
+    return { iconSrc: '/icons/tech/chrome.svg', FallbackIcon: Globe };
+  }
+  if (lower.includes('vs code') || lower.includes('vscode')) {
+    return { iconSrc: '/icons/tech/vscode.png', FallbackIcon: Cpu };
+  }
+  if (lower.includes('antigravity')) {
+    return { iconSrc: '/icons/tech/antigravity.png', FallbackIcon: Cpu };
+  }
   if (lower.includes('vercel')) {
-    return { iconSrc: '/icons/tech/vercel.png', invertOnDark: true, FallbackIcon: Globe };
+    return {
+      iconSrc: '/icons/tech/vercel-dark.svg',
+      invertOnDark: true,
+      FallbackIcon: Globe,
+    };
   }
   if (lower.includes('github')) {
-    return { iconSrc: '/icons/tech/github.png', invertOnDark: true, FallbackIcon: Cpu };
+    return {
+      iconSrc: '/icons/tech/github.png',
+      darkIconSrc: '/icons/tech/github-light.png',
+      FallbackIcon: Cpu,
+    };
   }
   if (lower.includes('play store') || lower.includes('playstore')) {
     return { iconSrc: '/icons/tech/playstore.png', FallbackIcon: Smartphone };
   }
+  if (lower.includes('ios') || lower.includes('apple')) {
+    return {
+      iconSrc: '/icons/tech/apple-dark.svg',
+      darkIconSrc: '/icons/tech/apple-light.png',
+      FallbackIcon: Smartphone,
+    };
+  }
   if (lower.includes('android')) {
-    return { iconSrc: '/icons/tech/android.png', FallbackIcon: Smartphone };
+    return {
+      iconSrc: '/icons/tech/android.png',
+      darkIconSrc: '/icons/tech/android-light.svg',
+      FallbackIcon: Smartphone,
+    };
   }
   if (lower.includes('realtime')) {
     return { FallbackIcon: Radio };
@@ -62,8 +116,8 @@ function getTechMeta(label: string): TechMeta {
   if (lower.includes('pdf')) {
     return { FallbackIcon: FileText };
   }
-  if (lower.includes('web') || lower.includes('next')) {
-    return { FallbackIcon: Globe };
+  if (lower.includes('web') || lower.includes('html')) {
+    return { iconSrc: '/icons/tech/html.png', FallbackIcon: Globe };
   }
 
   return { FallbackIcon: Layers };
@@ -75,19 +129,20 @@ interface TechBadgeProps {
 }
 
 export function TechBadge({ label, variant = 'pill' }: TechBadgeProps) {
-  const { iconSrc, invertOnDark, FallbackIcon } = getTechMeta(label);
+  const { iconSrc, darkIconSrc, invertOnDark, FallbackIcon } = getTechMeta(label);
 
   if (variant === 'dark-marquee') {
+    const activeDarkSrc = darkIconSrc ?? iconSrc;
     return (
       <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(234,248,239,0.2)] bg-[rgba(234,248,239,0.08)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--ivory)] sm:text-sm">
-        {iconSrc ? (
+        {activeDarkSrc ? (
           <Image
-            src={iconSrc}
+            src={activeDarkSrc}
             alt=""
             width={16}
             height={16}
             className={`h-4 w-4 shrink-0 object-contain ${
-              invertOnDark ? 'brightness-0 invert' : ''
+              !darkIconSrc && invertOnDark ? 'brightness-0 invert' : ''
             }`}
           />
         ) : (

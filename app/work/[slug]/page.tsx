@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
-  Github,
   Globe,
   Layers,
   LayoutDashboard,
@@ -210,7 +209,13 @@ export default async function CaseStudyPage({
                     variant="emerald"
                     className="w-full sm:w-auto"
                   >
-                    <Smartphone className="h-4 w-4" aria-hidden="true" />
+                    <Image
+                      src="/icons/tech/playstore.png"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
                     Google Play Store
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </ButtonLink>
@@ -234,7 +239,13 @@ export default async function CaseStudyPage({
                     variant="outline-light"
                     className="w-full bg-white sm:w-auto"
                   >
-                    <Github className="h-4 w-4" aria-hidden="true" />
+                    <Image
+                      src="/icons/tech/github.png"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
                     GitHub repository
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </ButtonLink>
@@ -553,7 +564,7 @@ export default async function CaseStudyPage({
               ) : null}
 
               {project.slug === 'fueldost' ? (
-                <div className="mt-4 grid gap-3.5 md:grid-cols-2">
+                <div className="mt-4 grid gap-3.5 md:grid-cols-3">
                   <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-4 shadow-xs">
                     <LottiePlayer
                       src="/animations/calculate.json"
@@ -583,6 +594,74 @@ export default async function CaseStudyPage({
                         Trip distance tracking with eco-drive scoring, FuelPoints rewards, and station finder.
                       </p>
                     </div>
+                  </div>
+                  <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-4 shadow-xs">
+                    <LottiePlayer
+                      src="/animations/map-history.json"
+                      loop
+                      className="h-14 w-14 shrink-0"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--charcoal)]">
+                        Trip History &amp; Cloud Reports
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--charcoal-muted)]">
+                        Synced route history logs, period-over-period comparisons, and downloadable PDF statements.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+              {project.slug === 'alizo' || project.slug === 'nadodi' ? (
+                <div className="mt-4 grid gap-3.5 md:grid-cols-2">
+                  <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-4 shadow-xs">
+                    <LottiePlayer
+                      src="/animations/map-distance.json"
+                      loop
+                      className="h-14 w-14 shrink-0"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--charcoal)]">
+                        Live Route &amp; Dispatch Sync
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--charcoal-muted)]">
+                        Real-time location updates connecting riders, stores, and operators across active trips.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-4 shadow-xs">
+                    <LottiePlayer
+                      src="/animations/map-history.json"
+                      loop
+                      className="h-14 w-14 shrink-0"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--charcoal)]">
+                        Booking &amp; Trip Audit Trail
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--charcoal-muted)]">
+                        Structured route timelines, QR confirmations, and status transitions logged end to end.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+              {project.slug === 'clenza' ? (
+                <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[var(--border-sage)] bg-white p-4 shadow-xs">
+                  <Image
+                    src="/illustrations/active-sports.svg"
+                    alt=""
+                    width={72}
+                    height={56}
+                    className="h-14 w-16 shrink-0 object-contain"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--charcoal)]">
+                      Club &amp; Community Workflows
+                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[var(--charcoal-muted)]">
+                      Structured web platform built for organizing club members, activities, and schedules.
+                    </p>
                   </div>
                 </div>
               ) : null}

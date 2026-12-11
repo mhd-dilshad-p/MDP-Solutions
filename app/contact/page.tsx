@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Clock, Mail, MessageCircle } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight, Clock, MessageCircle } from 'lucide-react';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
+import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
 import { getMailtoUrl, getWhatsAppUrl, siteConfig } from '@/content/site';
@@ -27,22 +29,38 @@ export default async function ContactPage({
     <>
       <Section band="ivory" compact className="pt-10 sm:pt-14">
         <Container>
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"
-              />
-              Start a project
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(2.1rem,5.2vw,4rem)] font-bold leading-[1.05] text-[var(--charcoal)]">
-              Tell me what you&apos;re building.
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--charcoal-muted)] sm:text-lg">
-              Share a quick overview below or message directly on WhatsApp. I work
-              with founders, small businesses, and agencies across Kerala and
-              beyond.
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="max-w-3xl lg:col-span-8">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"
+                />
+                Start a project
+              </p>
+              <h1 className="mt-4 font-display text-[clamp(2.1rem,5.2vw,4rem)] font-bold leading-[1.05] text-[var(--charcoal)]">
+                Tell me what you&apos;re building.
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-[var(--charcoal-muted)] sm:text-lg">
+                Share a quick overview below or message directly on WhatsApp. I work
+                with founders, small businesses, and agencies across Kerala and
+                beyond.
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              className="hidden justify-end lg:col-span-4 lg:flex"
+            >
+              <div className="rounded-3xl border border-[var(--border-sage)] bg-[var(--mint)] p-4 shadow-2xs">
+                <Image
+                  src="/illustrations/welcome.svg"
+                  alt=""
+                  width={220}
+                  height={160}
+                  className="h-36 w-auto object-contain"
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
@@ -78,7 +96,11 @@ export default async function ContactPage({
                     variant="primary"
                     className="w-full justify-center"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <LottiePlayer
+                      src="/animations/call.json"
+                      className="h-5 w-5 shrink-0"
+                      fallback={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                    />
                     Message on WhatsApp
                   </ButtonLink>
                   <ButtonLink
@@ -86,7 +108,13 @@ export default async function ContactPage({
                     variant="outline-light"
                     className="w-full justify-center bg-[var(--ivory)]"
                   >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <Image
+                      src="/icons/social/gmail.png"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
                     {siteConfig.contact.email}
                   </ButtonLink>
                 </div>
@@ -103,8 +131,27 @@ export default async function ContactPage({
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-wipe inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[var(--charcoal)]"
+                        className="link-wipe inline-flex min-h-[36px] items-center gap-2 text-sm font-medium text-[var(--charcoal)]"
                       >
+                        {social.platform === 'linkedin' ? (
+                          <LottiePlayer
+                            src="/animations/linkedin-black.json"
+                            className="h-5 w-5 shrink-0"
+                          />
+                        ) : social.platform === 'github' ? (
+                          <LottiePlayer
+                            src="/animations/github-logo.json"
+                            className="h-5 w-5 shrink-0"
+                          />
+                        ) : (
+                          <Image
+                            src="/icons/social/instagram.png"
+                            alt=""
+                            width={18}
+                            height={18}
+                            className="h-4 w-4 shrink-0 rounded-xs object-contain"
+                          />
+                        )}
                         <span>{social.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
