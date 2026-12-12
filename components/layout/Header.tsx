@@ -90,30 +90,17 @@ export function Header() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const showBar = !isHome || pastHero || isOpen;
-
   return (
     <>
       <AnimatePresence>
-        {showBar ? (
-          <motion.header
-            key={isHome ? 'home-floating-header' : 'inner-sticky-header'}
-            initial={
-              isHome && !prefersReduced
-                ? { y: -88, opacity: 0 }
-                : false
-            }
-            animate={{ y: 0, opacity: 1 }}
-            exit={
-              isHome && !prefersReduced
-                ? { y: -88, opacity: 0 }
-                : { opacity: 0 }
-            }
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className={`${
-              isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'
-            } z-40 w-full px-3 pt-3 sm:px-6 sm:pt-4`}
-          >
+        <motion.header
+          key="site-sticky-header"
+          initial={prefersReduced ? false : { y: -18, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          data-scrolled={scrolled || pastHero ? 'true' : 'false'}
+          className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6 sm:pt-4"
+        >
             <div
               className={`mx-auto flex max-w-[1180px] items-center justify-between gap-4 rounded-full border px-3.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
                 scrolled
@@ -178,7 +165,6 @@ export function Header() {
               </button>
             </div>
           </motion.header>
-        ) : null}
       </AnimatePresence>
 
       <dialog

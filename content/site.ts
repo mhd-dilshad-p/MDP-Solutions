@@ -65,11 +65,12 @@ export const siteConfig = {
   ] satisfies SocialLink[],
 
   hero: {
-    headline: 'Flutter apps and websites, built end to end.',
+    studioBadge: 'Digital Product Studio',
+    headline: 'Ideas into digital reality.',
     subline:
-      "I'm Mohammed Dilshad P, a Flutter developer from Kerala. I design, build and ship mobile apps, websites and admin dashboards for businesses and startups.",
+      "From concept to launch, I design and build thoughtful mobile apps, websites and admin platforms for businesses and startups. Have a project in mind? Let's turn your idea into a product ready for the real world.",
     primaryCta: 'Start a project',
-    secondaryCta: 'See my work',
+    secondaryCta: 'Explore my work',
   },
 
   about: {
