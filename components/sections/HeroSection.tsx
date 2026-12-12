@@ -40,12 +40,13 @@ export function HeroSection() {
 
   const mobileRowOne = ecosystem.slice(0, 9);
   const mobileRowTwo = ecosystem.slice(9);
+  const desktopRowTwo = [...ecosystem.slice(9), ...ecosystem.slice(0, 9)];
 
   return (
     <section
       id="hero-section"
       data-band="ivory"
-      className="relative overflow-hidden bg-[var(--ivory)] pb-5 pt-3 text-[var(--charcoal)] sm:pb-6 sm:pt-4 lg:pb-6 lg:pt-3 xl:pb-7 xl:pt-4"
+      className="relative overflow-hidden bg-[var(--ivory)] pb-5 pt-3 text-[var(--charcoal)] sm:pb-6 sm:pt-4 lg:pb-5 lg:pt-3 xl:pb-6 xl:pt-4"
     >
       {/* Subtle pale sage & emerald ambient studio glow */}
       <div
@@ -196,12 +197,12 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Block E (Desktop): Full-Width Borderless Tech Marquee grounded lower near hero bottom */}
+          {/* Block E (Desktop): Full-Width Dual Opposite-Direction Borderless Tech Marquees */}
           <div
             aria-label="Technology stack marquee"
             className="hidden pt-4 lg:col-span-12 lg:col-start-1 lg:row-start-4 lg:block xl:pt-5"
           >
-            <div className="marquee-container relative overflow-hidden pt-1 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="marquee-container space-y-2.5 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
               {prefersReduced ? (
                 <div className="flex flex-wrap items-center justify-center gap-6">
                   {ecosystem.map((item, idx) => (
@@ -215,18 +216,35 @@ export function HeroSection() {
                   ))}
                 </div>
               ) : (
-                <div className="marquee-track items-center gap-8 xl:gap-11">
-                  {[...ecosystem, ...ecosystem].map((item, idx) => (
-                    <TechEcosystemTile
-                      key={`dt-${item.id}-${idx}`}
-                      item={item}
-                      index={idx % ecosystem.length}
-                      prefersReduced={prefersReduced}
-                      ariaHidden={idx >= ecosystem.length ? true : undefined}
-                      className="w-[88px] xl:w-[94px]"
-                    />
-                  ))}
-                </div>
+                <>
+                  {/* Top Row: Right -> Left */}
+                  <div className="marquee-track items-center gap-8 xl:gap-11">
+                    {[...ecosystem, ...ecosystem].map((item, idx) => (
+                      <TechEcosystemTile
+                        key={`dt-rtl-${item.id}-${idx}`}
+                        item={item}
+                        index={idx % ecosystem.length}
+                        prefersReduced={prefersReduced}
+                        ariaHidden={idx >= ecosystem.length ? true : undefined}
+                        className="w-[88px] xl:w-[94px]"
+                      />
+                    ))}
+                  </div>
+
+                  {/* Bottom Row: Left -> Right */}
+                  <div className="marquee-track-reverse items-center gap-8 xl:gap-11">
+                    {[...desktopRowTwo, ...desktopRowTwo].map((item, idx) => (
+                      <TechEcosystemTile
+                        key={`dt-ltr-${item.id}-${idx}`}
+                        item={item}
+                        index={idx % desktopRowTwo.length}
+                        prefersReduced={prefersReduced}
+                        ariaHidden={idx >= desktopRowTwo.length ? true : undefined}
+                        className="w-[88px] xl:w-[94px]"
+                      />
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           </div>

@@ -1,128 +1,181 @@
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 import { Reveal } from '@/components/motion/Primitives';
 import { ButtonLink } from '@/components/ui/Button';
-import { Container, Section, SectionHeader } from '@/components/ui/Section';
+import { Container, Section } from '@/components/ui/Section';
 import { services } from '@/content/services';
 
-const serviceVisualMap: Record<
-  string,
-  {
-    iconSrc: string;
-    illustrationSrc: string;
-    width: number;
-    height: number;
-  }
-> = {
+interface ServiceCardVisual {
+  iconSrc?: string;
+  illustrationSrc: string;
+  width: number;
+  height: number;
+  tone: 'mint' | 'warm';
+}
+
+const serviceVisualMap: Record<string, ServiceCardVisual> = {
   'mobile-apps': {
     iconSrc: '/icons/tech/flutter.png',
     illustrationSrc: '/illustrations/services/mobile-apps.png',
     width: 1327,
     height: 1186,
+    tone: 'mint',
   },
   'websites-web-apps': {
     iconSrc: '/icons/tech/chrome.svg',
     illustrationSrc: '/illustrations/services/websites-web-apps.png',
     width: 1536,
     height: 1024,
+    tone: 'warm',
   },
   'admin-dashboards': {
-    iconSrc: '/icons/tech/figma.svg',
     illustrationSrc: '/illustrations/services/admin-dashboards.png',
     width: 1536,
     height: 1024,
+    tone: 'warm',
   },
   'backend-maintenance': {
     iconSrc: '/icons/tech/database.png',
     illustrationSrc: '/illustrations/services/backend-maintenance.png',
     width: 1536,
     height: 1024,
+    tone: 'mint',
   },
 };
 
 export function ServicesPreviewSection() {
   return (
-    <Section id="services" band="ivory" bordered>
-      <Container>
-        <SectionHeader
-          eyebrow="02 Services"
-          title="What I build."
-          description="From the first screen sketch to store launch and ongoing maintenance, everything stays under one roof."
-          band="ivory"
-          action={
+    <Section id="services" band="ivory" bordered compact>
+      <Container className="xl:max-w-[1280px]">
+        <div className="mb-8 flex flex-col gap-5 sm:mb-10 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"
+              />
+              02 Services
+            </p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#17231D]">
+              What I{' '}
+              <span className="relative inline-block whitespace-nowrap">
+                build.
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 14"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-[#159B55]/85"
+                >
+                  <path
+                    d="M3 10.5C52 3.8 118 2.8 176 8.2"
+                    stroke="currentColor"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+            <p className="mt-3.5 text-base text-[var(--charcoal-muted)] sm:text-lg">
+              From the first screen sketch to store launch and ongoing maintenance, everything stays under one roof.
+            </p>
+          </div>
+          <div className="shrink-0">
             <ButtonLink href="/services" variant="outline-light" className="bg-white">
               Explore services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-          }
-        />
+          </div>
+        </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {services.map((service, idx) => {
             const visual = serviceVisualMap[service.id] ?? {
               iconSrc: '/icons/tech/flutter.png',
               illustrationSrc: '/illustrations/services/mobile-apps.png',
               width: 1327,
               height: 1186,
+              tone: 'mint',
             };
+
+            const cardTheme =
+              visual.tone === 'mint'
+                ? 'border-[#BCE3C8] bg-[linear-gradient(135deg,#F3FCF6_0%,#FCFEFC_48%,#DBF5E4_100%)] hover:border-[#159B55]'
+                : 'border-[#EED7B4] bg-[linear-gradient(135deg,#FFFDF9_0%,#FFFAF0_52%,#FCEAD0_100%)] hover:border-[#159B55]';
 
             return (
               <Reveal key={service.id} delay={idx * 0.05}>
-                <article className="group relative flex h-full flex-col justify-between rounded-3xl border border-[var(--border-sage)] bg-[var(--mint)] p-6 transition-all hover:border-[var(--emerald)] hover:shadow-[0_14px_34px_-16px_rgba(16,59,43,0.16)] sm:p-8">
-                  <div className="flex flex-1 flex-col justify-between gap-4">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-sage)] bg-white p-2 shadow-xs">
-                        <Image
-                          src={visual.iconSrc}
-                          alt=""
-                          width={32}
-                          height={32}
-                          className="h-full w-full object-contain"
-                        />
+                <article
+                  className={`group relative grid h-full grid-cols-1 items-center gap-4 overflow-hidden rounded-[24px] border px-5 py-5 shadow-[0_14px_34px_-18px_rgba(16,59,43,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-16px_rgba(16,59,43,0.22)] sm:grid-cols-[1fr_165px] sm:px-6 sm:py-5 md:grid-cols-[1fr_150px] lg:grid-cols-[1fr_195px] lg:px-7 lg:py-5 xl:grid-cols-[1fr_220px] xl:gap-5 ${cardTheme}`}
+                >
+                  {/* Subtle ambient glow matching card tone behind illustration */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-12 top-1/2 h-48 w-48 -translate-y-1/2 rounded-full blur-2xl ${
+                      visual.tone === 'mint'
+                        ? 'bg-[#B8E5A0]/45'
+                        : 'bg-[#F6D39D]/45'
+                    }`}
+                  />
+
+                  <div className="relative z-10 min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCE8DF] bg-white p-2 shadow-xs">
+                        {visual.iconSrc ? (
+                          <Image
+                            src={visual.iconSrc}
+                            alt=""
+                            width={30}
+                            height={30}
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <LayoutDashboard
+                            aria-hidden="true"
+                            className="h-5 w-5 text-[#0F5132]"
+                            strokeWidth={2}
+                          />
+                        )}
                       </span>
 
-                      <span className="font-display text-sm font-bold text-[var(--emerald-accessible)]">
+                      <span className="inline-flex items-center rounded-full bg-[#DCEFE2] px-2.5 py-0.5 font-display text-xs font-bold text-[#0F5132]">
                         {service.number}
                       </span>
                     </div>
 
-                    <div className="mt-2 grid grid-cols-[1fr_108px] items-center gap-3 sm:grid-cols-[1fr_118px] md:grid-cols-[1fr_144px] lg:grid-cols-[1fr_184px] xl:grid-cols-[1fr_214px] xl:gap-5">
-                      <div className="min-w-0">
-                        <h3 className="font-display text-xl font-bold tracking-tight text-[var(--charcoal)] sm:text-2xl">
-                          <Link
-                            href={`/services#${service.id}`}
-                            className="after:absolute after:inset-0 focus-visible:outline-none"
-                          >
-                            {service.title}
-                          </Link>
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[var(--charcoal-muted)] sm:text-base">
-                          {service.summary}
-                        </p>
-                      </div>
-
-                      <div
-                        aria-hidden="true"
-                        className="relative flex h-[108px] w-full items-center justify-end sm:h-[116px] md:h-[132px] lg:h-[156px] xl:h-[172px]"
+                    <h3 className="mt-3.5 font-display text-xl font-bold tracking-tight text-[#17231D] xl:text-[22px]">
+                      <Link
+                        href={`/services#${service.id}`}
+                        className="after:absolute after:inset-0 focus-visible:outline-none"
                       >
-                        <Image
-                          src={visual.illustrationSrc}
-                          alt=""
-                          width={visual.width}
-                          height={visual.height}
-                          sizes="(max-width: 639px) 108px, (max-width: 1023px) 144px, 214px"
-                          className="h-full w-full object-contain object-right drop-shadow-[0_14px_22px_rgba(16,59,43,0.16)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.03]"
-                        />
-                      </div>
+                        {service.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#3D4F45]">
+                      {service.summary}
+                    </p>
+
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#0F5132]">
+                      <span>See what&apos;s included</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-2 border-t border-[var(--border-sage)] pt-4 text-sm font-semibold text-[var(--deep-green)]">
-                    <span>See what&apos;s included</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
+                  <div
+                    aria-hidden="true"
+                    className="relative z-10 flex h-[150px] w-full items-center justify-center sm:h-[170px] sm:justify-end md:h-[165px] lg:h-[192px] xl:h-[208px]"
+                  >
+                    <Image
+                      src={visual.illustrationSrc}
+                      alt=""
+                      width={visual.width}
+                      height={visual.height}
+                      sizes="(max-width: 639px) 220px, (max-width: 1023px) 165px, 220px"
+                      className="h-full w-full object-contain object-center sm:object-right drop-shadow-[0_16px_26px_rgba(16,59,43,0.18)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.03]"
                     />
                   </div>
                 </article>

@@ -11,7 +11,12 @@ import {
 
 export function FeaturedWorkSection() {
   return (
-    <Section id="featured-work" band="mint" bordered>
+    <Section
+      id="featured-work"
+      band="mint"
+      bordered
+      className="!pt-10 sm:!pt-12 lg:!pt-14"
+    >
       <Container>
         <SectionHeader
           eyebrow="01 Featured work"
