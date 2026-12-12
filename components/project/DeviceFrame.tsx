@@ -75,28 +75,28 @@ export function IphoneProShell({
 }: IphoneProShellProps) {
   const outerRadius =
     size === 'compact'
-      ? 'rounded-[2rem]'
+      ? 'rounded-[1.28rem] sm:rounded-[1.45rem] lg:rounded-[1.6rem]'
       : size === 'hero'
-        ? 'rounded-[2.75rem]'
-        : 'rounded-[2.45rem]';
+        ? 'rounded-[2.4rem]'
+        : 'rounded-[2.25rem]';
 
   const bezelPadding =
     size === 'compact'
-      ? 'rounded-[1.9rem] p-[4px]'
+      ? 'rounded-[1.2rem] p-[3.5px] sm:rounded-[1.36rem] sm:p-[4px] lg:rounded-[1.5rem]'
       : size === 'hero'
-        ? 'rounded-[2.62rem] p-[6px]'
-        : 'rounded-[2.32rem] p-[5px] sm:p-[6px]';
+        ? 'rounded-[2.28rem] p-[6px]'
+        : 'rounded-[2.14rem] p-[5px] sm:p-[6px]';
 
   const screenRadius =
     size === 'compact'
-      ? 'rounded-[1.58rem]'
+      ? 'rounded-[1rem] sm:rounded-[1.14rem] lg:rounded-[1.26rem]'
       : size === 'hero'
-        ? 'rounded-[2.15rem]'
-        : 'rounded-[1.9rem]';
+        ? 'rounded-[1.92rem]'
+        : 'rounded-[1.8rem]';
 
   const islandSize =
     size === 'compact'
-      ? 'top-[6px] h-[10px] w-[42px] px-[4px]'
+      ? 'top-[5px] h-[8px] w-[32px] px-[3px] sm:top-[6px] sm:h-[9px] sm:w-[38px] sm:px-[4px]'
       : size === 'hero'
         ? 'top-[9px] h-[14px] w-[60px] px-[5px]'
         : 'top-[8px] h-[12px] w-[52px] px-[4.5px]';

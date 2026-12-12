@@ -107,20 +107,9 @@ export function Header() {
           <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="group inline-flex min-h-[44px] items-center gap-3 rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[44px] items-center rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
             >
               <BrandWordmark theme="light" size="md" showBadge={false} />
-              <span className="hidden items-center gap-1.5 rounded-full border border-[#DCE5DA] bg-[#E7F0E4]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F5132] sm:inline-flex">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span
-                    className={`absolute inline-flex h-full w-full rounded-full bg-[#159B55] opacity-70 ${
-                      prefersReduced ? '' : 'animate-ping'
-                    }`}
-                  />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#159B55]" />
-                </span>
-                <span>Available</span>
-              </span>
             </Link>
 
             {/* Desktop & Tablet animated pill track + CTA */}

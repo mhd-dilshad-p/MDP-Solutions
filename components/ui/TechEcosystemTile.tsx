@@ -19,40 +19,43 @@ interface TechEcosystemTileProps {
 }
 
 /**
- * Physical warm-ivory technology card displaying a large official brand logo
- * and clear technology name with subtle hover elevation and emerald glow.
+ * Clean borderless technology mark displaying a large official brand logo
+ * and readable technology name directly on the studio canvas with subtle hover lift.
  */
 export function TechEcosystemTile({
   item,
   index,
   prefersReduced,
   className = '',
-}: TechEcosystemTileProps) {
+  compact = false,
+}: TechEcosystemTileProps & { compact?: boolean }) {
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.96 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.94 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
-        duration: 0.48,
+        duration: 0.45,
         delay: prefersReduced ? 0 : 0.045 * index,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative flex flex-col items-center justify-center gap-2 rounded-[20px] border border-[#D8E2D6] bg-gradient-to-b from-white/95 to-[#FBF8F1]/95 px-3 py-3 text-center shadow-[0_14px_30px_-14px_rgba(15,81,50,0.16),0_2px_6px_-2px_rgba(23,35,29,0.05)] ring-1 ring-inset ring-white/85 backdrop-blur-[6px] transition-all duration-200 hover:-translate-y-1 hover:border-[#159B55]/60 hover:shadow-[0_22px_38px_-14px_rgba(21,155,85,0.28),0_0_0_1px_rgba(21,155,85,0.16)] ${className}`}
+      className={`group relative flex shrink-0 flex-col items-center justify-center gap-1.5 px-2 py-1.5 text-center transition-transform duration-200 hover:-translate-y-1 ${className}`}
     >
       <div
         aria-hidden="true"
-        className="flex h-11 w-11 items-center justify-center transition-transform duration-200 group-hover:scale-110 xl:h-[52px] xl:w-[52px]"
+        className={`flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${
+          compact ? 'h-11 w-11' : 'h-12 w-12 xl:h-[52px] xl:w-[52px]'
+        }`}
       >
         <Image
           src={item.iconSrc}
           alt=""
           width={56}
           height={56}
-          className="h-full w-full object-contain drop-shadow-[0_4px_10px_rgba(15,81,50,0.08)]"
+          className="h-full w-full object-contain drop-shadow-[0_8px_16px_rgba(15,81,50,0.12)] group-hover:drop-shadow-[0_12px_22px_rgba(21,155,85,0.28)]"
         />
       </div>
 
-      <span className="font-display text-[13px] font-semibold leading-tight tracking-tight text-[#17231D]">
+      <span className="font-display text-[12.5px] font-semibold leading-tight tracking-tight text-[#17231D] sm:text-[13px]">
         {item.name}
       </span>
     </motion.div>

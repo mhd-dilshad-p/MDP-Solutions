@@ -25,51 +25,51 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     src: '/projects/fueldost/logo.png',
     name: 'FuelDost',
     desktopX: -124,
-    desktopY: -66,
+    desktopY: -62,
     mobileX: -64,
     mobileY: -124,
-    compactX: -43,
-    compactY: -86,
+    compactX: -42,
+    compactY: -84,
     delay: 0,
   },
   {
     src: '/projects/havlo/logo.png',
     name: 'Havlo',
     desktopX: 0,
-    desktopY: -82,
+    desktopY: -78,
     mobileX: 0,
     mobileY: -148,
     compactX: 0,
-    compactY: -104,
+    compactY: -102,
     delay: 0.05,
   },
   {
     src: '/projects/alizo/logo.png',
     name: 'Alizo',
     desktopX: 124,
-    desktopY: -66,
+    desktopY: -62,
     mobileX: 64,
     mobileY: -124,
-    compactX: 43,
-    compactY: -86,
+    compactX: 42,
+    compactY: -84,
     delay: 0.1,
   },
   {
     src: '/projects/aquakair/logo.png',
     name: 'Aqua Kair',
     desktopX: -148,
-    desktopY: 2,
+    desktopY: 4,
     mobileX: 0,
     mobileY: -88,
     compactX: 0,
-    compactY: -62,
+    compactY: -60,
     delay: 0.15,
   },
   {
     src: '/projects/clenza/logo.png',
     name: 'Clenza',
-    desktopX: 28,
-    desktopY: 82,
+    desktopX: 0,
+    desktopY: 92,
     mobileX: 0,
     mobileY: 92,
     compactX: 0,
@@ -79,34 +79,34 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
   {
     src: '/projects/adamtravels/logo-adam.png',
     name: 'Adam Travels',
-    desktopX: -66,
-    desktopY: 74,
+    desktopX: -116,
+    desktopY: 70,
     mobileX: -64,
     mobileY: 124,
-    compactX: -43,
-    compactY: 86,
+    compactX: -42,
+    compactY: 84,
     delay: 0.25,
   },
   {
     src: '/projects/vilavo/logo.png',
     name: 'Vilavo',
     desktopX: 148,
-    desktopY: 2,
+    desktopY: 4,
     mobileX: 64,
     mobileY: 124,
-    compactX: 43,
-    compactY: 86,
+    compactX: 42,
+    compactY: 84,
     delay: 0.3,
   },
   {
     src: '/projects/nadodi/logo.png',
     name: 'Nadodi Travels',
-    desktopX: 122,
-    desktopY: 74,
+    desktopX: 118,
+    desktopY: 70,
     mobileX: 0,
     mobileY: 152,
     compactX: 0,
-    compactY: 106,
+    compactY: 104,
     delay: 0.35,
   },
 ];
@@ -206,12 +206,12 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-3 text-[var(--charcoal)] select-none sm:p-6"
     >
-      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.6] sm:scale-[0.78] lg:scale-[0.76] xl:scale-[0.94]">
+      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.6] sm:scale-[0.78] lg:scale-[0.82] xl:scale-[0.98]">
         <SplashAppOrbitLayer mode="desktop" prefersReduced={prefersReduced} />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center">
-        <div className="relative flex h-[54px] w-[86px] items-center justify-center overflow-hidden rounded-[0.95rem] bg-[#012F22] p-2 shadow-[0_20px_40px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[68px] sm:w-[106px] sm:rounded-[1.15rem] sm:p-2.5 lg:h-[74px] lg:w-[114px] lg:rounded-[1.2rem] lg:p-2.5 xl:h-[86px] xl:w-[134px] xl:rounded-[1.4rem] xl:p-3">
+      <div className="relative z-10 -mt-1.5 flex flex-col items-center">
+        <div className="relative flex h-[48px] w-[80px] items-center justify-center overflow-hidden rounded-[0.85rem] bg-[#012F22] p-1.5 shadow-[0_18px_36px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[60px] sm:w-[98px] sm:rounded-[1rem] sm:p-2 lg:h-[64px] lg:w-[104px] lg:rounded-[1.1rem] lg:p-2 xl:h-[74px] xl:w-[122px] xl:rounded-[1.25rem] xl:p-2.5">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -223,11 +223,11 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
             variant="apple-icon"
             eager
             loop
-            className="relative z-10 h-8 w-14 sm:h-10 sm:w-18 lg:h-11 lg:w-18 xl:h-13 xl:w-22"
+            className="relative z-10 h-7 w-12 sm:h-9 sm:w-16 lg:h-10 lg:w-16 xl:h-12 xl:w-20"
           />
         </div>
 
-        <p className="mt-1 rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-1.5 sm:px-2.5 sm:text-[10.5px] lg:text-[11px] xl:text-[13px]">
+        <p className="mt-1 rounded-full bg-white px-2 py-0.5 font-display text-[8.5px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-1 sm:px-2.5 sm:text-[10px] lg:text-[10.5px] xl:text-[12.5px]">
           MDP Solutions
         </p>
       </div>

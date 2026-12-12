@@ -223,6 +223,36 @@ h4,
   animation: hero-stream-down 28s linear infinite;
 }
 
+@keyframes hero-pingpong-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-34%, 0, 0);
+  }
+}
+
+@keyframes hero-pingpong-ltr {
+  0% {
+    transform: translate3d(-34%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.hero-pingpong-rtl {
+  display: flex;
+  width: max-content;
+  animation: hero-pingpong-rtl 14s ease-in-out infinite alternate;
+}
+
+.hero-pingpong-ltr {
+  display: flex;
+  width: max-content;
+  animation: hero-pingpong-ltr 14s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
@@ -232,8 +262,16 @@ h4,
   .hero-icon-float,
   .hero-stream-right,
   .hero-stream-left,
-  .hero-stream-down {
+  .hero-stream-down,
+  .hero-pingpong-rtl,
+  .hero-pingpong-ltr {
     animation: none;
+  }
+  .hero-pingpong-rtl,
+  .hero-pingpong-ltr {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .link-wipe::after {
     transition: none;
