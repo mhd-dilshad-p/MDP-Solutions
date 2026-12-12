@@ -36,7 +36,7 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
     src: '/projects/havlo/logo.png',
     name: 'Havlo',
     desktopX: 0,
-    desktopY: -78,
+    desktopY: -94,
     mobileX: 0,
     mobileY: -148,
     compactX: 0,

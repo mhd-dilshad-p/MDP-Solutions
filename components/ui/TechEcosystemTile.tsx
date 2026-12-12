@@ -28,14 +28,16 @@ export function TechEcosystemTile({
   prefersReduced,
   className = '',
   compact = false,
-}: TechEcosystemTileProps & { compact?: boolean }) {
+  ariaHidden,
+}: TechEcosystemTileProps & { compact?: boolean; ariaHidden?: boolean }) {
   return (
     <motion.div
+      aria-hidden={ariaHidden}
       initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.94 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
         duration: 0.45,
-        delay: prefersReduced ? 0 : 0.045 * index,
+        delay: prefersReduced ? 0 : 0.045 * Math.min(index, 8),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={`group relative flex shrink-0 flex-col items-center justify-center gap-1.5 px-2 py-1.5 text-center transition-transform duration-200 hover:-translate-y-1 ${className}`}

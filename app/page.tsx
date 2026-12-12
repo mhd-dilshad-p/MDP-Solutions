@@ -4,7 +4,6 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { HomeCtaSection } from '@/components/sections/HomeCtaSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { ServicesPreviewSection } from '@/components/sections/ServicesPreviewSection';
-import { TechMarquee } from '@/components/sections/TechMarquee';
 import { projects } from '@/content/projects';
 import { siteConfig } from '@/content/site';
 import { warnDraftProjects } from '@/lib/project-media';
@@ -61,7 +60,6 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
-      <TechMarquee />
       <FeaturedWorkSection />
       <ServicesPreviewSection />
       <ProcessSection />
