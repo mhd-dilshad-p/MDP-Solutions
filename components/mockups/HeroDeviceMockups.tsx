@@ -307,7 +307,7 @@ export function DesktopHeroDevices() {
     <div
       role="img"
       aria-label="MDP Solutions animated monogram and app icons showcased on a MacBook Pro and iPhone"
-      className="relative mx-auto w-full max-w-[660px] py-4 lg:py-6"
+      className="relative mx-auto w-full max-w-[680px] pb-3 pt-4 sm:pt-3 lg:pb-2 lg:pt-2"
     >
       {/* Soft natural studio mint lighting behind hardware */}
       <div
@@ -315,14 +315,14 @@ export function DesktopHeroDevices() {
         className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_55%_45%,rgba(21,155,85,0.16),rgba(234,248,239,0.75)_45%,transparent_72%)]"
       />
 
-      {/* MacBook Pro Hardware Assembly — enlarged desktop prominence */}
+      {/* MacBook Pro Hardware Assembly — shifted right to frame companion iPhone beside it */}
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto w-full lg:ml-auto lg:mr-0 lg:w-[94%] transition-transform duration-500 ease-out md:[transform:perspective(1600px)_rotateY(-6deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
+        className="relative z-10 ml-auto mr-0 w-[85%] transition-transform duration-500 ease-out sm:w-[85%] lg:w-[84%] xl:w-[85%] md:[transform:perspective(1600px)_rotateY(-6deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
       >
-        <div className="relative mx-auto w-[94%] rounded-t-[1.35rem] rounded-b-[0.45rem] bg-gradient-to-b from-[#2A332F] via-[#171E1B] to-[#111714] p-[8px] pb-[10px] shadow-[0_28px_60px_-15px_rgba(16,59,43,0.34)] ring-1 ring-white/15">
+        <div className="relative mx-auto w-[95%] rounded-t-[1.35rem] rounded-b-[0.45rem] bg-gradient-to-b from-[#2A332F] via-[#171E1B] to-[#111714] p-[8px] pb-[10px] shadow-[0_28px_60px_-15px_rgba(16,59,43,0.34)] ring-1 ring-white/15">
           {/* Top Camera Notch */}
           <div
             aria-hidden="true"
@@ -350,12 +350,12 @@ export function DesktopHeroDevices() {
         </div>
       </motion.div>
 
-      {/* Overlapping Companion iPhone Pro — cleanly sized foreground phone without crowding MacBook center */}
+      {/* Overlapping Companion iPhone Pro — moved up beside the MacBook left side */}
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 26 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 -mt-24 -ml-1 w-[114px] transition-transform duration-500 ease-out sm:-mt-28 sm:-ml-2 sm:w-[138px] lg:-mt-24 lg:-ml-3 lg:w-[132px] xl:-mt-32 xl:-ml-4 xl:w-[162px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
+        className="absolute bottom-1 left-0 z-20 w-[104px] transition-transform duration-500 ease-out sm:bottom-1 sm:w-[132px] lg:bottom-1 lg:w-[128px] xl:bottom-1 xl:w-[152px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
       >
         <IphoneProShell
           size="compact"

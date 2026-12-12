@@ -45,9 +45,10 @@ const HERO_CAPABILITIES = [
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const ecosystem: readonly HeroTechItem[] = siteConfig.hero.techEcosystem;
-  const upperTech = ecosystem.filter((t) => t.zone === 'upper');
-  const leftTech = ecosystem.filter((t) => t.zone === 'left');
-  const lowerRightTech = ecosystem.filter((t) => t.zone === 'right');
+  const leftBottomTech = ecosystem.filter(
+    (t) => t.zone === 'left' || t.zone === 'right',
+  );
+  const rightBottomTech = ecosystem.filter((t) => t.zone === 'upper');
 
   const mobileRowOne = ecosystem.slice(0, 4);
   const mobileRowTwo = ecosystem.slice(4, 8);
@@ -56,7 +57,7 @@ export function HeroSection() {
     <section
       id="hero-section"
       data-band="ivory"
-      className="relative overflow-hidden bg-[var(--ivory)] pb-10 pt-4 text-[var(--charcoal)] sm:pb-12 sm:pt-6 lg:pb-12 lg:pt-6 xl:pb-14 xl:pt-8"
+      className="relative overflow-hidden bg-[var(--ivory)] pb-10 pt-4 text-[var(--charcoal)] sm:pb-12 sm:pt-6 lg:pb-10 lg:pt-4 xl:pb-14 xl:pt-8"
     >
       {/* Subtle pale sage & emerald ambient studio glow */}
       <div
@@ -65,9 +66,9 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10 xl:max-w-[1360px]">
-        <div className="grid items-start gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-6 lg:gap-y-5 xl:gap-x-8">
+        <div className="grid items-start gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_auto] lg:gap-x-8 lg:gap-y-3.5 xl:gap-x-10 xl:gap-y-5">
           {/* Block A: Headline (Mobile 1st; Desktop top-left) */}
-          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pt-2">
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pt-1">
             <h1 className="font-display text-[clamp(2.35rem,4.5vw,4.1rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[#17231D]">
               Ideas into <br className="hidden sm:inline" />
               digital{' '}
@@ -91,91 +92,10 @@ export function HeroSection() {
             </h1>
           </div>
 
-          {/* Block B1: Expanded Device Showcase + Desktop Borderless Tech Constellation (Mobile 2nd right under Headline; Desktop Right 7 cols) */}
+          {/* Block B1: Clean Enlarged MacBook + Side-by-Side Companion iPhone Showcase (Mobile 2nd right under Headline; Desktop Right 7 cols) */}
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1 lg:self-center">
-            <div className="relative">
-              {/* Subtle curved orbital track behind desktop borderless technology icons */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 740 460"
-                fill="none"
-                className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-              >
-                <ellipse
-                  cx="395"
-                  cy="265"
-                  rx="320"
-                  ry="200"
-                  stroke="#0F5132"
-                  strokeOpacity="0.14"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 8"
-                />
-                <circle cx="110" cy="145" r="4" fill="#B8E5A0" />
-                <circle cx="670" cy="145" r="4" fill="#B8E5A0" />
-                <circle cx="395" cy="65" r="4.5" fill="#159B55" fillOpacity="0.45" />
-              </svg>
-
-              {/* Desktop Upper Arc Row: Flutter, Dart, Firebase, Supabase (borderless icons + labels) */}
-              <div
-                aria-label="Core and cloud technologies"
-                className="relative z-20 mb-1 hidden items-end justify-end gap-8 pr-6 lg:flex xl:mb-2 xl:gap-12 xl:pr-10"
-              >
-                {upperTech.map((item, idx) => {
-                  const archOffset =
-                    idx === 0 || idx === upperTech.length - 1
-                      ? 'translate-y-2.5'
-                      : 'translate-y-0';
-                  return (
-                    <TechEcosystemTile
-                      key={item.id}
-                      item={item}
-                      index={idx}
-                      prefersReduced={prefersReduced}
-                      className={`w-[88px] xl:w-[98px] ${archOffset}`}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Main Stage: Left (Next.js, Web) + Right-aligned Enlarged MacBook & iPhone + Bottom-Right Under-MacBook (Android, iOS) */}
-              <div className="relative z-10 flex items-start justify-center lg:justify-end lg:gap-2 xl:gap-4">
-                {/* Desktop Left Side Icons: Next.js, Web */}
-                <div className="hidden shrink-0 flex-col gap-5 pt-4 lg:flex xl:gap-6 xl:pt-6">
-                  {leftTech.map((item, idx) => (
-                    <TechEcosystemTile
-                      key={item.id}
-                      item={item}
-                      index={4 + idx}
-                      prefersReduced={prefersReduced}
-                      className={`w-[86px] xl:w-[96px] ${
-                        idx === 0 ? 'translate-x-2' : ''
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                {/* Enlarged MacBook + Foreground Companion iPhone + Android & iOS tucked into open space under MacBook */}
-                <div className="relative mx-auto w-full max-w-[356px] sm:max-w-[510px] lg:ml-auto lg:mr-0 lg:max-w-[500px] xl:max-w-[605px]">
-                  <DesktopHeroDevices />
-
-                  {/* Android & iOS neatly filling the open horizontal area under the MacBook deck, right of the iPhone */}
-                  <div
-                    aria-label="Mobile platforms"
-                    className="hidden items-center justify-center gap-8 lg:absolute lg:bottom-2 lg:left-[150px] lg:right-2 lg:z-30 lg:flex xl:bottom-3 xl:left-[186px] xl:gap-12"
-                  >
-                    {lowerRightTech.map((item, idx) => (
-                      <TechEcosystemTile
-                        key={item.id}
-                        item={item}
-                        index={6 + idx}
-                        prefersReduced={prefersReduced}
-                        className="w-[88px] xl:w-[96px]"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
+            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[520px] lg:max-w-[660px] xl:max-w-[700px]">
+              <DesktopHeroDevices />
             </div>
           </div>
 
@@ -246,11 +166,11 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Block D: Structured 2x2 Capability Cards utilizing lower-left space cleanly */}
-          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:pt-1">
+          {/* Block D: Structured 2x2 Capability Cards */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-3">
             <ul
               aria-label="Core capabilities"
-              className="grid grid-cols-2 gap-3 border-t border-[#DCE5DA] pt-5"
+              className="grid grid-cols-2 gap-3 border-t border-[#DCE5DA] pt-4 xl:pt-5"
             >
               {HERO_CAPABILITIES.map(({ title, detail, Icon }) => (
                 <li
@@ -274,6 +194,38 @@ export function HeroSection() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Block E1 (Desktop Bottom-Left under Capabilities): Next.js, Web, Android, iOS */}
+          <div
+            aria-label="Web and mobile platforms"
+            className="hidden lg:col-span-5 lg:col-start-1 lg:row-start-4 lg:flex lg:items-center lg:justify-between lg:gap-4 lg:pt-2"
+          >
+            {leftBottomTech.map((item, idx) => (
+              <TechEcosystemTile
+                key={item.id}
+                item={item}
+                index={idx}
+                prefersReduced={prefersReduced}
+                className="w-[82px] xl:w-[92px]"
+              />
+            ))}
+          </div>
+
+          {/* Block E2 (Desktop Bottom-Right under MacBook): Flutter, Dart, Firebase, Supabase */}
+          <div
+            aria-label="Core Flutter and cloud stack"
+            className="hidden lg:col-span-7 lg:col-start-6 lg:row-start-4 lg:flex lg:items-center lg:justify-evenly lg:gap-6 lg:pt-2"
+          >
+            {rightBottomTech.map((item, idx) => (
+              <TechEcosystemTile
+                key={item.id}
+                item={item}
+                index={4 + idx}
+                prefersReduced={prefersReduced}
+                className="w-[88px] xl:w-[96px]"
+              />
+            ))}
           </div>
         </div>
       </Container>
