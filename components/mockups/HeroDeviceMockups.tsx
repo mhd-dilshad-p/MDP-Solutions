@@ -307,12 +307,12 @@ export function DesktopHeroDevices() {
     <div
       role="img"
       aria-label="MDP Solutions animated monogram and app icons showcased on a MacBook Pro and iPhone"
-      className="relative mx-auto w-full max-w-[680px] pb-3 pt-4 sm:pt-3 lg:pb-2 lg:pt-2"
+      className="relative mx-auto w-full pb-2 pt-2 sm:pt-1 lg:pb-1 lg:pt-0"
     >
       {/* Soft natural studio mint lighting behind hardware */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_55%_45%,rgba(21,155,85,0.16),rgba(234,248,239,0.75)_45%,transparent_72%)]"
+        className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-[radial-gradient(circle_at_55%_45%,rgba(21,155,85,0.16),rgba(234,248,239,0.75)_45%,transparent_72%)]"
       />
 
       {/* MacBook Pro Hardware Assembly — shifted right to frame companion iPhone beside it */}
@@ -320,7 +320,7 @@ export function DesktopHeroDevices() {
         initial={prefersReduced ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 ml-auto mr-0 w-[85%] transition-transform duration-500 ease-out sm:w-[85%] lg:w-[84%] xl:w-[85%] md:[transform:perspective(1600px)_rotateY(-6deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
+        className="relative z-10 ml-auto mr-0 w-[86%] transition-transform duration-500 ease-out sm:w-[85%] lg:w-[86%] xl:w-[86%] md:[transform:perspective(1600px)_rotateY(-6deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
       >
         <div className="relative mx-auto w-[95%] rounded-t-[1.35rem] rounded-b-[0.45rem] bg-gradient-to-b from-[#2A332F] via-[#171E1B] to-[#111714] p-[8px] pb-[10px] shadow-[0_28px_60px_-15px_rgba(16,59,43,0.34)] ring-1 ring-white/15">
           {/* Top Camera Notch */}
