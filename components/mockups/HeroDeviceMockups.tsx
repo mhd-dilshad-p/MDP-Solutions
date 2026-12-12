@@ -206,12 +206,12 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-3 text-[var(--charcoal)] select-none sm:p-6"
     >
-      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.5] sm:scale-[0.66] lg:scale-[0.64] xl:scale-[0.86]">
+      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.5] sm:scale-[0.66] lg:scale-[0.58] xl:scale-[0.74]">
         <SplashAppOrbitLayer mode="desktop" prefersReduced={prefersReduced} />
       </div>
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="relative flex h-[62px] w-[84px] items-center justify-center overflow-hidden rounded-[1rem] bg-[#012F22] p-2 shadow-[0_22px_44px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[84px] sm:w-[114px] sm:rounded-[1.25rem] sm:p-3 lg:h-[120px] lg:w-[162px] lg:rounded-[1.65rem] lg:p-5">
+        <div className="relative flex h-[62px] w-[84px] items-center justify-center overflow-hidden rounded-[1rem] bg-[#012F22] p-2 shadow-[0_22px_44px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[84px] sm:w-[114px] sm:rounded-[1.25rem] sm:p-3 lg:h-[86px] lg:w-[118px] lg:rounded-[1.25rem] lg:p-3 xl:h-[112px] xl:w-[150px] xl:rounded-[1.55rem] xl:p-4">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -223,11 +223,11 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
             variant="apple-icon"
             eager
             loop
-            className="relative z-10 h-9 w-14 sm:h-12 sm:w-20 lg:h-20 lg:w-32"
+            className="relative z-10 h-9 w-14 sm:h-12 sm:w-20 lg:h-12 lg:w-20 xl:h-16 xl:w-28"
           />
         </div>
 
-        <p className="mt-1.5 rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-2 sm:px-2.5 sm:text-[11px] lg:mt-3 lg:text-[15px]">
+        <p className="mt-1.5 rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-2 sm:px-2.5 sm:text-[11px] lg:text-[11.5px] xl:mt-2.5 xl:text-[14px]">
           MDP Solutions
         </p>
       </div>
@@ -355,7 +355,7 @@ export function DesktopHeroDevices() {
         initial={prefersReduced ? false : { opacity: 0, y: 26 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 -mt-20 -ml-1 w-[104px] transition-transform duration-500 ease-out sm:-mt-24 sm:-ml-2 sm:w-[128px] lg:-mt-28 lg:w-[148px] xl:w-[164px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
+        className="relative z-20 -mt-20 -ml-1 w-[104px] transition-transform duration-500 ease-out sm:-mt-24 sm:-ml-2 sm:w-[128px] lg:-mt-20 lg:-ml-2 lg:w-[114px] xl:-mt-24 xl:w-[144px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
       >
         <IphoneProShell
           size="compact"

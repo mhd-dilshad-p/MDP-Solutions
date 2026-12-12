@@ -1,78 +1,23 @@
 'use client';
 
-import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
   Code2,
   Database,
-  Globe,
   Monitor,
   Smartphone,
 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { DesktopHeroDevices } from '@/components/mockups/HeroDeviceMockups';
 import { MagneticWrap } from '@/components/motion/Primitives';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
+import {
+  TechEcosystemTile,
+  type HeroTechItem,
+} from '@/components/ui/TechEcosystemTile';
 import { siteConfig } from '@/content/site';
-
-interface TechItem {
-  name: string;
-  iconSrc?: string;
-  isWebFallback?: boolean;
-}
-
-interface TechGroup {
-  id: 'core-stack' | 'backend-cloud' | 'web' | 'platforms';
-  title: string;
-  items: readonly TechItem[];
-  desktopPositionClass: string;
-  entranceDelay: number;
-}
-
-const TECH_GROUPS: readonly TechGroup[] = [
-  {
-    id: 'core-stack',
-    title: 'Core Stack',
-    items: [
-      { name: 'Flutter', iconSrc: '/icons/tech/flutter.png' },
-      { name: 'Dart', iconSrc: '/icons/tech/dart.png' },
-    ],
-    desktopPositionClass: 'lg:left-4 lg:top-0 xl:left-6 xl:top-1',
-    entranceDelay: 0.06,
-  },
-  {
-    id: 'backend-cloud',
-    title: 'Backend & Cloud',
-    items: [
-      { name: 'Firebase', iconSrc: '/icons/tech/firebase.png' },
-      { name: 'Supabase', iconSrc: '/icons/tech/supabase.png' },
-    ],
-    desktopPositionClass: 'lg:right-0 lg:top-0 xl:right-2 xl:top-1',
-    entranceDelay: 0.14,
-  },
-  {
-    id: 'web',
-    title: 'Web',
-    items: [
-      { name: 'Next.js', iconSrc: '/icons/tech/nextjs.svg' },
-      { name: 'Web Development', isWebFallback: true },
-    ],
-    desktopPositionClass: 'lg:-left-2 lg:top-[20%] xl:left-1 xl:top-[25%]',
-    entranceDelay: 0.22,
-  },
-  {
-    id: 'platforms',
-    title: 'Platforms',
-    items: [
-      { name: 'Android', iconSrc: '/icons/tech/android.png' },
-      { name: 'iOS', iconSrc: '/icons/tech/apple-dark.svg' },
-    ],
-    desktopPositionClass: 'lg:right-0 lg:bottom-1 xl:right-2 xl:bottom-2',
-    entranceDelay: 0.3,
-  },
-];
 
 const HERO_CAPABILITIES = [
   {
@@ -97,84 +42,28 @@ const HERO_CAPABILITIES = [
   },
 ] as const;
 
-function TechGroupCard({
-  group,
-  compact = false,
-  vertical = false,
-  prefersReduced,
-}: {
-  group: TechGroup;
-  compact?: boolean;
-  vertical?: boolean;
-  prefersReduced: boolean | null;
-}) {
-  return (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.45,
-        delay: prefersReduced ? 0 : group.entranceDelay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={`rounded-[18px] border border-[#DCE5DA] bg-[#FBF8F1]/95 shadow-[0_14px_28px_-14px_rgba(15,81,50,0.16)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#159B55]/55 hover:shadow-[0_18px_32px_-12px_rgba(15,81,50,0.22)] ${
-        compact ? 'p-3.5' : 'px-3.5 py-2.5 xl:px-4 xl:py-3'
-      }`}
-    >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F5132]">
-        {group.title}
-      </p>
-      <ul
-        className={`mt-2 flex ${
-          compact || vertical ? 'flex-col gap-2' : 'flex-wrap items-center gap-3'
-        }`}
-      >
-        {group.items.map((tech) => (
-          <li key={tech.name} className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#DCE5DA] bg-white p-1 shadow-2xs"
-            >
-              {tech.iconSrc ? (
-                <Image
-                  src={tech.iconSrc}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <Globe className="h-4 w-4 text-[#0F5132]" strokeWidth={2} />
-              )}
-            </span>
-            <span className="text-xs font-semibold leading-tight text-[#17231D]">
-              {tech.name}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
-
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
+  const ecosystem: readonly HeroTechItem[] = siteConfig.hero.techEcosystem;
+  const upperTech = ecosystem.filter((t) => t.zone === 'upper');
+  const leftTech = ecosystem.filter((t) => t.zone === 'left');
+  const rightTech = ecosystem.filter((t) => t.zone === 'right');
 
   return (
     <section
       id="hero-section"
       data-band="ivory"
-      className="relative overflow-hidden bg-[var(--ivory)] pb-12 pt-5 text-[var(--charcoal)] sm:pb-14 sm:pt-8 lg:pb-12 lg:pt-6 xl:pb-14 xl:pt-8"
+      className="relative overflow-hidden bg-[var(--ivory)] pb-12 pt-5 text-[var(--charcoal)] sm:pb-14 sm:pt-8 lg:pb-14 lg:pt-8 xl:pb-16 xl:pt-10"
     >
       {/* Subtle pale sage & emerald ambient studio glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-12 h-[480px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(231,240,228,0.92)_0%,rgba(184,229,160,0.14)_46%,transparent_72%)]"
+        className="pointer-events-none absolute -right-16 -top-12 h-[520px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(231,240,228,0.92)_0%,rgba(184,229,160,0.16)_46%,transparent_72%)]"
       />
 
-      <Container className="relative z-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-6 xl:gap-x-10">
-          {/* Slot 1: Left Editorial Content (Desktop left ~42% top; Mobile step 2-5) */}
+      <Container className="relative z-10 xl:max-w-[1300px]">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-6 xl:gap-x-10">
+          {/* Slot 1: Left Editorial Content (Desktop left ~42% top) */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
             {/* Studio descriptor badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5DA] bg-[#E7F0E4] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0F5132] sm:text-sm">
@@ -186,7 +75,7 @@ export function HeroSection() {
             </div>
 
             {/* Editorial Display Headline */}
-            <h1 className="mt-4 font-display text-[clamp(2.25rem,4.3vw,3.85rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#17231D]">
+            <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.85rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#17231D]">
               Ideas into <br className="hidden sm:inline" />
               digital{' '}
               <span className="relative inline-block whitespace-nowrap">
@@ -237,71 +126,110 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Slot 2: Locked Device Showcase + Organized 4 Technology Groups (Desktop right ~58%; Mobile step 6-7) */}
+          {/* Slot 2: Locked Device Showcase + 8 Individual Technology Ecosystem Cards */}
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-            <div className="relative lg:pb-10 lg:pl-36 lg:pr-2 lg:pt-20 xl:pb-12 xl:pl-44 xl:pr-4 xl:pt-20">
-              {/* Subtle orbital curve behind technology cards & hardware (Desktop) */}
+            <div className="relative">
+              {/* Subtle curved orbital track behind upper & side technology tiles (Desktop) */}
               <svg
                 aria-hidden="true"
-                viewBox="0 0 680 500"
+                viewBox="0 0 720 470"
                 fill="none"
                 className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
               >
                 <ellipse
-                  cx="415"
-                  cy="265"
-                  rx="255"
-                  ry="194"
+                  cx="360"
+                  cy="285"
+                  rx="318"
+                  ry="215"
                   stroke="#0F5132"
-                  strokeOpacity="0.13"
+                  strokeOpacity="0.14"
                   strokeWidth="1.5"
                   strokeDasharray="6 8"
                 />
-                <circle cx="190" cy="115" r="4" fill="#B8E5A0" />
-                <circle cx="600" cy="110" r="4" fill="#B8E5A0" />
-                <circle cx="165" cy="300" r="3.5" fill="#159B55" fillOpacity="0.45" />
-                <circle cx="635" cy="375" r="4" fill="#B8E5A0" />
+                <circle cx="105" cy="145" r="4" fill="#B8E5A0" />
+                <circle cx="615" cy="145" r="4" fill="#B8E5A0" />
+                <circle cx="360" cy="70" r="4.5" fill="#159B55" fillOpacity="0.45" />
               </svg>
 
-              {/* Desktop Floating Technology Group Cards around locked Showcase */}
-              <div className="hidden lg:block">
-                {TECH_GROUPS.map((group) => (
-                  <div
-                    key={group.id}
-                    className={`absolute z-30 ${group.desktopPositionClass}`}
-                  >
-                    <TechGroupCard
-                      group={group}
-                      vertical={group.id === 'web'}
+              {/* Desktop Upper Arc Row: Flutter, Dart, Firebase, Supabase */}
+              <div
+                aria-label="Core and cloud technologies"
+                className="relative z-20 mb-2 hidden items-end justify-center gap-3 lg:flex xl:mb-3 xl:gap-4"
+              >
+                {upperTech.map((item, idx) => {
+                  const archOffset =
+                    idx === 0 || idx === upperTech.length - 1
+                      ? 'translate-y-4'
+                      : 'translate-y-0';
+                  return (
+                    <TechEcosystemTile
+                      key={item.id}
+                      item={item}
+                      index={idx}
                       prefersReduced={prefersReduced}
+                      className={`h-[112px] w-[114px] xl:h-[122px] xl:w-[126px] ${archOffset}`}
                     />
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
-              {/* Locked Existing MacBook + Companion iPhone Showcase */}
-              <div className="relative z-10 mx-auto w-full max-w-[332px] sm:max-w-[490px] lg:ml-auto lg:mr-0 lg:max-w-[375px] xl:max-w-[470px]">
-                <DesktopHeroDevices />
+              {/* Lower Ecosystem Stage: Left (Next.js, Web) + Locked Center Devices + Right (Android, iOS) */}
+              <div className="relative z-10 flex items-center justify-center lg:justify-between lg:gap-2 xl:gap-4">
+                {/* Desktop Left Side Tiles: Next.js, Web */}
+                <div className="hidden shrink-0 flex-col gap-3 lg:flex xl:gap-4">
+                  {leftTech.map((item, idx) => (
+                    <TechEcosystemTile
+                      key={item.id}
+                      item={item}
+                      index={4 + idx}
+                      prefersReduced={prefersReduced}
+                      className={`h-[112px] w-[112px] xl:h-[120px] xl:w-[122px] ${
+                        idx === 0 ? 'translate-x-2' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Locked Existing MacBook Pro + Companion iPhone Pro Showcase */}
+                <div className="mx-auto w-full max-w-[332px] sm:max-w-[490px] lg:min-w-0 lg:flex-1 lg:max-w-[340px] xl:max-w-[420px]">
+                  <DesktopHeroDevices />
+                </div>
+
+                {/* Desktop Right Side Tiles: Android, iOS */}
+                <div className="hidden shrink-0 flex-col gap-3 lg:flex xl:gap-4">
+                  {rightTech.map((item, idx) => (
+                    <TechEcosystemTile
+                      key={item.id}
+                      item={item}
+                      index={6 + idx}
+                      prefersReduced={prefersReduced}
+                      className={`h-[112px] w-[112px] xl:h-[120px] xl:w-[122px] ${
+                        idx === 0 ? '-translate-x-2' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
 
-              {/* Mobile / Portrait Tablet Compact 2-Column Technology Ecosystem Cards (step 7) */}
+              {/* Mobile / Portrait Tablet Clean 2-Column Technology Grid (Section 6) */}
               <div
                 aria-label="Core technology ecosystem"
-                className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:hidden"
+                className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-4 lg:hidden"
               >
-                {TECH_GROUPS.map((group) => (
-                  <TechGroupCard
-                    key={group.id}
-                    group={group}
-                    compact
+                {ecosystem.map((item, idx) => (
+                  <TechEcosystemTile
+                    key={item.id}
+                    item={item}
+                    index={idx}
                     prefersReduced={prefersReduced}
+                    className="min-h-[116px] w-full"
                   />
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Slot 3: Four Bottom Capability Highlights (Desktop left bottom; Mobile step 8 in 2x2 grid) */}
+          {/* Slot 3: Four Bottom Capability Highlights (Preserved untouched) */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
             <ul
               aria-label="Core capabilities"
