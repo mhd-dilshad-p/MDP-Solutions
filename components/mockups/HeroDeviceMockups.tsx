@@ -24,89 +24,89 @@ const APP_SPLASH_LOGOS: readonly AppSplashLogo[] = [
   {
     src: '/projects/fueldost/logo.png',
     name: 'FuelDost',
-    desktopX: -148,
-    desktopY: -86,
-    mobileX: -66,
-    mobileY: -138,
-    compactX: -45,
-    compactY: -96,
+    desktopX: -124,
+    desktopY: -66,
+    mobileX: -64,
+    mobileY: -124,
+    compactX: -43,
+    compactY: -86,
     delay: 0,
   },
   {
     src: '/projects/havlo/logo.png',
     name: 'Havlo',
-    desktopX: -4,
-    desktopY: -112,
+    desktopX: 0,
+    desktopY: -82,
     mobileX: 0,
-    mobileY: -166,
+    mobileY: -148,
     compactX: 0,
-    compactY: -116,
+    compactY: -104,
     delay: 0.05,
   },
   {
     src: '/projects/alizo/logo.png',
     name: 'Alizo',
-    desktopX: 146,
-    desktopY: -86,
-    mobileX: 66,
-    mobileY: -138,
-    compactX: 45,
-    compactY: -96,
+    desktopX: 124,
+    desktopY: -66,
+    mobileX: 64,
+    mobileY: -124,
+    compactX: 43,
+    compactY: -86,
     delay: 0.1,
   },
   {
     src: '/projects/aquakair/logo.png',
     name: 'Aqua Kair',
-    desktopX: -174,
-    desktopY: 10,
+    desktopX: -148,
+    desktopY: 2,
     mobileX: 0,
-    mobileY: -102,
+    mobileY: -88,
     compactX: 0,
-    compactY: -72,
+    compactY: -62,
     delay: 0.15,
   },
   {
     src: '/projects/clenza/logo.png',
     name: 'Clenza',
-    desktopX: 0,
-    desktopY: 120,
+    desktopX: 28,
+    desktopY: 82,
     mobileX: 0,
-    mobileY: 104,
+    mobileY: 92,
     compactX: 0,
-    compactY: 74,
+    compactY: 64,
     delay: 0.2,
   },
   {
     src: '/projects/adamtravels/logo-adam.png',
     name: 'Adam Travels',
-    desktopX: -136,
-    desktopY: 104,
-    mobileX: -66,
-    mobileY: 138,
-    compactX: -45,
-    compactY: 96,
+    desktopX: -66,
+    desktopY: 74,
+    mobileX: -64,
+    mobileY: 124,
+    compactX: -43,
+    compactY: 86,
     delay: 0.25,
   },
   {
     src: '/projects/vilavo/logo.png',
     name: 'Vilavo',
-    desktopX: 174,
-    desktopY: 10,
-    mobileX: 66,
-    mobileY: 138,
-    compactX: 45,
-    compactY: 96,
+    desktopX: 148,
+    desktopY: 2,
+    mobileX: 64,
+    mobileY: 124,
+    compactX: 43,
+    compactY: 86,
     delay: 0.3,
   },
   {
     src: '/projects/nadodi/logo.png',
     name: 'Nadodi Travels',
-    desktopX: 136,
-    desktopY: 104,
+    desktopX: 122,
+    desktopY: 74,
     mobileX: 0,
-    mobileY: 168,
+    mobileY: 152,
     compactX: 0,
-    compactY: 116,
+    compactY: 106,
     delay: 0.35,
   },
 ];
@@ -206,12 +206,12 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
       aria-hidden="true"
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-white p-3 text-[var(--charcoal)] select-none sm:p-6"
     >
-      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.5] sm:scale-[0.66] lg:scale-[0.58] xl:scale-[0.74]">
+      <div className="pointer-events-none absolute inset-0 z-0 scale-[0.6] sm:scale-[0.78] lg:scale-[0.76] xl:scale-[0.94]">
         <SplashAppOrbitLayer mode="desktop" prefersReduced={prefersReduced} />
       </div>
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="relative flex h-[62px] w-[84px] items-center justify-center overflow-hidden rounded-[1rem] bg-[#012F22] p-2 shadow-[0_22px_44px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[84px] sm:w-[114px] sm:rounded-[1.25rem] sm:p-3 lg:h-[86px] lg:w-[118px] lg:rounded-[1.25rem] lg:p-3 xl:h-[112px] xl:w-[150px] xl:rounded-[1.55rem] xl:p-4">
+        <div className="relative flex h-[54px] w-[86px] items-center justify-center overflow-hidden rounded-[0.95rem] bg-[#012F22] p-2 shadow-[0_20px_40px_-12px_rgba(1,47,34,0.34)] ring-1 ring-black/10 sm:h-[68px] sm:w-[106px] sm:rounded-[1.15rem] sm:p-2.5 lg:h-[74px] lg:w-[114px] lg:rounded-[1.2rem] lg:p-2.5 xl:h-[86px] xl:w-[134px] xl:rounded-[1.4rem] xl:p-3">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -223,11 +223,11 @@ function MdpWebsiteDesktopScreen({ prefersReduced }: { prefersReduced: boolean |
             variant="apple-icon"
             eager
             loop
-            className="relative z-10 h-9 w-14 sm:h-12 sm:w-20 lg:h-12 lg:w-20 xl:h-16 xl:w-28"
+            className="relative z-10 h-8 w-14 sm:h-10 sm:w-18 lg:h-11 lg:w-18 xl:h-13 xl:w-22"
           />
         </div>
 
-        <p className="mt-1.5 rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-2 sm:px-2.5 sm:text-[11px] lg:text-[11.5px] xl:mt-2.5 xl:text-[14px]">
+        <p className="mt-1 rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-bold tracking-tight text-[var(--charcoal)] sm:mt-1.5 sm:px-2.5 sm:text-[10.5px] lg:text-[11px] xl:text-[13px]">
           MDP Solutions
         </p>
       </div>
@@ -253,7 +253,7 @@ function MdpWebsiteMobileScreen({
     >
       <div
         className={`pointer-events-none absolute inset-0 z-0 ${
-          compact ? 'scale-[0.68] sm:scale-[0.86] lg:scale-100' : ''
+          compact ? 'scale-[0.76] sm:scale-[0.92] lg:scale-100' : ''
         }`}
       >
         <SplashAppOrbitLayer
@@ -264,8 +264,8 @@ function MdpWebsiteMobileScreen({
 
       <div className="relative z-10 flex w-full flex-col items-center">
         <div
-          className={`relative flex aspect-square items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.36)] ring-1 ring-black/10 ${
-            compact ? 'w-[60%] rounded-xl p-2 sm:w-[64%] sm:rounded-2xl sm:p-2.5' : 'w-[62%] rounded-[1.5rem] p-3.5'
+          className={`relative flex aspect-[5/4] items-center justify-center overflow-hidden bg-[#012F22] shadow-[0_18px_36px_-10px_rgba(1,47,34,0.36)] ring-1 ring-black/10 ${
+            compact ? 'w-[52%] rounded-xl p-1.5 sm:w-[54%] sm:rounded-2xl sm:p-2' : 'w-[54%] rounded-[1.25rem] p-3'
           }`}
         >
           <div
@@ -279,13 +279,13 @@ function MdpWebsiteMobileScreen({
             variant="apple-icon"
             eager
             loop
-            className={compact ? 'relative z-10 h-7 w-12 sm:h-10 sm:w-16' : 'relative z-10 h-16 w-24'}
+            className={compact ? 'relative z-10 h-6 w-11 sm:h-8 sm:w-14' : 'relative z-10 h-12 w-20'}
           />
         </div>
 
         <p
           className={`rounded-full bg-white px-2 py-0.5 font-display font-bold tracking-tight text-[var(--charcoal)] ${
-            compact ? 'mt-1 text-[7.5px] sm:mt-1.5 sm:text-[9px]' : 'mt-2 text-[11.5px]'
+            compact ? 'mt-1 text-[7.5px] sm:mt-1 sm:text-[8.5px]' : 'mt-1.5 text-[11px]'
           }`}
         >
           MDP Solutions
@@ -315,12 +315,12 @@ export function DesktopHeroDevices() {
         className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_55%_45%,rgba(21,155,85,0.16),rgba(234,248,239,0.75)_45%,transparent_72%)]"
       />
 
-      {/* MacBook Pro Hardware Assembly */}
+      {/* MacBook Pro Hardware Assembly — enlarged desktop prominence */}
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto w-full lg:ml-auto lg:mr-0 lg:w-[90%] transition-transform duration-500 ease-out md:[transform:perspective(1600px)_rotateY(-7deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
+        className="relative z-10 mx-auto w-full lg:ml-auto lg:mr-0 lg:w-[94%] transition-transform duration-500 ease-out md:[transform:perspective(1600px)_rotateY(-6deg)_rotateX(3deg)] md:hover:[transform:perspective(1600px)_rotateY(-2deg)_rotateX(1deg)]"
       >
         <div className="relative mx-auto w-[94%] rounded-t-[1.35rem] rounded-b-[0.45rem] bg-gradient-to-b from-[#2A332F] via-[#171E1B] to-[#111714] p-[8px] pb-[10px] shadow-[0_28px_60px_-15px_rgba(16,59,43,0.34)] ring-1 ring-white/15">
           {/* Top Camera Notch */}
@@ -350,12 +350,12 @@ export function DesktopHeroDevices() {
         </div>
       </motion.div>
 
-      {/* Overlapping Companion iPhone Pro scaled proportionally on all viewports */}
+      {/* Overlapping Companion iPhone Pro — cleanly sized foreground phone without crowding MacBook center */}
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 26 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 -mt-20 -ml-1 w-[104px] transition-transform duration-500 ease-out sm:-mt-24 sm:-ml-2 sm:w-[128px] lg:-mt-20 lg:-ml-2 lg:w-[114px] xl:-mt-24 xl:w-[144px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
+        className="relative z-20 -mt-24 -ml-1 w-[114px] transition-transform duration-500 ease-out sm:-mt-28 sm:-ml-2 sm:w-[138px] lg:-mt-24 lg:-ml-3 lg:w-[132px] xl:-mt-32 xl:-ml-4 xl:w-[162px] lg:[transform:perspective(1200px)_rotateY(8deg)_rotateX(2deg)] lg:hover:[transform:perspective(1200px)_rotateY(2deg)_rotateX(0deg)]"
       >
         <IphoneProShell
           size="compact"

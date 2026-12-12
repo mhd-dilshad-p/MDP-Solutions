@@ -53,29 +53,20 @@ export function HeroSection() {
     <section
       id="hero-section"
       data-band="ivory"
-      className="relative overflow-hidden bg-[var(--ivory)] pb-12 pt-5 text-[var(--charcoal)] sm:pb-14 sm:pt-8 lg:pb-14 lg:pt-8 xl:pb-16 xl:pt-10"
+      className="relative overflow-hidden bg-[var(--ivory)] pb-10 pt-5 text-[var(--charcoal)] sm:pb-12 sm:pt-7 lg:pb-12 lg:pt-7 xl:pb-14 xl:pt-9"
     >
       {/* Subtle pale sage & emerald ambient studio glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-12 h-[520px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(231,240,228,0.92)_0%,rgba(184,229,160,0.16)_46%,transparent_72%)]"
+        className="pointer-events-none absolute -right-16 -top-12 h-[540px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(231,240,228,0.92)_0%,rgba(184,229,160,0.18)_46%,transparent_72%)]"
       />
 
-      <Container className="relative z-10 xl:max-w-[1300px]">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-6 xl:gap-x-10">
-          {/* Slot 1: Left Editorial Content (Desktop left ~42% top) */}
+      <Container className="relative z-10 xl:max-w-[1360px]">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-5 xl:gap-x-8">
+          {/* Slot 1: Left Editorial Content (Digital Product Studio pill removed for cleaner hierarchy) */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-            {/* Studio descriptor badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5DA] bg-[#E7F0E4] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0F5132] sm:text-sm">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 shrink-0 rounded-full bg-[#159B55]"
-              />
-              <span>{siteConfig.hero.studioBadge}</span>
-            </div>
-
             {/* Editorial Display Headline */}
-            <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.85rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#17231D]">
+            <h1 className="font-display text-[clamp(2.45rem,4.5vw,4.15rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[#17231D]">
               Ideas into <br className="hidden sm:inline" />
               digital{' '}
               <span className="relative inline-block whitespace-nowrap">
@@ -98,12 +89,12 @@ export function HeroSection() {
             </h1>
 
             {/* Supporting studio description */}
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#42544B] sm:text-[16.5px]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#42544B] sm:text-[17px]">
               {siteConfig.hero.subline}
             </p>
 
             {/* Primary and Secondary CTA Buttons */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <MagneticWrap>
                 <ButtonLink
                   href="/contact"
@@ -126,40 +117,40 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Slot 2: Locked Device Showcase + 8 Individual Technology Ecosystem Cards */}
+          {/* Slot 2: Expanded Device Showcase + 8 Individual Logo-Only Technology Tiles */}
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
             <div className="relative">
               {/* Subtle curved orbital track behind upper & side technology tiles (Desktop) */}
               <svg
                 aria-hidden="true"
-                viewBox="0 0 720 470"
+                viewBox="0 0 740 460"
                 fill="none"
                 className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
               >
                 <ellipse
-                  cx="360"
-                  cy="285"
-                  rx="318"
-                  ry="215"
+                  cx="370"
+                  cy="275"
+                  rx="332"
+                  ry="210"
                   stroke="#0F5132"
                   strokeOpacity="0.14"
                   strokeWidth="1.5"
                   strokeDasharray="6 8"
                 />
-                <circle cx="105" cy="145" r="4" fill="#B8E5A0" />
-                <circle cx="615" cy="145" r="4" fill="#B8E5A0" />
-                <circle cx="360" cy="70" r="4.5" fill="#159B55" fillOpacity="0.45" />
+                <circle cx="96" cy="145" r="4" fill="#B8E5A0" />
+                <circle cx="644" cy="145" r="4" fill="#B8E5A0" />
+                <circle cx="370" cy="65" r="4.5" fill="#159B55" fillOpacity="0.45" />
               </svg>
 
               {/* Desktop Upper Arc Row: Flutter, Dart, Firebase, Supabase */}
               <div
                 aria-label="Core and cloud technologies"
-                className="relative z-20 mb-2 hidden items-end justify-center gap-3 lg:flex xl:mb-3 xl:gap-4"
+                className="relative z-20 mb-2 hidden items-end justify-center gap-3.5 lg:flex xl:mb-3 xl:gap-5"
               >
                 {upperTech.map((item, idx) => {
                   const archOffset =
                     idx === 0 || idx === upperTech.length - 1
-                      ? 'translate-y-4'
+                      ? 'translate-y-3'
                       : 'translate-y-0';
                   return (
                     <TechEcosystemTile
@@ -167,51 +158,51 @@ export function HeroSection() {
                       item={item}
                       index={idx}
                       prefersReduced={prefersReduced}
-                      className={`h-[112px] w-[114px] xl:h-[122px] xl:w-[126px] ${archOffset}`}
+                      className={`h-[94px] w-[100px] xl:h-[106px] xl:w-[114px] ${archOffset}`}
                     />
                   );
                 })}
               </div>
 
-              {/* Lower Ecosystem Stage: Left (Next.js, Web) + Locked Center Devices + Right (Android, iOS) */}
-              <div className="relative z-10 flex items-center justify-center lg:justify-between lg:gap-2 xl:gap-4">
-                {/* Desktop Left Side Tiles: Next.js, Web */}
-                <div className="hidden shrink-0 flex-col gap-3 lg:flex xl:gap-4">
+              {/* Lower Ecosystem Stage: Left (Next.js, Web) + Larger Locked Center Devices + Right (Android, iOS) */}
+              <div className="relative z-10 flex items-center justify-center lg:justify-between lg:gap-2 xl:gap-3">
+                {/* Desktop Left Side Tiles tucked higher above iPhone corner */}
+                <div className="hidden shrink-0 flex-col gap-3 self-start pt-1 lg:flex xl:gap-4 xl:pt-2">
                   {leftTech.map((item, idx) => (
                     <TechEcosystemTile
                       key={item.id}
                       item={item}
                       index={4 + idx}
                       prefersReduced={prefersReduced}
-                      className={`h-[112px] w-[112px] xl:h-[120px] xl:w-[122px] ${
-                        idx === 0 ? 'translate-x-2' : ''
+                      className={`h-[94px] w-[96px] xl:h-[104px] xl:w-[108px] ${
+                        idx === 0 ? 'translate-x-1.5' : ''
                       }`}
                     />
                   ))}
                 </div>
 
-                {/* Locked Existing MacBook Pro + Companion iPhone Pro Showcase */}
-                <div className="mx-auto w-full max-w-[332px] sm:max-w-[490px] lg:min-w-0 lg:flex-1 lg:max-w-[340px] xl:max-w-[420px]">
+                {/* Enlarged Locked MacBook Pro + Companion iPhone Pro Showcase */}
+                <div className="mx-auto w-full max-w-[350px] sm:max-w-[500px] lg:min-w-0 lg:flex-1 lg:max-w-[405px] xl:max-w-[515px]">
                   <DesktopHeroDevices />
                 </div>
 
                 {/* Desktop Right Side Tiles: Android, iOS */}
-                <div className="hidden shrink-0 flex-col gap-3 lg:flex xl:gap-4">
+                <div className="hidden shrink-0 flex-col gap-3 self-center lg:flex xl:gap-4">
                   {rightTech.map((item, idx) => (
                     <TechEcosystemTile
                       key={item.id}
                       item={item}
                       index={6 + idx}
                       prefersReduced={prefersReduced}
-                      className={`h-[112px] w-[112px] xl:h-[120px] xl:w-[122px] ${
-                        idx === 0 ? '-translate-x-2' : ''
+                      className={`h-[94px] w-[96px] xl:h-[104px] xl:w-[108px] ${
+                        idx === 0 ? '-translate-x-1.5' : ''
                       }`}
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Mobile / Portrait Tablet Clean 2-Column Technology Grid (Section 6) */}
+              {/* Mobile / Portrait Tablet Clean 2-Column Technology Grid */}
               <div
                 aria-label="Core technology ecosystem"
                 className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-4 lg:hidden"
@@ -222,7 +213,7 @@ export function HeroSection() {
                     item={item}
                     index={idx}
                     prefersReduced={prefersReduced}
-                    className="min-h-[116px] w-full"
+                    className="min-h-[102px] w-full"
                   />
                 ))}
               </div>
