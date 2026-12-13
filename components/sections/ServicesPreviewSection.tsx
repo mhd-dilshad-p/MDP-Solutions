@@ -7,7 +7,8 @@ import { Container, Section } from '@/components/ui/Section';
 import { services } from '@/content/services';
 
 interface ServiceCardVisual {
-  iconSrc?: string;
+  iconSrcs?: readonly string[];
+  titleIconSrc?: string;
   illustrationSrc: string;
   width: number;
   height: number;
@@ -16,14 +17,15 @@ interface ServiceCardVisual {
 
 const serviceVisualMap: Record<string, ServiceCardVisual> = {
   'mobile-apps': {
-    iconSrc: '/icons/tech/flutter.png',
+    iconSrcs: ['/icons/tech/android.png', '/icons/tech/apple-dark.svg'],
+    titleIconSrc: '/icons/tech/flutter.png',
     illustrationSrc: '/illustrations/services/mobile-apps.png',
     width: 1327,
     height: 1186,
     tone: 'mint',
   },
   'websites-web-apps': {
-    iconSrc: '/icons/tech/chrome.svg',
+    iconSrcs: ['/icons/tech/chrome.svg', '/icons/tech/safari.svg'],
     illustrationSrc: '/illustrations/services/websites-web-apps.png',
     width: 1536,
     height: 1024,
@@ -36,7 +38,7 @@ const serviceVisualMap: Record<string, ServiceCardVisual> = {
     tone: 'warm',
   },
   'backend-maintenance': {
-    iconSrc: '/icons/tech/database.png',
+    iconSrcs: ['/icons/tech/database.png'],
     illustrationSrc: '/illustrations/services/backend-maintenance.png',
     width: 1536,
     height: 1024,
@@ -92,7 +94,7 @@ export function ServicesPreviewSection() {
         <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {services.map((service, idx) => {
             const visual = serviceVisualMap[service.id] ?? {
-              iconSrc: '/icons/tech/flutter.png',
+              iconSrcs: ['/icons/tech/android.png', '/icons/tech/apple-dark.svg'],
               illustrationSrc: '/illustrations/services/mobile-apps.png',
               width: 1327,
               height: 1186,
@@ -120,24 +122,31 @@ export function ServicesPreviewSection() {
                   />
 
                   <div className="relative z-10 min-w-0">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCE8DF] bg-white p-2 shadow-xs">
-                        {visual.iconSrc ? (
-                          <Image
-                            src={visual.iconSrc}
-                            alt=""
-                            width={30}
-                            height={30}
-                            className="h-full w-full object-contain"
-                          />
-                        ) : (
+                    <div className="flex items-center gap-2">
+                      {visual.iconSrcs && visual.iconSrcs.length > 0 ? (
+                        visual.iconSrcs.map((src) => (
+                          <span
+                            key={src}
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE8DF] bg-white p-2 shadow-xs sm:h-11 sm:w-11"
+                          >
+                            <Image
+                              src={src}
+                              alt=""
+                              width={28}
+                              height={28}
+                              className="h-full w-full object-contain"
+                            />
+                          </span>
+                        ))
+                      ) : (
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE8DF] bg-white p-2 shadow-xs sm:h-11 sm:w-11">
                           <LayoutDashboard
                             aria-hidden="true"
                             className="h-5 w-5 text-[#0F5132]"
                             strokeWidth={2}
                           />
-                        )}
-                      </span>
+                        </span>
+                      )}
 
                       <span className="inline-flex items-center rounded-full bg-[#DCEFE2] px-2.5 py-0.5 font-display text-xs font-bold text-[#0F5132]">
                         {service.number}
@@ -149,7 +158,23 @@ export function ServicesPreviewSection() {
                         href={`/services#${service.id}`}
                         className="after:absolute after:inset-0 focus-visible:outline-none"
                       >
-                        {service.title}
+                        {visual.titleIconSrc && service.title.includes('(Flutter)') ? (
+                          <>
+                            <span>{service.title.replace(' (Flutter)', '')} </span>
+                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap align-middle">
+                              <span>(Flutter)</span>
+                              <Image
+                                src={visual.titleIconSrc}
+                                alt=""
+                                width={22}
+                                height={22}
+                                className="inline-block h-[22px] w-[22px] shrink-0 object-contain"
+                              />
+                            </span>
+                          </>
+                        ) : (
+                          <span>{service.title}</span>
+                        )}
                       </Link>
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#3D4F45]">
