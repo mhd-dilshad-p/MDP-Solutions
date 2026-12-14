@@ -30,7 +30,7 @@ Documented in [`.env.example`](./.env.example):
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical base URL for metadata, sitemap, and JSON-LD | `https://mdpsolutions.in` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number (digits only with country code) | `919778353618` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Direct email displayed and linked in `mailto:` | `dilshadgb750@gmail.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Direct email displayed and linked in `mailto:` | `mohammeddilshadputhukkudi@gmail.com` |
 | `WEB3FORMS_ACCESS_KEY` | Server-side Web3Forms key used by `POST /api/enquiry` | _(unset)_ |
 | `NEXT_PUBLIC_ENABLE_ANALYTICS` | Optional flag for analytics | `false` |
 

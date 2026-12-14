@@ -747,7 +747,7 @@ export default async function CaseStudyPage({
                 </ButtonLink>
                 <ButtonLink
                   href={getWhatsAppUrl(
-                    `Hi Dilshad, I saw ${project.name} and want to discuss a project.`
+                    `Hi Dilshad, I saw ${project.name} on the MDP Solutions website and would like to enquire about a project.`
                   )}
                   external
                   variant="outline-dark"

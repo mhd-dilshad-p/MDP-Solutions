@@ -32,10 +32,12 @@ export const siteConfig = {
   copyright: '(c) 2026 MDP Solutions',
 
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'dilshadgb750@gmail.com',
+    email:
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+      'mohammeddilshadputhukkudi@gmail.com',
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919778353618',
     whatsappPrefill:
-      "Hi Dilshad, I'd like to talk about a project.",
+      'Hi Dilshad, I found your contact on the MDP Solutions website and would like to enquire about a project.',
   },
 
   nav: [

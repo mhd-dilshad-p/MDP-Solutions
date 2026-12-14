@@ -189,7 +189,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Get in Touch (Email Card + WhatsApp Card + Project CTA Box) */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h2 className="font-display text-sm font-semibold tracking-wide text-white">
               Get in Touch
             </h2>
@@ -197,7 +197,7 @@ export function Footer() {
             <div className="mt-4 flex flex-col gap-2.5">
               <a
                 href={getMailtoUrl('Project enquiry')}
-                className="group inline-flex min-h-[44px] items-center justify-between gap-2.5 rounded-full border border-white/15 bg-[#083324]/85 px-4 py-2 text-sm text-[#F2FAF5] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B4F450]/65 hover:bg-[#0D4330] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4F450]"
+                className="group inline-flex min-h-[44px] items-center justify-between gap-2 rounded-full border border-white/15 bg-[#083324]/85 px-3.5 py-2 text-[12px] text-[#F2FAF5] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B4F450]/65 hover:bg-[#0D4330] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4F450] xl:text-[13px]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <Image
@@ -268,7 +268,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Connect */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h2 className="font-display text-sm font-semibold tracking-wide text-white">
               Connect
             </h2>

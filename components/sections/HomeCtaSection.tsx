@@ -118,7 +118,7 @@ export function HomeCtaSection() {
               Have an idea, a feature, or a full product in mind? Tell me what you need, and I&apos;ll turn it into a clean, working solution.
             </p>
 
-            <div className="mt-6 flex max-w-sm flex-col gap-3">
+            <div className="mt-6 flex w-full max-w-[430px] flex-col gap-3">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
@@ -143,9 +143,9 @@ export function HomeCtaSection() {
 
               <a
                 href={getMailtoUrl('Project enquiry')}
-                className="group inline-flex min-h-[52px] items-center justify-between gap-3 rounded-full border border-[#DCE8DF] bg-white px-5 py-3 text-sm font-semibold text-[#17231D] shadow-[0_10px_24px_-16px_rgba(16,59,43,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#159B55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159B55]"
+                className="group inline-flex min-h-[52px] items-center justify-between gap-2.5 rounded-full border border-[#DCE8DF] bg-white px-4 py-3 text-[12.5px] font-semibold text-[#17231D] shadow-[0_10px_24px_-16px_rgba(16,59,43,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#159B55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159B55] sm:px-5 sm:text-[13.5px]"
               >
-                <span className="flex min-w-0 items-center gap-3">
+                <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <Image
                     src="/icons/social/gmail.png"
                     alt=""
