@@ -65,78 +65,57 @@ export function Footer() {
         className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_top,rgba(21,155,85,0.16),transparent_70%)]"
       />
 
-      {/* Layered organic electric-lime & emerald bottom-left wave */}
+      {/* Continuous multi-crest glowing electric-lime & emerald bottom S-wave ribbon */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 z-0 h-[170px] w-[520px] max-w-[85%] opacity-90 sm:h-[210px]"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 z-0 h-[195px] w-full sm:h-[235px]"
       >
         <svg
-          viewBox="0 0 520 210"
+          viewBox="0 0 1440 235"
           fill="none"
           preserveAspectRatio="none"
           className="h-full w-full"
         >
           <defs>
-            <linearGradient id="footerWaveLeft" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#9DF04F" stopOpacity="0.52" />
-              <stop offset="55%" stopColor="#1A7D46" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#05261A" stopOpacity="0" />
+            <linearGradient id="footerRibbonUpper" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#A6F252" stopOpacity="0.58" />
+              <stop offset="22%" stopColor="#197843" stopOpacity="0.38" />
+              <stop offset="56%" stopColor="#093B28" stopOpacity="0.25" />
+              <stop offset="86%" stopColor="#56C64C" stopOpacity="0.58" />
+              <stop offset="100%" stopColor="#B8FA54" stopOpacity="0.72" />
+            </linearGradient>
+            <linearGradient id="footerRibbonLower" x1="0.2" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#05261A" stopOpacity="0" />
+              <stop offset="45%" stopColor="#176B44" stopOpacity="0.45" />
+              <stop offset="78%" stopColor="#6AD850" stopOpacity="0.62" />
+              <stop offset="100%" stopColor="#0D4F31" stopOpacity="0.88" />
             </linearGradient>
           </defs>
-          <path
-            d="M0 36C96 42 152 106 266 138C354 162 436 174 520 210H0V36Z"
-            fill="url(#footerWaveLeft)"
-          />
-          <path
-            d="M0 36C98 44 156 108 268 140C350 163 422 175 496 206"
-            stroke="#B4F450"
-            strokeOpacity="0.55"
-            strokeWidth="1.75"
-          />
-        </svg>
-      </div>
 
-      {/* Layered organic electric-lime & emerald bottom-right wave */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 z-0 h-[190px] w-[620px] max-w-full opacity-95 sm:h-[230px]"
-      >
-        <svg
-          viewBox="0 0 620 230"
-          fill="none"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-        >
-          <defs>
-            <linearGradient id="footerWaveRightOuter" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#A6F252" stopOpacity="0.55" />
-              <stop offset="52%" stopColor="#1B8249" stopOpacity="0.52" />
-              <stop offset="100%" stopColor="#05261A" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="footerWaveRightInner" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#115435" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#84E34B" stopOpacity="0.48" />
-            </linearGradient>
-          </defs>
+          {/* Back continuous organic S-wave */}
           <path
-            d="M620 40C536 46 472 112 356 154C254 190 156 198 60 230H620V40Z"
-            fill="url(#footerWaveRightOuter)"
+            d="M0 32C155 44 275 152 495 168C750 186 985 178 1220 112C1322 83 1392 64 1440 72V235H0V32Z"
+            fill="url(#footerRibbonUpper)"
           />
+
+          {/* Secondary overlapping electric-lime foreground crest */}
           <path
-            d="M620 96C532 100 452 146 334 180C244 205 168 214 96 230H620V96Z"
-            fill="url(#footerWaveRightInner)"
+            d="M520 235C665 186 780 142 930 154C1085 166 1220 205 1440 120V235H520Z"
+            fill="url(#footerRibbonLower)"
           />
+
+          {/* Luminous ridge contour highlights */}
           <path
-            d="M620 40C536 46 472 112 356 154C268 186 184 196 102 222"
+            d="M0 32C155 44 275 152 495 168C750 186 985 178 1220 112C1322 83 1392 64 1440 72"
             stroke="#C2FA6B"
-            strokeOpacity="0.62"
-            strokeWidth="1.75"
+            strokeOpacity="0.65"
+            strokeWidth="2"
           />
           <path
-            d="M620 124C520 132 456 172 346 202C282 218 228 225 178 230"
-            stroke="#8AE44A"
-            strokeOpacity="0.45"
-            strokeWidth="1.25"
+            d="M520 235C665 186 780 142 930 154C1085 166 1220 205 1440 120"
+            stroke="#A8F070"
+            strokeOpacity="0.52"
+            strokeWidth="1.75"
           />
         </svg>
       </div>

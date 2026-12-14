@@ -56,11 +56,46 @@ export function BuildInPublicSection() {
       bordered
       className="relative overflow-hidden"
     >
-      {/* Subtle pale-mint & warm ambient curve behind header visual */}
+      {/* Sweeping emerald-to-sage horizon wave across header & upper cards */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-0 h-[420px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(220,244,206,0.55)_0%,rgba(234,248,239,0.3)_50%,transparent_75%)]"
-      />
+        className="pointer-events-none absolute inset-x-0 top-[210px] z-0 h-[240px] w-full sm:top-[190px] sm:h-[280px] lg:top-[145px] lg:h-[310px]"
+      >
+        <svg
+          viewBox="0 0 1440 310"
+          fill="none"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="bipWaveUpper" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#EAF8EF" stopOpacity="0.35" />
+              <stop offset="48%" stopColor="#B8E4C0" stopOpacity="0.72" />
+              <stop offset="78%" stopColor="#3DA85C" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#146F3F" stopOpacity="0.88" />
+            </linearGradient>
+            <linearGradient id="bipWaveSoft" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FBFCF8" stopOpacity="0.15" />
+              <stop offset="55%" stopColor="#E1F4E5" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#CDECD4" stopOpacity="0.65" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 175C220 148 395 198 635 178C865 158 1065 56 1440 12V255C1190 225 940 265 650 250C380 236 170 255 0 285V175Z"
+            fill="url(#bipWaveUpper)"
+          />
+          <path
+            d="M0 218C260 198 475 232 750 210C1020 188 1220 128 1440 108V310H0V218Z"
+            fill="url(#bipWaveSoft)"
+          />
+          <path
+            d="M410 182C690 186 965 110 1440 28"
+            stroke="#59C46C"
+            strokeOpacity="0.45"
+            strokeWidth="1.75"
+          />
+        </svg>
+      </div>
 
       <Container className="relative z-10 xl:max-w-[1280px]">
         {/* Header Band matching editorial layout with decoration visual + Instagram CTA card */}

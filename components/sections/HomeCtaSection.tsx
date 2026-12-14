@@ -38,38 +38,44 @@ export function HomeCtaSection() {
         </svg>
       </div>
 
-      {/* Bottom-right sweeping multi-layer organic emerald wave */}
+      {/* Bottom-right sweeping multi-layer organic emerald silk wave */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 z-0 h-[190px] w-[680px] max-w-full sm:h-[230px]"
+        className="pointer-events-none absolute bottom-0 right-0 z-0 h-[210px] w-[780px] max-w-full sm:h-[250px]"
       >
         <svg
-          viewBox="0 0 680 230"
+          viewBox="0 0 780 250"
           fill="none"
           preserveAspectRatio="none"
           className="h-full w-full"
         >
           <defs>
             <linearGradient id="ctaWaveBottomMain" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#6CD65C" stopOpacity="0.35" />
-              <stop offset="48%" stopColor="#1C9950" stopOpacity="0.85" />
+              <stop offset="0%" stopColor="#6CD65C" stopOpacity="0.38" />
+              <stop offset="48%" stopColor="#1C9950" stopOpacity="0.88" />
               <stop offset="100%" stopColor="#08442B" />
             </linearGradient>
           </defs>
           <path
-            d="M0 230C120 228 195 168 335 162C462 156 548 112 680 34V230H0Z"
+            d="M0 250C140 245 235 178 390 170C532 162 630 112 780 24V250H0Z"
             fill="#DCEFE2"
-            fillOpacity="0.55"
+            fillOpacity="0.62"
           />
           <path
-            d="M120 230C245 212 315 162 440 150C545 140 618 106 680 56V230H120Z"
+            d="M140 250C280 226 365 172 502 158C622 146 708 108 780 50V250H140Z"
             fill="url(#ctaWaveBottomMain)"
           />
           <path
-            d="M180 226C285 204 358 170 468 160C556 152 624 122 680 80"
+            d="M210 246C330 220 412 182 536 170C638 160 714 128 780 82"
             stroke="#9DF07A"
-            strokeOpacity="0.35"
+            strokeOpacity="0.4"
             strokeWidth="1.5"
+          />
+          <path
+            d="M285 248C395 224 468 194 580 182C664 174 726 148 780 110"
+            stroke="#CCF7B4"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
           />
         </svg>
       </div>

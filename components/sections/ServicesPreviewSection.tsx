@@ -48,8 +48,45 @@ const serviceVisualMap: Record<string, ServiceCardVisual> = {
 
 export function ServicesPreviewSection() {
   return (
-    <Section id="services" band="ivory" bordered compact>
-      <Container className="xl:max-w-[1280px]">
+    <Section
+      id="services"
+      band="ivory"
+      bordered
+      compact
+      className="relative overflow-hidden"
+    >
+      {/* Top-right diagonal sage & mint studio wave behind header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 z-0 h-[280px] w-[760px] max-w-full sm:h-[340px]"
+      >
+        <svg
+          viewBox="0 0 760 340"
+          fill="none"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="servicesWaveTop" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B8E5C4" stopOpacity="0.68" />
+              <stop offset="55%" stopColor="#DFF4E4" stopOpacity="0.52" />
+              <stop offset="100%" stopColor="#FBFCF8" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M210 0C290 68 380 128 535 162C635 184 705 232 760 296V0H210Z"
+            fill="url(#servicesWaveTop)"
+          />
+          <path
+            d="M295 0C362 56 446 106 588 138C666 156 720 198 760 248"
+            stroke="#82CF9B"
+            strokeOpacity="0.38"
+            strokeWidth="1.75"
+          />
+        </svg>
+      </div>
+
+      <Container className="relative z-10 xl:max-w-[1280px]">
         <div className="mb-8 flex flex-col gap-5 sm:mb-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">

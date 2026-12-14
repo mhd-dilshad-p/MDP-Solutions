@@ -45,15 +45,69 @@ export function ProcessSection() {
       bordered
       className="relative overflow-hidden !bg-[#062C1F]"
     >
-      {/* Subtle dark-emerald atmospheric studio curves & radial top-right light */}
+      {/* Subtle dark-emerald atmospheric studio curves & layered contour waves */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[580px] rounded-full bg-[radial-gradient(circle,rgba(130,225,86,0.16)_0%,rgba(21,155,85,0.08)_42%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-[380px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(21,155,85,0.12)_0%,transparent_70%)]"
-      />
+        className="pointer-events-none absolute right-0 top-0 z-0 h-[320px] w-[820px] max-w-full"
+      >
+        <svg
+          viewBox="0 0 820 320"
+          fill="none"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="processWaveTop" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#166041" stopOpacity="0.65" />
+              <stop offset="60%" stopColor="#0C452E" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#062C1F" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M190 0C310 56 410 148 560 158C680 166 752 215 820 280V0H190Z"
+            fill="url(#processWaveTop)"
+          />
+          <path
+            d="M270 0C376 58 468 134 612 142C702 148 768 186 820 236"
+            stroke="#59C46C"
+            strokeOpacity="0.28"
+            strokeWidth="1.5"
+          />
+        </svg>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 z-0 h-[180px] w-full sm:h-[220px]"
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          fill="none"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="processWaveBottom" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#176B47" stopOpacity="0.55" />
+              <stop offset="50%" stopColor="#0B3B28" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#1A7A4E" stopOpacity="0.65" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 98C165 62 290 128 470 152C690 182 950 176 1170 132C1295 108 1375 82 1440 48V220H0V98Z"
+            fill="url(#processWaveBottom)"
+          />
+          <path
+            d="M0 108C170 72 296 134 478 158C696 186 954 180 1174 138C1298 114 1378 90 1440 58"
+            stroke="#73DF6D"
+            strokeOpacity="0.26"
+            strokeWidth="1.5"
+          />
+        </svg>
+      </div>
 
       <Container className="relative z-10 xl:max-w-[1280px]">
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
