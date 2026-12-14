@@ -272,7 +272,8 @@ export default function AboutPage() {
                   if (lower.includes('dart')) iconSrc = '/icons/tech/dart.png';
                   else if (lower.includes('firebase')) iconSrc = '/icons/tech/firebase.png';
                   else if (lower.includes('supabase')) iconSrc = '/icons/tech/supabase.png';
-                  else if (lower.includes('maps')) iconSrc = '/icons/tech/google.png';
+                  else if (lower.includes('maps')) iconSrc = '/icons/tech/google-maps.png';
+                  else if (lower.includes('google')) iconSrc = '/icons/tech/google.png';
                   else if (lower.includes('rest') || lower.includes('database')) iconSrc = '/icons/tech/database.png';
                   else if (lower.includes('next')) iconSrc = '/icons/tech/nextjs.svg';
                   else if (lower.includes('clean')) iconSrc = '/icons/tech/figma.svg';

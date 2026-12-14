@@ -36,7 +36,10 @@ function getTechMeta(label: string): TechMeta {
   if (lower.includes('backend') || lower.includes('database') || lower.includes('rest')) {
     return { iconSrc: '/icons/tech/database.png', FallbackIcon: Database };
   }
-  if (lower.includes('google maps')) {
+  if (lower.includes('google maps') || lower.includes('maps')) {
+    return { iconSrc: '/icons/tech/google-maps.png', FallbackIcon: Globe };
+  }
+  if (lower.includes('google')) {
     return { iconSrc: '/icons/tech/google.png', FallbackIcon: Globe };
   }
   if (lower.includes('next')) {
