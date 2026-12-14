@@ -3,11 +3,19 @@
 import Image from 'next/image';
 import {
   AlertCircle,
+  ArrowUpRight,
+  Calendar,
   CheckCircle2,
   ChevronDown,
+  Layers,
   Loader2,
   Mail,
+  Pencil,
+  Phone,
   RotateCcw,
+  Send,
+  ShieldCheck,
+  User,
 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
@@ -243,7 +251,7 @@ export function EnquiryForm({
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor={`${formId}-name`}
@@ -251,21 +259,27 @@ export function EnquiryForm({
           >
             Name <span aria-hidden="true">*</span>
           </label>
-          <input
-            id={`${formId}-name`}
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            enterKeyHint="next"
-            placeholder="Your name"
-            value={values.name}
-            onChange={(e) => handleChange('name', e.target.value)}
-            onBlur={() => handleBlur('name')}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? `${formId}-name-err` : undefined}
-            className={`min-h-[48px] w-full rounded-xl border px-4 py-3 text-base transition-colors ${inputBase}`}
-          />
+          <div className="relative">
+            <User
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#42544B]"
+            />
+            <input
+              id={`${formId}-name`}
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              enterKeyHint="next"
+              placeholder="Your name"
+              value={values.name}
+              onChange={(e) => handleChange('name', e.target.value)}
+              onBlur={() => handleBlur('name')}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? `${formId}-name-err` : undefined}
+              className={`min-h-[48px] w-full rounded-xl border py-3 pl-10 pr-4 text-base transition-colors ${inputBase}`}
+            />
+          </div>
           {errors.name && touched.name ? (
             <p id={`${formId}-name-err`} className={`text-xs font-medium ${errorTextStyle}`}>
               {errors.name}
@@ -280,25 +294,31 @@ export function EnquiryForm({
           >
             Email <span aria-hidden="true">*</span>
           </label>
-          <input
-            id={`${formId}-email`}
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            inputMode="email"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="next"
-            placeholder="you@company.com"
-            value={values.email}
-            onChange={(e) => handleChange('email', e.target.value)}
-            onBlur={() => handleBlur('email')}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? `${formId}-email-err` : undefined}
-            className={`min-h-[48px] w-full rounded-xl border px-4 py-3 text-base transition-colors ${inputBase}`}
-          />
+          <div className="relative">
+            <Mail
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#42544B]"
+            />
+            <input
+              id={`${formId}-email`}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              placeholder="you@company.com"
+              value={values.email}
+              onChange={(e) => handleChange('email', e.target.value)}
+              onBlur={() => handleBlur('email')}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${formId}-email-err` : undefined}
+              className={`min-h-[48px] w-full rounded-xl border py-3 pl-10 pr-4 text-base transition-colors ${inputBase}`}
+            />
+          </div>
           {errors.email && touched.email ? (
             <p id={`${formId}-email-err`} className={`text-xs font-medium ${errorTextStyle}`}>
               {errors.email}
@@ -307,7 +327,7 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor={`${formId}-phone`}
@@ -315,19 +335,25 @@ export function EnquiryForm({
           >
             Phone or WhatsApp <span className={`font-normal ${mutedStyle}`}>(optional)</span>
           </label>
-          <input
-            id={`${formId}-phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            enterKeyHint="next"
-            placeholder="+91 98765 43210"
-            value={values.phone}
-            onChange={(e) => handleChange('phone', e.target.value)}
-            onBlur={() => handleBlur('phone')}
-            className={`min-h-[48px] w-full rounded-xl border px-4 py-3 text-base transition-colors ${inputBase}`}
-          />
+          <div className="relative">
+            <Phone
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#42544B]"
+            />
+            <input
+              id={`${formId}-phone`}
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              enterKeyHint="next"
+              placeholder="+91 98765 43210"
+              value={values.phone}
+              onChange={(e) => handleChange('phone', e.target.value)}
+              onBlur={() => handleBlur('phone')}
+              className={`min-h-[48px] w-full rounded-xl border py-3 pl-10 pr-4 text-base transition-colors ${inputBase}`}
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -338,6 +364,10 @@ export function EnquiryForm({
             What do you need? <span aria-hidden="true">*</span>
           </label>
           <div className="relative">
+            <Layers
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F5132]"
+            />
             <select
               id={`${formId}-service`}
               name="service"
@@ -346,7 +376,7 @@ export function EnquiryForm({
               onChange={(e) => handleChange('service', e.target.value)}
               onBlur={() => handleBlur('service')}
               aria-invalid={Boolean(errors.service)}
-              className={`min-h-[48px] w-full appearance-none rounded-xl border px-4 py-3 pr-10 text-base transition-colors ${inputBase}`}
+              className={`min-h-[48px] w-full appearance-none rounded-xl border py-3 pl-10 pr-10 text-base transition-colors ${inputBase}`}
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -370,6 +400,10 @@ export function EnquiryForm({
           Timeline <span aria-hidden="true">*</span>
         </label>
         <div className="relative">
+          <Calendar
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#42544B]"
+          />
           <select
             id={`${formId}-timeline`}
             name="timeline"
@@ -378,7 +412,7 @@ export function EnquiryForm({
             onChange={(e) => handleChange('timeline', e.target.value)}
             onBlur={() => handleBlur('timeline')}
             aria-invalid={Boolean(errors.timeline)}
-            className={`min-h-[48px] w-full appearance-none rounded-xl border px-4 py-3 pr-10 text-base transition-colors ${inputBase}`}
+            className={`min-h-[48px] w-full appearance-none rounded-xl border py-3 pl-10 pr-10 text-base transition-colors ${inputBase}`}
           >
             {TIMELINE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -403,24 +437,30 @@ export function EnquiryForm({
         <p id={`${formId}-details-hint`} className={`text-xs ${mutedStyle}`}>
           Share what you want to build, who will use it, and any screens or features you already have in mind (minimum 20 characters).
         </p>
-        <textarea
-          id={`${formId}-details`}
-          name="details"
-          required
-          minLength={20}
-          rows={compact ? 4 : 5}
-          placeholder="Example: A mobile app for tracking customer service requests with an admin web panel..."
-          value={values.details}
-          onChange={(e) => handleChange('details', e.target.value)}
-          onBlur={() => handleBlur('details')}
-          aria-invalid={Boolean(errors.details)}
-          aria-describedby={
-            errors.details
-              ? `${formId}-details-hint ${formId}-details-err`
-              : `${formId}-details-hint`
-          }
-          className={`min-h-[120px] w-full resize-y rounded-xl border px-4 py-3 text-base transition-colors ${inputBase}`}
-        />
+        <div className="relative">
+          <Pencil
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#0F5132]"
+          />
+          <textarea
+            id={`${formId}-details`}
+            name="details"
+            required
+            minLength={20}
+            rows={compact ? 4 : 5}
+            placeholder="Example: A mobile app for tracking customer service requests with an admin web panel..."
+            value={values.details}
+            onChange={(e) => handleChange('details', e.target.value)}
+            onBlur={() => handleBlur('details')}
+            aria-invalid={Boolean(errors.details)}
+            aria-describedby={
+              errors.details
+                ? `${formId}-details-hint ${formId}-details-err`
+                : `${formId}-details-hint`
+            }
+            className={`min-h-[120px] w-full resize-y rounded-xl border py-3 pl-10 pr-4 text-base transition-colors ${inputBase}`}
+          />
+        </div>
         {errors.details && touched.details ? (
           <p id={`${formId}-details-err`} className={`text-xs font-medium ${errorTextStyle}`}>
             {errors.details}
@@ -475,12 +515,12 @@ export function EnquiryForm({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:gap-5">
         <ActionButton
           type="submit"
           variant="emerald"
           disabled={status === 'submitting'}
-          className="w-full px-7 py-3.5 text-base font-semibold sm:w-auto"
+          className="w-full shrink-0 rounded-full bg-[linear-gradient(90deg,#0A4528_0%,#147A43_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-[0_14px_28px_-12px_rgba(21,155,85,0.48)] hover:brightness-110 sm:w-auto"
         >
           {status === 'submitting' ? (
             <>
@@ -494,12 +534,25 @@ export function EnquiryForm({
               Sending enquiry...
             </>
           ) : (
-            'Send enquiry'
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>Send enquiry</span>
+              <ArrowUpRight className="h-4 w-4 opacity-85" aria-hidden="true" />
+            </>
           )}
         </ActionButton>
 
-        <p className={`text-xs ${mutedStyle}`}>
-          Your details are used only to reply to your enquiry.
+        <div
+          aria-hidden="true"
+          className="hidden h-8 w-px shrink-0 bg-[#DCE8DF] sm:block"
+        />
+
+        <p className={`inline-flex items-center gap-2 text-xs leading-snug ${mutedStyle}`}>
+          <ShieldCheck
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 text-[#0F5132]"
+          />
+          <span>Your details are used only to reply to your enquiry.</span>
         </p>
       </div>
     </form>
