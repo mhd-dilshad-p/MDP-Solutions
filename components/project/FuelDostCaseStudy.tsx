@@ -1,0 +1,600 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Container } from '@/components/ui/Section';
+import type { Project } from '@/content/projects';
+import { getWhatsAppUrl } from '@/content/site';
+
+interface FuelDostCaseStudyProps {
+  project: Project;
+  nextProject: Project;
+  screenshotMap: Record<string, string>;
+  logoSrc: string | null;
+}
+
+const JOURNEY_STEPS = [
+  {
+    step: '01 / BEFORE YOU LEAVE',
+    title: 'Estimate the cost',
+    text: 'Enter your distance or budget to see what the trip could cost or how far your fuel will take you.',
+    image: '/projects/fueldost/needed/estimate-cost.png',
+    alt: 'Calculator and fuel drop coins illustration for estimating trip fuel cost',
+  },
+  {
+    step: '02 / ON THE ROAD',
+    title: 'Plan the route',
+    text: 'Estimate route distance and travel time, then find nearby fuel stations when you need a stop.',
+    image: '/projects/fueldost/needed/plan-route.png',
+    alt: 'Folded route map with a fuel station location pin illustration',
+  },
+  {
+    step: '03 / AFTER THE DRIVE',
+    title: 'Stay ahead of expenses',
+    text: 'Log trips and fill-ups, check your monthly budget, and get reminders for service, insurance and PUC.',
+    image: '/projects/fueldost/needed/stay-ahead.png',
+    alt: 'Vehicle calendar, service checklist, and green verified checkmark illustration',
+  },
+] as const;
+
+const FEATURED_SCREENS = [
+  {
+    key: 'home',
+    tag: 'SCREEN 01',
+    title: 'Fuel calculator',
+    text: 'Turn a trip distance into a cost, or a budget into a range.',
+    backdropClass: 'bg-[#CDE0CB]',
+  },
+  {
+    key: 'drive',
+    tag: 'SCREEN 02',
+    title: 'Drive & stations',
+    text: 'Estimate a route and discover fuel stops nearby.',
+    backdropClass: 'bg-[#D8E7CB]',
+  },
+  {
+    key: 'budget',
+    tag: 'SCREEN 03',
+    title: 'Monthly budget',
+    text: "Set a limit and track what's left for the month.",
+    backdropClass: 'bg-[#CBDCCB]',
+  },
+  {
+    key: 'reminders',
+    tag: 'SCREEN 04',
+    title: 'Vehicle reminders',
+    text: 'Keep PUC, insurance and service dates in view.',
+    backdropClass: 'bg-[#D9DFBA]',
+  },
+] as const;
+
+const EXTRA_APP_CAPABILITIES = [
+  { key: 'records', label: 'Trip history', description: 'Searchable log of every trip and fuel fill-up.' },
+  { key: 'insights', label: 'PDF exports', description: 'Cost-per-km breakdowns and shareable PDF summaries.' },
+  { key: 'report', label: 'Travel reports', description: 'Custom date-range filtering with period comparisons.' },
+  { key: 'vehicles', label: 'Multi-vehicle garage', description: 'Manage cars and two-wheelers with distinct mileage profiles.' },
+  { key: 'eco-drive', label: 'Eco-Drive & FuelPoints rewards', description: 'Smooth-driving challenges with partner fuel & service rewards.' },
+] as const;
+
+export function FuelDostCaseStudy({
+  project,
+  nextProject,
+  screenshotMap,
+  logoSrc,
+}: FuelDostCaseStudyProps) {
+  const [previewKey, setPreviewKey] = useState<string | null>(null);
+
+  const rawCandidates: Array<{
+    key: string;
+    title: string;
+    text: string;
+    src: string | undefined;
+  }> = [
+    ...FEATURED_SCREENS.map((s) => ({
+      key: s.key,
+      title: s.title,
+      text: s.text,
+      src: screenshotMap[s.key],
+    })),
+    ...EXTRA_APP_CAPABILITIES.map((c) => ({
+      key: c.key,
+      title: c.label,
+      text: c.description,
+      src: screenshotMap[c.key],
+    })),
+  ];
+
+  const previewCandidates = rawCandidates.filter(
+    (item): item is { key: string; title: string; text: string; src: string } =>
+      Boolean(item.src)
+  );
+
+  const activePreviewIndex = previewCandidates.findIndex((item) => item.key === previewKey);
+  const activePreview = activePreviewIndex >= 0 ? previewCandidates[activePreviewIndex] : null;
+
+  const stepPreview = useCallback(
+    (delta: number) => {
+      if (previewCandidates.length === 0 || activePreviewIndex < 0) return;
+      const nextIdx =
+        (activePreviewIndex + delta + previewCandidates.length) % previewCandidates.length;
+      setPreviewKey(previewCandidates[nextIdx]?.key ?? null);
+    },
+    [activePreviewIndex, previewCandidates]
+  );
+
+  useEffect(() => {
+    if (!previewKey) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPreviewKey(null);
+      if (event.key === 'ArrowRight') stepPreview(1);
+      if (event.key === 'ArrowLeft') stepPreview(-1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewKey, stepPreview]);
+
+  return (
+    <>
+      {/* Band 1: Dark Forest-Green Case Study Hero */}
+      <section
+        data-band="deep-green"
+        className="relative overflow-hidden bg-[#0B2C1E] pb-14 pt-8 text-[#F7FAF4] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12"
+      >
+        <Container className="relative z-10">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy */}
+            <div className="lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#97C2A7]">
+                <Link
+                  href="/work"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 transition-colors hover:text-[#D0FF66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D0FF66]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  ALL WORK
+                </Link>
+                <span aria-hidden="true" className="text-[#567D65]">
+                  /
+                </span>
+                <span>PRODUCT CASE STUDY</span>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2.5">
+                {logoSrc ? (
+                  <Image
+                    src={logoSrc}
+                    alt={`${project.name} icon`}
+                    width={28}
+                    height={28}
+                    priority
+                    className="h-7 w-7 shrink-0 object-contain"
+                  />
+                ) : null}
+                <span className="font-display text-base font-bold tracking-tight text-[#B5EE68] sm:text-lg">
+                  {project.name}
+                </span>
+              </div>
+
+              <h1 className="mt-3.5 font-display text-[clamp(2.05rem,3.75vw,3.35rem)] font-bold leading-[1.04] tracking-[-0.025em]">
+                <span className="block text-[#F7FAF4]">Know your fuel cost</span>
+                <span className="block text-[#D0FF66]">before you drive.</span>
+              </h1>
+
+              <p className="mt-4 max-w-[460px] text-base leading-relaxed text-[#C2D8C9] sm:text-[17px]">
+                Plan what you&apos;ll spend, log trips and fill-ups, and keep vehicle
+                renewals on your radar. All in one Android app.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {project.links.playStore ? (
+                  <a
+                    href={project.links.playStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 py-3 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                  >
+                    Get it on Google Play
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                ) : null}
+
+                {project.links.live ? (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-[#F7FAF4] transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                  >
+                    Visit product site
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
+
+              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#97C2A7]">
+                ANDROID APP <span aria-hidden="true" className="mx-1.5 text-[#567D65]">/</span> LIVE PRODUCT
+              </p>
+            </div>
+
+            {/* Right Illustration */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#0F3323] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.65)]">
+                <Image
+                  src="/projects/fueldost/needed/hero-road-ahead.png"
+                  alt="Topographic winding road with a white car travelling toward a lime fuel pin"
+                  width={680}
+                  height={530}
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  className="block h-auto w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Band 2: 01 / THE DRIVING JOURNEY (Warm Ivory) */}
+      <section data-band="ivory" className="bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#356949]">
+              01 <span aria-hidden="true" className="mx-1 text-[#82A08D]">/</span> THE DRIVING JOURNEY
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.65rem)] font-bold leading-[1.08] tracking-tight text-[#14231B]">
+              From the first kilometre to the next service.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#4E6155] sm:text-[17px]">
+              Fuel expenses can creep up, and renewal dates are easy to miss. FuelDost
+              puts both in view.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-7 md:grid-cols-3">
+            {JOURNEY_STEPS.map((item) => (
+              <article key={item.step} className="flex flex-col">
+                <div className="overflow-hidden rounded-[20px]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={384}
+                    height={176}
+                    sizes="(max-width: 767px) 100vw, 33vw"
+                    className="block h-auto w-full object-cover"
+                  />
+                </div>
+                <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#356949]">
+                  {item.step}
+                </p>
+                <h3 className="mt-1.5 font-display text-lg font-bold text-[#14231B] sm:text-xl">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4E6155]">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Band 3: 02 / INSIDE THE APP (Soft Sage) */}
+      <section
+        id="screen-tour"
+        data-band="mint"
+        className="bg-[#DCE8D5] py-14 text-[#14231B] sm:py-20 lg:py-24"
+      >
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6143]">
+              02 <span aria-hidden="true" className="mx-1 text-[#6C937B]">/</span> INSIDE THE APP
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.65rem)] font-bold leading-[1.08] tracking-tight text-[#14231B]">
+              What it looks like in practice.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#3D4E43] sm:text-[17px]">
+              Four real screens, from calculating a trip to keeping your vehicle up to date.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED_SCREENS.map((screen) => {
+              const src = screenshotMap[screen.key];
+              return (
+                <article key={screen.key} className="flex flex-col">
+                  <button
+                    type="button"
+                    onClick={() => src && setPreviewKey(screen.key)}
+                    aria-label={`Inspect ${screen.title} screen`}
+                    className={`group relative flex w-full items-center justify-center rounded-[22px] px-6 py-6 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] ${screen.backdropClass}`}
+                  >
+                    {/* Crisp Phone Shell matching editorial reference */}
+                    <div className="relative w-full max-w-[196px] overflow-hidden rounded-[26px] border-[5px] border-[#111C15] bg-[#111C15] shadow-[0_18px_36px_-14px_rgba(11,44,30,0.4)]">
+                      {/* Minimal Dynamic Island notch */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-1.5 z-20 h-2.5 w-11 -translate-x-1/2 rounded-full bg-[#111C15]"
+                      />
+                      <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[20px] bg-white">
+                        {src ? (
+                          <Image
+                            src={src}
+                            alt={`FuelDost ${screen.title} mobile app screen`}
+                            fill
+                            sizes="(max-width: 639px) 220px, (max-width: 1023px) 200px, 210px"
+                            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        ) : null}
+                      </div>
+                    </div>
+                  </button>
+
+                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2F6143]">
+                    {screen.tag}
+                  </p>
+                  <h3 className="mt-1 font-display text-lg font-bold text-[#14231B]">
+                    {screen.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#3D4E43]">
+                    {screen.text}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Also In The App Summary Strip */}
+          <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[#C6D8BE] bg-[#F5F8F2] px-5 py-3.5 text-sm text-[#3D4E43]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#265639]">
+              ALSO IN THE APP
+            </span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              {EXTRA_APP_CAPABILITIES.map((cap, idx) => {
+                const hasShot = Boolean(screenshotMap[cap.key]);
+                return (
+                  <span key={cap.key} className="inline-flex items-center gap-2.5">
+                    {hasShot ? (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewKey(cap.key)}
+                        className="inline-flex min-h-[32px] items-center font-medium text-[#2F4437] underline-offset-4 transition-colors hover:text-[#0B2C1E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E]"
+                      >
+                        {cap.label}
+                      </button>
+                    ) : (
+                      <span>{cap.label}</span>
+                    )}
+                    {idx < EXTRA_APP_CAPABILITIES.length - 1 ? (
+                      <span aria-hidden="true" className="text-[#8CA394]">
+                        /
+                      </span>
+                    ) : null}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Band 4: 03 / BEHIND THE PRODUCT (Warm Ivory) */}
+      <section data-band="ivory" className="bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24">
+        <Container>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#356949]">
+              03 <span aria-hidden="true" className="mx-1 text-[#82A08D]">/</span> BEHIND THE PRODUCT
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.65rem)] font-bold leading-[1.08] tracking-tight text-[#14231B]">
+              Useful before you even sign in.
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {/* Guest Mode Card */}
+            <div className="rounded-[20px] bg-[#DCE8D5] p-7 sm:p-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2F6143]">
+                01 <span aria-hidden="true" className="mx-1 text-[#6C937B]">/</span> GUEST MODE
+              </p>
+              <h3 className="mt-2 font-display text-xl font-bold text-[#14231B] sm:text-2xl">
+                Start offline
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#3D4E43] sm:text-[15px]">
+                Calculate fuel costs and log fill-ups without creating an account.
+              </p>
+            </div>
+
+            {/* Free Account Card */}
+            <div className="rounded-[20px] bg-[#0B2C1E] p-7 text-[#F7FAF4] sm:p-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#CEFF63]">
+                02 <span aria-hidden="true" className="mx-1 text-[#6E9B7D]">/</span> FREE ACCOUNT
+              </p>
+              <h3 className="mt-2 font-display text-xl font-bold text-[#F7FAF4] sm:text-2xl">
+                Sync when you&apos;re ready
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#C2D8C9] sm:text-[15px]">
+                Sign in to manage multiple vehicles, use route maps, and back up trip
+                history to the cloud.
+              </p>
+            </div>
+          </div>
+
+          {/* Deliverables, Role & Tech Stack Row */}
+          <dl className="mt-10 grid gap-6 border-t border-[#E2DED1] pt-7 sm:grid-cols-3">
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#356949]">
+                DELIVERABLES
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-[#14231B]">
+                Android app + public product website
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#356949]">
+                MY ROLE
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-[#14231B]">
+                Product design, development, integrations &amp; Play Store launch
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#356949]">
+                TECH STACK
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-[#14231B]">
+                Flutter · Dart · Google Maps · Firebase
+              </dd>
+            </div>
+          </dl>
+
+          {project.links.github ? (
+            <div className="mt-7">
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#14231B] transition-colors hover:text-[#159B55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159B55]"
+              >
+                View GitHub repository
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
+        </Container>
+      </section>
+
+      {/* Band 5: 04 / WORK TOGETHER (Dark Forest Green) */}
+      <section
+        data-band="deep-green"
+        className="border-b border-white/10 bg-[#0B2C1E] py-14 text-[#F7FAF4] sm:py-20"
+      >
+        <Container>
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#97C2A7]">
+                04 <span aria-hidden="true" className="mx-1 text-[#567D65]">/</span> WORK TOGETHER
+              </p>
+              <h2 className="mt-2.5 font-display text-[clamp(1.9rem,4vw,3rem)] font-bold leading-tight text-[#F7FAF4]">
+                Have an app idea?
+              </h2>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-[#BDD3C4]">
+                Tell me what you&apos;re building. I can help you map out the screens,
+                backend, and launch.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 py-3 text-sm font-semibold text-[#0B2C1E] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                >
+                  Start a project
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+
+                <a
+                  href={getWhatsAppUrl(
+                    `Hi Dilshad, I saw ${project.name} on the MDP Solutions website and would like to enquire about a project.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-[#F7FAF4] transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                >
+                  WhatsApp
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Link
+                href={`/work/${nextProject.slug}`}
+                className="group block rounded-[20px] border border-[#244D3A] bg-[#163B2B] p-6 transition-all hover:border-[#CEFF63]/60 hover:bg-[#194331] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:p-7"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#97C2A7]">
+                  NEXT CASE STUDY
+                </p>
+                <h3 className="mt-2 flex items-center gap-2 font-display text-2xl font-bold text-[#F7FAF4]">
+                  {nextProject.name}
+                  <ArrowUpRight
+                    className="h-5 w-5 text-[#CEFF63] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </h3>
+                <p className="mt-1.5 text-sm text-[#BDD3C4]">
+                  {nextProject.tagline}
+                </p>
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Lightweight Accessible Screen Lightbox for Full Inspection */}
+      {activePreview ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activePreview.title} preview`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#061810]/85 p-4 backdrop-blur-xs"
+          onClick={() => setPreviewKey(null)}
+        >
+          <div
+            className="relative flex w-full max-w-md flex-col items-center rounded-3xl border border-white/15 bg-[#0F3323] p-6 text-[#F7FAF4] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex w-full items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display text-lg font-bold text-[#F7FAF4]">
+                  {activePreview.title}
+                </h3>
+                <p className="text-xs text-[#C2D8C9]">{activePreview.text}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewKey(null)}
+                aria-label="Close screen preview"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#F7FAF4] hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#CEFF63]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-5 flex w-full items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => stepPreview(-1)}
+                aria-label="Previous screen"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#F7FAF4] hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#CEFF63]"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div className="relative w-full max-w-[235px] overflow-hidden rounded-[28px] border-[5px] border-[#111C15] bg-[#111C15] shadow-2xl">
+                <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[22px] bg-white">
+                  <Image
+                    src={activePreview.src}
+                    alt={`FuelDost ${activePreview.title} screen`}
+                    fill
+                    sizes="240px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => stepPreview(1)}
+                aria-label="Next screen"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#F7FAF4] hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#CEFF63]"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

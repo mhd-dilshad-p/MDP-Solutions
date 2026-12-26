@@ -17,6 +17,7 @@ import {
 import { MonogramMark } from '@/components/BrandMark';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { DeviceFrame, LogoShowcase } from '@/components/project/DeviceFrame';
+import { FuelDostCaseStudy } from '@/components/project/FuelDostCaseStudy';
 import { ScreenTour } from '@/components/project/ScreenTour';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
@@ -103,6 +104,16 @@ export default async function CaseStudyPage({
         : 'phone';
 
   const nextProject = getNextProject(project.slug);
+  if (project.slug === 'fueldost') {
+    return (
+      <FuelDostCaseStudy
+        project={project}
+        nextProject={nextProject}
+        screenshotMap={screenshotMap}
+        logoSrc={logoSrc}
+      />
+    );
+  }
   const nextProjectLogo = resolveProjectLogo(nextProject.slug);
   const featureHighlights = project.features.map((f) => f.title);
 
