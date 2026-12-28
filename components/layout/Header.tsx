@@ -7,10 +7,19 @@ import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrandWordmark } from '@/components/BrandMark';
+import { FuelDostHeader } from '@/components/layout/FuelDostHeader';
 import { services } from '@/content/services';
 import { getWhatsAppUrl, siteConfig } from '@/content/site';
 
 export function Header() {
+  const pathname = usePathname();
+  if (pathname === '/work/fueldost') {
+    return <FuelDostHeader />;
+  }
+  return <DefaultHeader />;
+}
+
+function DefaultHeader() {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);

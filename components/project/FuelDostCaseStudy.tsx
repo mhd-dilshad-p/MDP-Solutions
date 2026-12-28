@@ -137,10 +137,11 @@ export function FuelDostCaseStudy({
 
   return (
     <>
-      {/* Band 1: Dark Forest-Green Case Study Hero */}
+      {/* Band 1: Dark Forest-Green Case Study Hero (bleeds cleanly behind fixed FuelDostHeader) */}
       <section
+        id="top"
         data-band="deep-green"
-        className="relative overflow-hidden bg-[#0B2C1E] pb-14 pt-8 text-[#F7FAF4] sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12"
+        className="relative overflow-hidden bg-[#0B2C1E] pb-14 pt-24 text-[#F7FAF4] sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32"
       >
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -236,7 +237,11 @@ export function FuelDostCaseStudy({
       </section>
 
       {/* Band 2: 01 / THE DRIVING JOURNEY (Warm Ivory) */}
-      <section data-band="ivory" className="bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24">
+      <section
+        id="driving-journey"
+        data-band="ivory"
+        className="scroll-mt-24 bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24"
+      >
         <Container>
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#356949]">
@@ -283,7 +288,7 @@ export function FuelDostCaseStudy({
       <section
         id="screen-tour"
         data-band="mint"
-        className="bg-[#DCE8D5] py-14 text-[#14231B] sm:py-20 lg:py-24"
+        className="scroll-mt-24 bg-[#DCE8D5] py-14 text-[#14231B] sm:py-20 lg:py-24"
       >
         <Container>
           <div className="max-w-2xl">
@@ -379,7 +384,11 @@ export function FuelDostCaseStudy({
       </section>
 
       {/* Band 4: 03 / BEHIND THE PRODUCT (Warm Ivory) */}
-      <section data-band="ivory" className="bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24">
+      <section
+        id="behind-product"
+        data-band="ivory"
+        className="scroll-mt-24 bg-[#FAF6EC] py-14 text-[#14231B] sm:py-20 lg:py-24"
+      >
         <Container>
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#356949]">
@@ -467,8 +476,9 @@ export function FuelDostCaseStudy({
 
       {/* Band 5: 04 / WORK TOGETHER (Dark Forest Green) */}
       <section
+        id="work-together"
         data-band="deep-green"
-        className="border-b border-white/10 bg-[#0B2C1E] py-14 text-[#F7FAF4] sm:py-20"
+        className="scroll-mt-24 border-b border-white/10 bg-[#0B2C1E] py-14 text-[#F7FAF4] sm:py-20"
       >
         <Container>
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
