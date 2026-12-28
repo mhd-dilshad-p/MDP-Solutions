@@ -22,38 +22,46 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'web', label: 'Web' },
 ];
 
-const PRIMARY_COVERS: Record<string, { src: string; tint: string }> = {
+const PRIMARY_COVERS: Record<string, { src: string; cardBg: string; blob: string }> = {
   fueldost: {
     src: '/work-showcase/fueldost.webp',
-    tint: 'from-[#EAF6DC] via-[#F2FAEB] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#FAFDF6] to-[#ECF6E1]',
+    blob: 'bg-[#DCEFC7]/75',
   },
   havlo: {
     src: '/work-showcase/havlo.webp',
-    tint: 'from-[#FFF1DC] via-[#FFF7EB] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#FFFCF7] to-[#FFF1DD]',
+    blob: 'bg-[#FFE4BE]/70',
   },
   alizo: {
     src: '/work-showcase/alizo.webp',
-    tint: 'from-[#ECE8FB] via-[#F4F2FC] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#FAF9FE] to-[#ECE8FB]',
+    blob: 'bg-[#DDD5F8]/75',
   },
   vilavo: {
     src: '/work-showcase/vilavo.webp',
-    tint: 'from-[#E5F4DC] via-[#F2F9EC] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#F9FDF7] to-[#E6F4DF]',
+    blob: 'bg-[#D3ECC7]/75',
   },
   clenza: {
     src: '/work-showcase/clenza.webp',
-    tint: 'from-[#E3EFF3] via-[#F1F7F9] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#F8FCFD] to-[#E5F0F4]',
+    blob: 'bg-[#D2E6EC]/75',
   },
   nadodi: {
     src: '/work-showcase/nadodi.webp',
-    tint: 'from-[#E7F4DF] via-[#F4FAF0] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#F9FDF6] to-[#E8F4E0]',
+    blob: 'bg-[#D5EBC8]/75',
   },
   aquakair: {
     src: '/work-showcase/aquakair.webp',
-    tint: 'from-[#DEF2FB] via-[#EEF9FE] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#F6FCFE] to-[#E0F2FA]',
+    blob: 'bg-[#CBE9F6]/75',
   },
   adamtravels: {
     src: '/work-showcase/adamtravels.webp',
-    tint: 'from-[#E2F0FA] via-[#F2F8FD] to-[#FFFFFF]',
+    cardBg: 'from-[#FFFFFF] via-[#F7FBFE] to-[#E4F0FA]',
+    blob: 'bg-[#CFE4F6]/75',
   },
 };
 
@@ -297,40 +305,51 @@ function FlagshipShowcaseCard({
   const cover = PRIMARY_COVERS[project.slug];
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#DCE5DA] bg-white shadow-[0_14px_34px_-22px_rgba(16,59,43,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8A18]/45 hover:shadow-[0_24px_50px_-22px_rgba(16,59,43,0.26)] sm:flex-row sm:items-stretch">
+    <article
+      className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-[#DCE5DA] bg-gradient-to-br shadow-[0_14px_34px_-22px_rgba(16,59,43,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8A18]/50 hover:shadow-[0_26px_54px_-22px_rgba(16,59,43,0.28)] sm:flex-row sm:items-center ${
+        cover?.cardBg ?? 'from-[#FFFFFF] via-[#FAFDF7] to-[#EAF5E4]'
+      }`}
+    >
+      {/* Unified organic pastel backdrop halo sweeping organically behind the artwork */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -bottom-16 -right-12 h-64 w-64 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 sm:h-72 sm:w-72 ${
+          cover?.blob ?? 'bg-[#DCEFC7]/75'
+        }`}
+      />
+
       {/* Left Info Column */}
-      <div className="flex flex-1 flex-col justify-between p-6 sm:w-[52%] sm:p-7">
+      <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:w-[49%] sm:py-7 sm:pl-7 sm:pr-2">
         <div>
           <div className="flex items-center gap-3">
             {logoSrc ? (
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E1EAE3] bg-[#FBFDFB] p-1.5 shadow-2xs">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/90 bg-white p-1.5 shadow-[0_8px_20px_-8px_rgba(16,59,43,0.18)]">
                 <Image
                   src={logoSrc}
                   alt={`${project.name} logo`}
-                  width={44}
-                  height={44}
+                  width={48}
+                  height={48}
                   className="h-full w-full object-contain"
                 />
               </span>
             ) : null}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-xl font-bold leading-tight text-[#102119] sm:text-2xl">
-                  {project.name}
-                </h3>
-              </div>
-              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+              <h3 className="font-display text-xl font-bold leading-tight text-[#102119] sm:text-2xl">
+                {project.name}
+              </h3>
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#4F8A18]" />
                 {statusLabels[project.status]}
               </p>
             </div>
           </div>
 
-          <p className="mt-3.5 text-sm leading-relaxed text-[#4C5E53]">
+          <p className="mt-4 text-sm leading-relaxed text-[#42554A] sm:text-[15px]">
             {project.tagline}
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <Link
             href={`/work/${project.slug}`}
             className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#0B2C1E] px-5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(11,44,30,0.45)] transition-all hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:text-[13px]"
@@ -341,12 +360,8 @@ function FlagshipShowcaseCard({
         </div>
       </div>
 
-      {/* Right Artwork Stage */}
-      <div
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br p-3 sm:w-[48%] sm:p-3.5 ${
-          cover?.tint ?? 'from-[#EAF5E4] to-[#FFFFFF]'
-        }`}
-      >
+      {/* Right Seamless Artwork Stage (no divider, no inner box) */}
+      <div className="relative z-10 flex shrink-0 items-center justify-center px-4 pb-5 pt-1 sm:w-[51%] sm:px-3 sm:py-4">
         {cover ? (
           <Image
             src={cover.src}
@@ -354,8 +369,8 @@ function FlagshipShowcaseCard({
             width={640}
             height={540}
             priority={priority}
-            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 44vw, 290px"
-            className="h-[220px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-[240px]"
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 310px"
+            className="h-[220px] w-full object-contain drop-shadow-[0_14px_24px_rgba(11,44,30,0.12)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[245px]"
           />
         ) : null}
       </div>
