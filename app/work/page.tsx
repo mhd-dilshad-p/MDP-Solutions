@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Suspense } from 'react';
+import { LottiePlaylist } from '@/components/motion/LottiePlaylist';
 import { WorkCatalog } from '@/components/project/WorkCatalog';
 import { projects } from '@/content/projects';
 import { resolveProjectLogo, warnDraftProjects } from '@/lib/project-media';
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
     canonical: '/work',
   },
 };
+
+const WORK_CTA_ANIMATIONS = [
+  '/animations/flutter-developer.json',
+  '/animations/developer-skill.json',
+] as const;
 
 export default function WorkPage() {
   warnDraftProjects(projects);
@@ -142,23 +148,35 @@ export default function WorkPage() {
               className="pointer-events-none absolute -bottom-16 right-4 h-44 w-44 rounded-full bg-[#68AC32]/40"
             />
 
-            <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
+            <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-md">
                 <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.65rem)] font-bold leading-tight text-[#F7FAF4]">
                   Have an idea?
                 </h2>
-                <p className="mt-2 max-w-md text-sm text-[#C6DACB] sm:text-base">
+                <p className="mt-2 text-sm text-[#C6DACB] sm:text-base">
                   Let&apos;s turn your idea into a powerful application.
                 </p>
               </div>
 
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#CEFF63] px-7 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:self-auto"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
+              <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-8">
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-center rounded-3xl border border-white/15 bg-white/95 p-2 shadow-[0_18px_38px_-14px_rgba(0,0,0,0.45)]"
+                >
+                  <LottiePlaylist
+                    sources={WORK_CTA_ANIMATIONS}
+                    className="h-28 w-36 sm:h-32 sm:w-44 lg:h-32 lg:w-48"
+                  />
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-7 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
