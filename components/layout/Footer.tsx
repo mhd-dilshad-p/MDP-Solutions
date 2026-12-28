@@ -1,5 +1,8 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -54,6 +57,23 @@ function getSocialIcon(platform: string) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname === '/work/fueldost') {
+    return (
+      <footer className="relative w-full border-t border-white/10 bg-[#0B2C1E] py-6 text-xs text-[#C2D8C9]">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+            <p>&copy; 2026 {siteConfig.brandName}. All rights reserved.</p>
+            <p>
+              {siteConfig.ownerName} · {siteConfig.location}
+            </p>
+          </div>
+        </Container>
+      </footer>
+    );
+  }
+
   return (
     <footer
       data-band="deep-green"

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Container } from '@/components/ui/Section';
 import type { Project } from '@/content/projects';
@@ -137,31 +137,17 @@ export function FuelDostCaseStudy({
 
   return (
     <>
-      {/* Band 1: Dark Forest-Green Case Study Hero (bleeds cleanly behind fixed FuelDostHeader) */}
+      {/* Band 1: Dark Forest-Green Case Study Hero (fills initial viewport cleanly behind FuelDostHeader) */}
       <section
         id="top"
         data-band="deep-green"
-        className="relative overflow-hidden bg-[#0B2C1E] pb-14 pt-24 text-[#F7FAF4] sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32"
+        className="relative flex min-h-svh items-center overflow-hidden bg-[#0B2C1E] pb-14 pt-24 text-[#F7FAF4] sm:pb-16 sm:pt-28 lg:py-28"
       >
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#97C2A7]">
-                <Link
-                  href="/work"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 transition-colors hover:text-[#D0FF66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D0FF66]"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  ALL WORK
-                </Link>
-                <span aria-hidden="true" className="text-[#567D65]">
-                  /
-                </span>
-                <span>PRODUCT CASE STUDY</span>
-              </div>
-
-              <div className="mt-4 flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5">
                 {logoSrc ? (
                   <Image
                     src={logoSrc}
