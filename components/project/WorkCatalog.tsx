@@ -1,15 +1,14 @@
 'use client';
 
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
-import { LogoShowcase } from '@/components/project/DeviceFrame';
-import { ProjectCard } from '@/components/project/ProjectCard';
-import { TechBadge } from '@/components/ui/TechBadge';
+import { useMemo } from 'react';
 import {
   collabProjects,
   primaryProjects,
+  statusLabels,
   type Project,
 } from '@/content/projects';
 
@@ -23,25 +22,72 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'web', label: 'Web' },
 ];
 
+const PRIMARY_COVERS: Record<string, { src: string; tint: string }> = {
+  fueldost: {
+    src: '/work-showcase/fueldost.webp',
+    tint: 'from-[#EAF6DC] via-[#F2FAEB] to-[#FFFFFF]',
+  },
+  havlo: {
+    src: '/work-showcase/havlo.webp',
+    tint: 'from-[#FFF1DC] via-[#FFF7EB] to-[#FFFFFF]',
+  },
+  alizo: {
+    src: '/work-showcase/alizo.webp',
+    tint: 'from-[#ECE8FB] via-[#F4F2FC] to-[#FFFFFF]',
+  },
+  vilavo: {
+    src: '/work-showcase/vilavo.webp',
+    tint: 'from-[#E5F4DC] via-[#F2F9EC] to-[#FFFFFF]',
+  },
+  clenza: {
+    src: '/work-showcase/clenza.webp',
+    tint: 'from-[#E3EFF3] via-[#F1F7F9] to-[#FFFFFF]',
+  },
+  nadodi: {
+    src: '/work-showcase/nadodi.webp',
+    tint: 'from-[#E7F4DF] via-[#F4FAF0] to-[#FFFFFF]',
+  },
+  aquakair: {
+    src: '/work-showcase/aquakair.webp',
+    tint: 'from-[#DEF2FB] via-[#EEF9FE] to-[#FFFFFF]',
+  },
+  adamtravels: {
+    src: '/work-showcase/adamtravels.webp',
+    tint: 'from-[#E2F0FA] via-[#F2F8FD] to-[#FFFFFF]',
+  },
+};
+
+const COLLAB_COVERS: Record<string, string> = {
+  mindora: '/work-showcase/collab-mindora.webp',
+  'agritech-ai': '/work-showcase/collab-agritech-ai.webp',
+  tripmate: '/work-showcase/collab-tripmate.webp',
+  aeronest: '/work-showcase/collab-aeronest.webp',
+  cinego: '/work-showcase/collab-cinego.webp',
+  'jf-cloths': '/work-showcase/collab-jf-cloths.webp',
+};
+
+const COLLAB_SHORT_DESC: Record<string, string> = {
+  mindora: 'AI mental health support app.',
+  'agritech-ai': 'Smart AI farming assistant.',
+  tripmate: 'Trip planning & expense tracker.',
+  aeronest: 'Flight & trip booking app.',
+  cinego: 'Movie ticket booking app.',
+  'jf-cloths': 'Fashion & apparel booking.',
+};
+
 function isValidFilter(val: string | null): val is FilterId {
   return FILTERS.some((f) => f.id === val);
 }
 
 interface WorkCatalogProps {
   logoMap?: Record<string, string | null>;
-  screenCountMap?: Record<string, number>;
 }
 
-export function WorkCatalog({
-  logoMap = {},
-  screenCountMap = {},
-}: WorkCatalogProps) {
+export function WorkCatalog({ logoMap = {} }: WorkCatalogProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const rawFilter = searchParams.get('filter');
   const activeFilter: FilterId = isValidFilter(rawFilter) ? rawFilter : 'all';
-
-  const [showMoreWork, setShowMoreWork] = useState(false);
 
   function setFilter(next: FilterId) {
     const params = new URLSearchParams(searchParams.toString());
@@ -74,162 +120,244 @@ export function WorkCatalog({
     });
   }, [activeFilter]);
 
-  const showCollabSection =
-    collabProjects.length > 0 &&
-    (activeFilter === 'all' || activeFilter === 'mobile');
-
   return (
-    <div>
-      <div
-        role="group"
-        aria-label="Filter projects"
-        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+    <>
+      {/* Primary Flagship Products Section */}
+      <section
+        id="primary-projects"
+        className="scroll-mt-24 bg-[#FAF8F2] pb-16 pt-6 sm:pb-20 sm:pt-8"
       >
-        {FILTERS.map((filter) => {
-          const isActive = activeFilter === filter.id;
-          return (
-            <button
-              key={filter.id}
-              type="button"
-              onClick={() => setFilter(filter.id)}
-              aria-pressed={isActive}
-              className={`min-h-[44px] shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-all touch-manipulation ${
-                isActive
-                  ? 'border-[var(--emerald-accessible)] bg-[var(--emerald-accessible)] text-white shadow-[0_6px_14px_-4px_rgba(21,155,85,0.45)]'
-                  : 'border-[var(--border-sage)] bg-white text-[var(--charcoal)] hover:border-[var(--emerald)] hover:bg-[var(--mint)]'
-              }`}
-            >
-              {filter.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
-        {filteredPrimary.map((project, idx) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            logoSrc={logoMap[project.slug] ?? null}
-            screenCount={screenCountMap[project.slug] ?? 0}
-            band="mint"
-            priority={idx < 2}
-          />
-        ))}
-      </div>
-
-      {filteredPrimary.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-[var(--border-sage)] bg-white p-8 text-center">
-          <div aria-hidden="true" className="mx-auto mb-4 flex justify-center">
-            <Image
-              src="/illustrations/empty.svg"
-              alt=""
-              width={160}
-              height={120}
-              className="h-28 w-auto object-contain"
-            />
-          </div>
-          <p className="font-display text-xl font-semibold text-[var(--charcoal)]">
-            No projects in this filter yet.
-          </p>
-          <button
-            type="button"
-            onClick={() => setFilter('all')}
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[var(--deep-green)] px-5 py-2 text-sm font-medium text-white"
-          >
-            Show all projects
-          </button>
-        </div>
-      ) : null}
-
-      {showCollabSection ? (
-        <div className="mt-16 border-t border-[var(--border-light)] pt-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
-                More work
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-5 rounded-full bg-[#4F8A18]"
+                />
+                Primary Projects
               </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
-                Frontend built by MDP for other teams.
+              <h2 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.65rem)] font-bold leading-[1.08] tracking-tight text-[#102119]">
+                Our Flagship{' '}
+                <span className="text-[#4F8A18]">Products</span>
               </h2>
+              <p className="mt-1.5 text-sm text-[#4C5E53] sm:text-base">
+                Powerful solutions built end to end for real-world needs.
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowMoreWork((v) => !v)}
-              aria-expanded={showMoreWork}
-              aria-controls="more-work-panel"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-full border border-[var(--border-sage)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--charcoal)] transition-colors hover:border-[var(--deep-green)] hover:bg-[var(--ivory)] sm:self-auto"
+            <div
+              role="group"
+              aria-label="Filter projects"
+              className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
             >
-              <span>
-                {showMoreWork
-                  ? 'Hide collaboration cards'
-                  : `Show ${collabProjects.length} collaboration projects`}
-              </span>
-              {showMoreWork ? (
-                <ChevronUp className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
+              {FILTERS.map((filter) => {
+                const isActive = activeFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    onClick={() => setFilter(filter.id)}
+                    aria-pressed={isActive}
+                    className={`min-h-[40px] shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold transition-all touch-manipulation sm:text-sm ${
+                      isActive
+                        ? 'border-[#0B2C1E] bg-[#0B2C1E] text-white shadow-[0_8px_18px_-8px_rgba(11,44,30,0.45)]'
+                        : 'border-[#D4E0D5] bg-white text-[#1C2F25] hover:border-[#4F8A18] hover:bg-[#F1F8EC]'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div id="more-work-panel" hidden={!showMoreWork} className="mt-8">
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {collabProjects.map((item) => (
-                <CollabCard
-                  key={item.slug}
-                  project={item}
-                  logoSrc={logoMap[item.slug] ?? null}
+          {filteredPrimary.length > 0 ? (
+            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-7">
+              {filteredPrimary.map((project, idx) => (
+                <FlagshipShowcaseCard
+                  key={project.slug}
+                  project={project}
+                  logoSrc={logoMap[project.slug] ?? null}
+                  priority={idx < 2}
                 />
               ))}
             </div>
+          ) : (
+            <div className="mt-8 rounded-3xl border border-[#DCE5DA] bg-white p-8 text-center">
+              <div aria-hidden="true" className="mx-auto mb-4 flex justify-center">
+                <Image
+                  src="/illustrations/empty.svg"
+                  alt=""
+                  width={160}
+                  height={120}
+                  className="h-28 w-auto object-contain"
+                />
+              </div>
+              <p className="font-display text-xl font-semibold text-[#102119]">
+                No projects in this filter yet.
+              </p>
+              <button
+                type="button"
+                onClick={() => setFilter('all')}
+                className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[#0B2C1E] px-5 py-2 text-sm font-semibold text-white"
+              >
+                Show all projects
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Collaborative Projects Band */}
+      <section
+        id="collaborative-projects"
+        className="relative overflow-hidden border-y border-[#DCE9D6] bg-gradient-to-b from-[#EFF7EA] via-[#F4FAF0] to-[#FAF8F2] py-14 sm:py-20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#D9EFCF]/70 blur-3xl"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-5 rounded-full bg-[#4F8A18]"
+                />
+                Collaborative Projects
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.55rem)] font-bold leading-[1.08] tracking-tight text-[#102119]">
+                Projects We&apos;ve Built{' '}
+                <span className="text-[#4F8A18]">Together</span>
+              </h2>
+              <p className="mt-1.5 text-sm text-[#4C5E53] sm:text-base">
+                Frontend built by MDP for other teams across diverse domains.
+              </p>
+            </div>
+
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-[#BFE09A] bg-[#DCF2BF] px-5 text-xs font-semibold text-[#173314] transition-all hover:-translate-y-0.5 hover:bg-[#CEECAA] sm:self-auto sm:text-sm"
+            >
+              Let&apos;s Collaborate
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+            {collabProjects.map((project) => {
+              const coverSrc = COLLAB_COVERS[project.slug];
+              const shortText =
+                COLLAB_SHORT_DESC[project.slug] ?? project.summary;
+              return (
+                <article
+                  key={project.slug}
+                  className="group flex flex-col rounded-[22px] border border-[#D8E5D4] bg-white p-2.5 text-center shadow-[0_12px_28px_-20px_rgba(16,59,43,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8A18]/50 hover:shadow-[0_18px_36px_-18px_rgba(16,59,43,0.24)]"
+                >
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[15px] bg-[#EEF5EA]">
+                    {coverSrc ? (
+                      <Image
+                        src={coverSrc}
+                        alt={`${project.name} project artwork`}
+                        fill
+                        sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 190px"
+                        className="scale-[1.04] object-cover transition-transform duration-300 group-hover:scale-[1.08]"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="flex flex-1 flex-col items-center justify-start px-1 pb-1.5 pt-3">
+                    <h3 className="font-display text-sm font-bold leading-snug text-[#102119]">
+                      {project.name}
+                    </h3>
+                    <p className="mt-1 text-[12px] leading-snug text-[#4E6155]">
+                      {shortText}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
-      ) : null}
-    </div>
+      </section>
+    </>
   );
 }
 
-function CollabCard({
+function FlagshipShowcaseCard({
   project,
   logoSrc,
+  priority = false,
 }: {
   project: Project;
   logoSrc: string | null;
+  priority?: boolean;
 }) {
+  const cover = PRIMARY_COVERS[project.slug];
+
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-[var(--border-sage)] bg-white p-5 shadow-xs">
-      <div>
-        <div className="mb-4 flex min-h-[140px] items-center justify-center rounded-xl bg-[var(--mint)] p-4">
-          <LogoShowcase logoSrc={logoSrc} projectName={project.name} compact />
+    <article className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#DCE5DA] bg-white shadow-[0_14px_34px_-22px_rgba(16,59,43,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4F8A18]/45 hover:shadow-[0_24px_50px_-22px_rgba(16,59,43,0.26)] sm:flex-row sm:items-stretch">
+      {/* Left Info Column */}
+      <div className="flex flex-1 flex-col justify-between p-6 sm:w-[52%] sm:p-7">
+        <div>
+          <div className="flex items-center gap-3">
+            {logoSrc ? (
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E1EAE3] bg-[#FBFDFB] p-1.5 shadow-2xs">
+                <Image
+                  src={logoSrc}
+                  alt={`${project.name} logo`}
+                  width={44}
+                  height={44}
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            ) : null}
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-display text-xl font-bold leading-tight text-[#102119] sm:text-2xl">
+                  {project.name}
+                </h3>
+              </div>
+              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+                {statusLabels[project.status]}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-3.5 text-sm leading-relaxed text-[#4C5E53]">
+            {project.tagline}
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-lg font-semibold text-[var(--charcoal)]">
-            {project.name}
-          </h3>
-          {project.workingNameTag ? (
-            <span className="rounded-full border border-[var(--border-sage)] bg-[var(--mint)] px-2 py-0.5 text-[11px] font-medium text-[var(--deep-green)]">
-              working title
-            </span>
-          ) : null}
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <Link
+            href={`/work/${project.slug}`}
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#0B2C1E] px-5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(11,44,30,0.45)] transition-all hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:text-[13px]"
+          >
+            <span>View Project</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </Link>
         </div>
-
-        <p className="mt-1.5 text-sm text-[var(--charcoal-muted)]">{project.summary}</p>
       </div>
 
-      <div className="mt-4 border-t border-[var(--border-light)] pt-3">
-        <p className="text-xs font-semibold text-[var(--charcoal)]">
-          Role: {project.role}
-        </p>
-        <ul className="mt-2.5 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li key={tech}>
-              <TechBadge label={tech} />
-            </li>
-          ))}
-        </ul>
+      {/* Right Artwork Stage */}
+      <div
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br p-3 sm:w-[48%] sm:p-3.5 ${
+          cover?.tint ?? 'from-[#EAF5E4] to-[#FFFFFF]'
+        }`}
+      >
+        {cover ? (
+          <Image
+            src={cover.src}
+            alt={`${project.name} showcase illustration`}
+            width={640}
+            height={540}
+            priority={priority}
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 44vw, 290px"
+            className="h-[220px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-[240px]"
+          />
+        ) : null}
       </div>
     </article>
   );
