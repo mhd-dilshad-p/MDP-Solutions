@@ -141,34 +141,55 @@ export function FuelDostCaseStudy({
       <section
         id="top"
         data-band="deep-green"
-        className="relative flex min-h-svh items-center overflow-hidden bg-[#0B2C1E] pb-14 pt-24 text-[#F7FAF4] sm:pb-16 sm:pt-28 lg:py-28"
+        className="relative flex min-h-svh items-center overflow-hidden bg-[#0B2C1E] pb-12 pt-24 text-[#F7FAF4] sm:pb-14 sm:pt-28 lg:pb-14 lg:pt-24"
       >
+        {/* Subtle topographic road backdrop blended smoothly into deep forest green */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <Image
+            src="/projects/fueldost/needed/hero-road-ahead.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right opacity-[0.14] mix-blend-luminosity"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(206,255,99,0.16)_0%,rgba(21,155,85,0.12)_32%,rgba(11,44,30,0.92)_68%,#0B2C1E_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B2C1E] via-[#0B2C1E]/85 to-transparent" />
+        </div>
+
         <Container className="relative z-10">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Copy */}
-            <div className="lg:col-span-6">
-              <div className="flex items-center gap-2.5">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#CEFF63]/25 bg-[#123D2A]/80 px-3.5 py-1.5 backdrop-blur-xs">
                 {logoSrc ? (
                   <Image
                     src={logoSrc}
                     alt={`${project.name} icon`}
-                    width={28}
-                    height={28}
+                    width={24}
+                    height={24}
                     priority
-                    className="h-7 w-7 shrink-0 object-contain"
+                    className="h-6 w-6 shrink-0 object-contain"
                   />
                 ) : null}
-                <span className="font-display text-base font-bold tracking-tight text-[#B5EE68] sm:text-lg">
+                <span className="font-display text-sm font-bold tracking-tight text-[#CEFF63]">
                   {project.name}
+                </span>
+                <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B8D7C3]">
+                  Live App
                 </span>
               </div>
 
-              <h1 className="mt-3.5 font-display text-[clamp(2.05rem,3.75vw,3.35rem)] font-bold leading-[1.04] tracking-[-0.025em]">
+              <h1 className="mt-5 font-display text-[clamp(2.1rem,3.35vw,3.05rem)] font-bold leading-[1.04] tracking-[-0.025em]">
                 <span className="block text-[#F7FAF4]">Know your fuel cost</span>
                 <span className="block text-[#D0FF66]">before you drive.</span>
               </h1>
 
-              <p className="mt-4 max-w-[460px] text-base leading-relaxed text-[#C2D8C9] sm:text-[17px]">
+              <p className="mt-4 max-w-[460px] text-base leading-relaxed text-[#C6DCD0] sm:text-[17px]">
                 Plan what you&apos;ll spend, log trips and fill-ups, and keep vehicle
                 renewals on your radar. All in one Android app.
               </p>
@@ -179,7 +200,7 @@ export function FuelDostCaseStudy({
                     href={project.links.playStore}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 py-3 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 py-3 text-sm font-semibold text-[#0B2C1E] shadow-[0_14px_30px_-10px_rgba(206,255,99,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
                   >
                     Get it on Google Play
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -191,7 +212,7 @@ export function FuelDostCaseStudy({
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-[#F7FAF4] transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/6 px-6 py-3 text-sm font-semibold text-[#F7FAF4] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:w-auto"
                   >
                     Visit product site
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -199,22 +220,56 @@ export function FuelDostCaseStudy({
                 ) : null}
               </div>
 
-              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#97C2A7]">
-                ANDROID APP <span aria-hidden="true" className="mx-1.5 text-[#567D65]">/</span> LIVE PRODUCT
-              </p>
+              {/* Factual feature highlights strip */}
+              <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/12 pt-5">
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#97C2A7]">
+                    Fuel Types
+                  </dt>
+                  <dd className="mt-1 font-display text-sm font-bold text-[#F7FAF4]">
+                    Petrol · EV
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#97C2A7]">
+                    Guest Mode
+                  </dt>
+                  <dd className="mt-1 font-display text-sm font-bold text-[#F7FAF4]">
+                    Offline Ready
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#97C2A7]">
+                    Platform
+                  </dt>
+                  <dd className="mt-1 font-display text-sm font-bold text-[#F7FAF4]">
+                    Android + Web
+                  </dd>
+                </div>
+              </dl>
             </div>
 
-            {/* Right Illustration */}
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#0F3323] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.65)]">
+            {/* Right Main Frameless 3D Showcase Illustration */}
+            <div className="relative flex justify-center lg:col-span-7 lg:justify-end">
+              {/* Luminous layered lime/emerald ambient rings */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(206,255,99,0.28)_0%,rgba(46,162,88,0.18)_44%,transparent_72%)] blur-xl sm:h-[440px] sm:w-[440px] lg:h-[520px] lg:w-[520px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#CEFF63]/16 sm:h-[400px] sm:w-[400px] lg:h-[470px] lg:w-[470px]"
+              />
+
+              <div className="relative z-10 w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[590px]">
                 <Image
-                  src="/projects/fueldost/needed/hero-road-ahead.png"
-                  alt="Topographic winding road with a white car travelling toward a lime fuel pin"
-                  width={680}
-                  height={530}
+                  src="/work-showcase/fueldost.webp"
+                  alt="FuelDost 3D showcase featuring mascot, smart fuel calculator mobile screen, motorcycle rider, and trip expense callouts"
+                  width={960}
+                  height={1026}
                   priority
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="block h-auto w-full object-cover"
+                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 500px, 590px"
+                  className="mx-auto block h-auto max-h-[430px] w-auto object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.48)] sm:max-h-[500px] lg:max-h-[560px]"
                 />
               </div>
             </div>
