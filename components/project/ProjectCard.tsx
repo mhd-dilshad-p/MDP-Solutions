@@ -223,6 +223,57 @@ function parseSurfaceTiles(project: Project): SurfaceTile[] {
   });
 }
 
+const PROJECT_COVERS: Record<string, { src: string; cardBg: string; blob: string; border: string }> = {
+  fueldost: {
+    src: '/work-showcase/fueldost.webp',
+    cardBg: 'from-[#FFFFFF] via-[#FAFDF6] to-[#ECF6E1]',
+    blob: 'bg-[#DCEFC7]/75',
+    border: 'border-[#D4E6CA] hover:border-[#4F8A18]/55',
+  },
+  havlo: {
+    src: '/work-showcase/havlo.webp',
+    cardBg: 'from-[#FFFFFF] via-[#FFFCF7] to-[#FFF1DD]',
+    blob: 'bg-[#FFE4BE]/70',
+    border: 'border-[#EED2B0] hover:border-[#D97706]/60',
+  },
+  alizo: {
+    src: '/work-showcase/alizo.webp',
+    cardBg: 'from-[#FFFFFF] via-[#FAF9FE] to-[#ECE8FB]',
+    blob: 'bg-[#DDD5F8]/75',
+    border: 'border-[#DBD4F0] hover:border-[#4F8A18]/50',
+  },
+  vilavo: {
+    src: '/work-showcase/vilavo.webp',
+    cardBg: 'from-[#FFFFFF] via-[#F9FDF7] to-[#E6F4DF]',
+    blob: 'bg-[#D3ECC7]/75',
+    border: 'border-[#D2E5CA] hover:border-[#4F8A18]/55',
+  },
+  clenza: {
+    src: '/work-showcase/clenza.webp',
+    cardBg: 'from-[#FFFFFF] via-[#F8FCFD] to-[#E5F0F4]',
+    blob: 'bg-[#D2E6EC]/75',
+    border: 'border-[#D1E3E9] hover:border-[#4F8A18]/50',
+  },
+  nadodi: {
+    src: '/work-showcase/nadodi.webp',
+    cardBg: 'from-[#FFFFFF] via-[#F9FDF6] to-[#E8F4E0]',
+    blob: 'bg-[#D5EBC8]/75',
+    border: 'border-[#D4E6CA] hover:border-[#4F8A18]/55',
+  },
+  aquakair: {
+    src: '/work-showcase/aquakair.webp',
+    cardBg: 'from-[#FFFFFF] via-[#F6FCFE] to-[#E0F2FA]',
+    blob: 'bg-[#CBE9F6]/75',
+    border: 'border-[#CAE2EE] hover:border-[#4F8A18]/50',
+  },
+  adamtravels: {
+    src: '/work-showcase/adamtravels.webp',
+    cardBg: 'from-[#FFFFFF] via-[#F7FBFE] to-[#E4F0FA]',
+    blob: 'bg-[#CFE4F6]/75',
+    border: 'border-[#CEE0EE] hover:border-[#4F8A18]/50',
+  },
+};
+
 export function ProjectCard({
   project,
   logoSrc = null,
@@ -240,8 +291,8 @@ export function ProjectCard({
     hovering: false,
   });
 
-  const isWarm = Boolean(project.accentColors);
   const isDark = band === 'deep-green';
+  const cover = PROJECT_COVERS[project.slug];
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (prefersReduced || e.pointerType !== 'mouse') return;
@@ -274,18 +325,9 @@ export function ProjectCard({
 
   const cardSurface = isDark
     ? 'border-[var(--border-dark)] bg-[#144734] text-[var(--ivory)] hover:border-[rgba(234,248,239,0.45)]'
-    : isWarm
-      ? 'border-[#EFCBA6] bg-[#FFFBF6] text-[var(--charcoal)] shadow-[0_14px_34px_-16px_rgba(120,58,10,0.14)] hover:border-[#D97706] hover:shadow-[0_24px_48px_-18px_rgba(120,58,10,0.2)]'
-      : 'border-[var(--border-sage)] bg-white text-[var(--charcoal)] shadow-[0_14px_34px_-16px_rgba(16,59,43,0.14)] hover:border-[var(--emerald)] hover:shadow-[0_24px_48px_-18px_rgba(16,59,43,0.22)]';
-
-  const gridColsClass =
-    surfaceTiles.length >= 4
-      ? 'grid-cols-2 sm:grid-cols-4'
-      : surfaceTiles.length === 3
-        ? 'grid-cols-2 sm:grid-cols-3'
-        : surfaceTiles.length === 2
-          ? 'grid-cols-2'
-          : 'grid-cols-1';
+    : `bg-gradient-to-br text-[#102119] shadow-[0_14px_34px_-22px_rgba(16,59,43,0.18)] hover:shadow-[0_26px_54px_-22px_rgba(16,59,43,0.28)] ${
+        cover?.cardBg ?? 'from-[#FFFFFF] via-[#FAFDF7] to-[#EAF5E4]'
+      } ${cover?.border ?? 'border-[#DCE5DA] hover:border-[#4F8A18]/50'}`;
 
   const statusPillClass =
     project.status === 'in-development'
@@ -294,10 +336,6 @@ export function ProjectCard({
 
   const statusDotColor =
     project.status === 'in-development' ? '#D97706' : '#159B55';
-
-  const ctaCircleClass = isWarm
-    ? 'bg-[#C45100] text-white group-hover:bg-[#A14200]'
-    : 'bg-[var(--emerald-accessible)] text-white group-hover:bg-[var(--deep-green)]';
 
   return (
     <div
@@ -314,34 +352,17 @@ export function ProjectCard({
                 : 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
             }
       }
-      className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all active:scale-[0.99] sm:p-6 ${cardSurface}`}
+      className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-[28px] border p-5 transition-all active:scale-[0.99] sm:p-6 ${cardSurface}`}
     >
-      {/* Decorative soft curved wave artwork behind the surface tiles */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 600 260"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-14 h-56 w-full opacity-90"
-      >
-        <defs>
-          <linearGradient id={`wave-${project.slug}`} x1="0" y1="0" x2="1" y2="1">
-            <stop
-              offset="0%"
-              stopColor={isWarm ? '#FFEBD3' : '#DCF3E4'}
-              stopOpacity="0.65"
-            />
-            <stop
-              offset="100%"
-              stopColor={isWarm ? '#F8CAA0' : '#B7E2C7'}
-              stopOpacity="0.45"
-            />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0,115 C140,70 250,155 390,115 C490,85 550,65 600,90 L600,220 C460,245 310,200 175,220 C85,233 30,220 0,205 Z"
-          fill={`url(#wave-${project.slug})`}
+      {/* Unified organic pastel glow sweeping behind the 3D artwork */}
+      {!isDark ? (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-10 top-6 h-60 w-60 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 sm:h-64 sm:w-64 ${
+            cover?.blob ?? 'bg-[#DCEFC7]/75'
+          }`}
         />
-      </svg>
+      ) : null}
 
       {/* Subtle cursor highlight on desktop */}
       {!prefersReduced && tilt.hovering ? (
@@ -354,12 +375,12 @@ export function ProjectCard({
         />
       ) : null}
 
-      <div className="relative z-10">
-        {/* Row 1: Status metadata & diagonal open arrow */}
-        <div className="flex items-center justify-between gap-2">
+      <div className="relative z-10 flex flex-1 flex-col justify-between">
+        {/* Top Metadata Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${statusPillClass}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusPillClass}`}
             >
               <span
                 aria-hidden="true"
@@ -371,142 +392,135 @@ export function ProjectCard({
             <span className="text-xs font-medium text-[var(--charcoal-muted)]">
               {kindLabels[project.kind]}
             </span>
-            {totalSurfaceCount >= 4 ? (
-              <span
-                className={`hidden rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:inline-block ${
-                  isWarm
-                    ? 'bg-[#FFE7CB] text-[#6E3F00]'
-                    : 'bg-[#DFF4E6] text-[#103B2B]'
-                }`}
-              >
-                Multi-surface Platform
-              </span>
-            ) : project.workingNameTag ? (
-              <span className="rounded-full border border-[var(--border-sage)] bg-[var(--mint)] px-2 py-0.5 text-[11px] font-medium text-[var(--deep-green)]">
-                working name
-              </span>
-            ) : null}
           </div>
 
-          <span
-            aria-hidden="true"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-sage)] bg-white text-[var(--deep-green)] shadow-2xs transition-colors group-hover:border-[var(--emerald-accessible)] group-hover:bg-[var(--emerald-accessible)] group-hover:text-white"
-          >
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-        </div>
-
-        {/* Row 2: Brand Logo Pedestal + Title/Subtitle + Surfaces Pill */}
-        <div className="mt-4 flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-3.5">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-sage)] bg-white p-2 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 sm:h-16 sm:w-16">
-              {logoSrc ? (
-                <Image
-                  src={logoSrc}
-                  alt={`${project.name} logo`}
-                  width={64}
-                  height={64}
-                  priority={priority}
-                  loading={priority ? 'eager' : 'lazy'}
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <MonogramMark className="h-7 w-auto text-[var(--deep-green)]" />
-              )}
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-[var(--charcoal)] sm:text-[1.35rem]">
-                <Link
-                  href={`/work/${project.slug}`}
-                  className="after:absolute after:inset-0 focus-visible:outline-none"
-                >
-                  {project.name}
-                </Link>
-              </h3>
-              <p className="mt-0.5 truncate text-xs font-medium text-[var(--charcoal-muted)] sm:text-sm">
-                {subtitle}
-              </p>
-            </div>
-          </div>
-
-          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--deep-green)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs">
-            <LayoutGrid className="h-3.5 w-3.5 text-[var(--emerald)]" aria-hidden="true" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0B2C1E] px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
+            <LayoutGrid className="h-3 w-3 text-[#CEFF63]" aria-hidden="true" />
             {totalSurfaceCount} {totalSurfaceCount === 1 ? 'Surface' : 'Surfaces'}
           </span>
         </div>
 
-        {/* Row 3: Elevated Surface Architecture Tiles */}
-        <div className={`mt-5 grid gap-2.5 ${gridColsClass}`}>
-          {surfaceTiles.map((tile) => {
-            const TileIcon = tile.Icon;
-            return (
-              <div
-                key={tile.title}
-                className="flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl border border-black/6 bg-white/95 px-2.5 py-3.5 text-center shadow-[0_8px_20px_-10px_rgba(16,59,43,0.18)] backdrop-blur-[2px] transition-transform duration-200 group-hover:-translate-y-0.5"
-              >
-                <TileIcon
-                  className="h-6 w-6 shrink-0"
-                  style={{ color: tile.iconColor }}
-                  aria-hidden="true"
-                />
-                <p className="mt-2 line-clamp-1 font-display text-xs font-bold text-[var(--charcoal)]">
-                  {tile.title}
-                </p>
-                <span
-                  className="mt-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{
-                    backgroundColor: tile.tagBg,
-                    color: tile.tagText,
-                  }}
-                >
-                  {tile.tag}
-                </span>
+        {/* Main Unified Showcase Row: Copy Left + 3D Artwork Right */}
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-3">
+          <div className="flex min-w-0 flex-1 flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/90 bg-white p-1.5 shadow-[0_8px_20px_-8px_rgba(16,59,43,0.18)] transition-transform duration-300 group-hover:scale-105">
+                  {logoSrc ? (
+                    <Image
+                      src={logoSrc}
+                      alt={`${project.name} logo`}
+                      width={48}
+                      height={48}
+                      priority={priority}
+                      loading={priority ? 'eager' : 'lazy'}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <MonogramMark className="h-6 w-auto text-[var(--deep-green)]" />
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-[#102119] sm:text-[1.4rem]">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {project.name}
+                    </Link>
+                  </h3>
+                  <p className="truncate text-xs font-medium text-[#4A5D52]">
+                    {subtitle}
+                  </p>
+                </div>
               </div>
-            );
-          })}
+
+              <p className="mt-3.5 text-sm leading-relaxed text-[#384A40] sm:text-[15px]">
+                {project.tagline}
+              </p>
+
+              {project.masked ? (
+                <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#4E6155]">
+                  <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Client details masked.
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#0B2C1E] px-4.5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(11,44,30,0.45)] transition-colors group-hover:bg-[#154A33] sm:text-[13px]">
+                <span>View Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </span>
+              {screenCount > 0 ? (
+                <span className="text-xs font-semibold text-[#356949]">
+                  {screenCount} screens
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          {cover ? (
+            <div className="relative flex w-full shrink-0 items-center justify-center sm:w-[44%]">
+              <Image
+                src={cover.src}
+                alt={`${project.name} 3D showcase illustration`}
+                width={640}
+                height={540}
+                priority={priority}
+                sizes="(max-width: 639px) 88vw, (max-width: 1023px) 40vw, 250px"
+                className="h-[190px] w-full object-contain drop-shadow-[0_14px_24px_rgba(11,44,30,0.12)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[205px]"
+              />
+            </div>
+          ) : null}
         </div>
 
-        {/* Row 4: Tagline & Privacy badge */}
-        <p className="mt-4 text-sm font-medium leading-relaxed text-[var(--charcoal)] sm:text-[15px]">
-          {project.tagline}
-        </p>
+        {/* Bottom Platform Surfaces & Tech Stack Strip */}
+        <div className="mt-5 space-y-3 border-t border-black/8 pt-4">
+          {/* Platform Surfaces Pills (Customer, Partner, Rider, Admin & Web, etc.) */}
+          <div className="flex flex-wrap items-center gap-2" aria-label="Platform surfaces">
+            {surfaceTiles.map((tile) => {
+              const TileIcon = tile.Icon;
+              return (
+                <span
+                  key={tile.title}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/8 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#17231D] shadow-[0_2px_8px_-4px_rgba(16,59,43,0.15)] backdrop-blur-xs"
+                >
+                  <TileIcon
+                    className="h-3.5 w-3.5 shrink-0"
+                    style={{ color: tile.iconColor }}
+                    aria-hidden="true"
+                  />
+                  <span>{tile.title}</span>
+                </span>
+              );
+            })}
+          </div>
 
-        {project.masked ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--charcoal-muted)]">
-            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Client project, details masked for privacy.
-          </p>
-        ) : null}
+          {/* Tech Stack Badges + Bottom Arrow */}
+          <div className="flex items-center justify-between gap-2">
+            <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+              {project.stack.slice(0, 4).map((tech) => (
+                <li key={tech}>
+                  <TechBadge label={tech} />
+                </li>
+              ))}
+              {project.stack.length > 4 ? (
+                <li className="inline-flex items-center rounded-full border border-[#D4E2D6] bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#4A5D52]">
+                  +{project.stack.length - 4}
+                </li>
+              ) : null}
+            </ul>
 
-        {/* Row 5: Tech stack pills with authentic PNG icons */}
-        <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-          {project.stack.slice(0, 4).map((tech) => (
-            <li key={tech}>
-              <TechBadge label={tech} />
-            </li>
-          ))}
-          {project.stack.length > 4 ? (
-            <li className="inline-flex items-center rounded-full border border-[var(--border-sage)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--charcoal-muted)]">
-              +{project.stack.length - 4}
-            </li>
-          ) : null}
-        </ul>
-      </div>
-
-      {/* Row 6: Bottom Conversion Footer */}
-      <div className="relative z-10 mt-5 flex items-center justify-between border-t border-[var(--border-light)] pt-4">
-        <span className="text-sm font-semibold text-[var(--deep-green)] transition-colors group-hover:text-[var(--emerald-accessible)]">
-          {screenCount > 0
-            ? `View case study & ${screenCount} screens`
-            : 'Explore case study'}
-        </span>
-        <span
-          aria-hidden="true"
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-full shadow-xs transition-all duration-200 ${ctaCircleClass}`}
-        >
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-        </span>
+            <span
+              aria-hidden="true"
+              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#0B2C1E] shadow-xs transition-all duration-200 group-hover:bg-[#0B2C1E] group-hover:text-[#CEFF63] sm:inline-flex"
+            >
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );
