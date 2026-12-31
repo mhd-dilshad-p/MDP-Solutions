@@ -7,32 +7,30 @@ export interface JourneyEntry {
   readonly highlights: readonly string[];
 }
 
+export interface CapabilityIcon {
+  readonly src: string;
+  readonly alt: string;
+}
+
 export interface CapabilitySlide {
   readonly id: string;
   readonly tag: string;
   readonly title: string;
   readonly description: string;
-  readonly tint: string;
-  readonly accent: string;
-  readonly iconName:
-    | 'smartphone'
-    | 'layers'
-    | 'globe'
-    | 'layout'
-    | 'database'
-    | 'plug'
-    | 'rocket';
+  readonly icons: readonly CapabilityIcon[];
 }
 
 export interface RuntimeTool {
   readonly name: string;
   readonly logo: string;
-  readonly darkBg?: boolean;
+  readonly invertOnDark?: boolean;
+  readonly wide?: boolean;
   readonly role: string;
 }
 
 export interface RuntimeGroup {
   readonly id: string;
+  readonly code: string;
   readonly category: string;
   readonly subtitle: string;
   readonly tools: readonly RuntimeTool[];
@@ -42,6 +40,7 @@ export type WorkflowStage = 'Plan & Design' | 'Develop' | 'Test' | 'Deliver';
 
 export interface WorkflowTool {
   readonly id: string;
+  readonly step: string;
   readonly stage: WorkflowStage;
   readonly name: string;
   readonly logo: string;
@@ -52,6 +51,7 @@ export interface WorkflowTool {
 export interface PhilosophyPrinciple {
   readonly number: string;
   readonly title: string;
+  readonly summary: string;
   readonly description: string;
   readonly iconName: 'compass' | 'code' | 'users' | 'trending';
 }
@@ -118,9 +118,7 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Flutter Development',
     description:
       'Single-codebase applications crafted with clean widget structure, predictable state management, and smooth frame rates.',
-    tint: 'from-[#FFFFFF] via-[#F6FBF5] to-[#E5F4E1]',
-    accent: '#0F5132',
-    iconName: 'smartphone',
+    icons: [{ src: '/icons/tech/flutter.png', alt: 'Flutter' }],
   },
   {
     id: 'mobile-app',
@@ -128,9 +126,10 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Mobile App Development',
     description:
       'End-to-end consumer, delivery, booking, and utility apps designed for thumb-friendly navigation and store readiness.',
-    tint: 'from-[#FFFFFF] via-[#F9FCF6] to-[#E8F6E0]',
-    accent: '#159B55',
-    iconName: 'layers',
+    icons: [
+      { src: '/icons/tech/apple-dark.svg', alt: 'Apple iOS' },
+      { src: '/icons/tech/android.png', alt: 'Android' },
+    ],
   },
   {
     id: 'website-dev',
@@ -138,9 +137,10 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Website Development',
     description:
       'Fast, accessible marketing sites and web apps built with Next.js, TypeScript, and Flutter Web for phones and desktops.',
-    tint: 'from-[#FFFFFF] via-[#FCFBF6] to-[#F4EFE0]',
-    accent: '#0F5132',
-    iconName: 'globe',
+    icons: [
+      { src: '/icons/tech/nextjs.svg', alt: 'Next.js' },
+      { src: '/icons/tech/chrome.svg', alt: 'Web Browser' },
+    ],
   },
   {
     id: 'admin-dashboards',
@@ -148,9 +148,10 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Admin Dashboard Development',
     description:
       'Clear control panels for orders, technicians, reporting, PDF exports, and role-based workflows across web and tablet.',
-    tint: 'from-[#FFFFFF] via-[#F7FBF8] to-[#E3F1EA]',
-    accent: '#103B2B',
-    iconName: 'layout',
+    icons: [
+      { src: '/icons/tech/react.svg', alt: 'React' },
+      { src: '/icons/tech/database.png', alt: 'Structured Data' },
+    ],
   },
   {
     id: 'backend-integration',
@@ -158,9 +159,10 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Backend Integration',
     description:
       'Reliable Firebase and Supabase setups with authentication, structured data models, security rules, and cloud sync.',
-    tint: 'from-[#FFFFFF] via-[#FBFDF7] to-[#E8F4E2]',
-    accent: '#3E8514',
-    iconName: 'database',
+    icons: [
+      { src: '/icons/tech/firebase.png', alt: 'Firebase' },
+      { src: '/icons/tech/supabase.png', alt: 'Supabase' },
+    ],
   },
   {
     id: 'api-integration',
@@ -168,9 +170,10 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'API Integration',
     description:
       'Clean REST, Realtime, Maps, and notification integrations engineered with graceful loading, offline, and error handling.',
-    tint: 'from-[#FFFFFF] via-[#F6FBF9] to-[#E2F2EC]',
-    accent: '#0F5132',
-    iconName: 'plug',
+    icons: [
+      { src: '/icons/tech/google-maps.png', alt: 'Google Maps API' },
+      { src: '/icons/tech/database.png', alt: 'REST & Realtime APIs' },
+    ],
   },
   {
     id: 'product-dev',
@@ -178,15 +181,17 @@ export const capabilitySlides: readonly CapabilitySlide[] = [
     title: 'Product Development',
     description:
       'Taking raw ideas from scope and screen flows through iterative builds, launch publishing, and post-launch care.',
-    tint: 'from-[#FFFFFF] via-[#FAFBF5] to-[#ECF4DF]',
-    accent: '#17231F',
-    iconName: 'rocket',
+    icons: [
+      { src: '/icons/tech/flutter.png', alt: 'Flutter' },
+      { src: '/icons/tech/playstore.png', alt: 'Google Play Launch' },
+    ],
   },
 ];
 
 export const runtimeGroups: readonly RuntimeGroup[] = [
   {
     id: 'flutter-ecosystem',
+    code: 'LAYER 01',
     category: 'Flutter Ecosystem',
     subtitle: 'Cross-platform UI, state, and architecture foundation.',
     tools: [
@@ -209,6 +214,7 @@ export const runtimeGroups: readonly RuntimeGroup[] = [
   },
   {
     id: 'backend-cloud',
+    code: 'LAYER 02',
     category: 'Backend & Cloud',
     subtitle: 'Data, authentication, realtime updates, and APIs.',
     tools: [
@@ -231,17 +237,18 @@ export const runtimeGroups: readonly RuntimeGroup[] = [
   },
   {
     id: 'platforms',
+    code: 'LAYER 03',
     category: 'Platforms',
     subtitle: 'Target devices shipped and tested carefully.',
     tools: [
       {
         name: 'Android',
-        logo: '/icons/tech/android.png',
+        logo: '/icons/tech/android-light.svg',
         role: 'Production builds published to Google Play and direct devices.',
       },
       {
         name: 'iOS',
-        logo: '/icons/tech/apple-dark.svg',
+        logo: '/icons/tech/apple-light.png',
         role: 'Adaptive layouts and native feel ready for Apple devices.',
       },
       {
@@ -253,12 +260,14 @@ export const runtimeGroups: readonly RuntimeGroup[] = [
   },
   {
     id: 'web-infra',
+    code: 'LAYER 04',
     category: 'Web Infrastructure',
     subtitle: 'Modern frontend stack for fast public sites and dashboards.',
     tools: [
       {
         name: 'Next.js',
         logo: '/icons/tech/nextjs.svg',
+        invertOnDark: true,
         role: 'App Router architecture for SEO-ready marketing and web apps.',
       },
       {
@@ -268,7 +277,8 @@ export const runtimeGroups: readonly RuntimeGroup[] = [
       },
       {
         name: 'Vercel',
-        logo: '/icons/tech/vercel-dark.svg',
+        logo: '/icons/tech/vercel-light-text.png',
+        wide: true,
         role: 'Zero-friction production deployments and global edge delivery.',
       },
     ],
@@ -285,6 +295,7 @@ export const workflowStages: readonly WorkflowStage[] = [
 export const workflowTools: readonly WorkflowTool[] = [
   {
     id: 'figma',
+    step: '01',
     stage: 'Plan & Design',
     name: 'Figma',
     logo: '/icons/tech/figma.svg',
@@ -294,6 +305,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'canva',
+    step: '02',
     stage: 'Plan & Design',
     name: 'Canva',
     logo: '/icons/tech/canva.svg',
@@ -303,6 +315,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'vscode',
+    step: '03',
     stage: 'Develop',
     name: 'VS Code',
     logo: '/icons/tech/vscode.png',
@@ -312,6 +325,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'antigravity',
+    step: '04',
     stage: 'Develop',
     name: 'Antigravity',
     logo: '/icons/tech/antigravity.png',
@@ -321,6 +335,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'chrome-devtools',
+    step: '05',
     stage: 'Test',
     name: 'Chrome DevTools',
     logo: '/icons/tech/chrome.svg',
@@ -330,6 +345,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'nodejs',
+    step: '06',
     stage: 'Deliver',
     name: 'Node.js',
     logo: '/icons/tech/nodejs.svg',
@@ -339,6 +355,7 @@ export const workflowTools: readonly WorkflowTool[] = [
   },
   {
     id: 'python',
+    step: '07',
     stage: 'Deliver',
     name: 'Python',
     logo: '/icons/tech/python.svg',
@@ -352,29 +369,33 @@ export const philosophyPrinciples: readonly PhilosophyPrinciple[] = [
   {
     number: '01',
     title: 'Product-first Thinking',
+    summary: 'Real business problems before extra features.',
     description:
-      'Focus on solving real business problems rather than simply adding features.',
+      'Focus on solving real business problems rather than simply adding features. Every screen, flow, and interaction earns its place by making the product clearer and more useful.',
     iconName: 'compass',
   },
   {
     number: '02',
     title: 'Clean Engineering',
+    summary: 'Structured code built to last.',
     description:
-      'Build maintainable, scalable and reliable software with thoughtful architecture.',
+      'Build maintainable, scalable and reliable software with thoughtful architecture—so adding a new feature six months later feels effortless instead of fragile.',
     iconName: 'code',
   },
   {
     number: '03',
     title: 'User-focused Design',
+    summary: 'Practical, calm, and accessible UX.',
     description:
-      'Create intuitive, accessible and practical digital experiences.',
+      'Create intuitive, accessible and practical digital experiences with clear typography, forgiving touch targets, and responsive layouts that feel right on every screen.',
     iconName: 'users',
   },
   {
     number: '04',
     title: 'Long-term Thinking',
+    summary: 'Built for life after launch day.',
     description:
-      'Consider performance, maintainability and future growth beyond the initial launch.',
+      'Consider performance, maintainability and future growth beyond the initial launch—keeping dependencies lean, data models clean, and updates predictable.',
     iconName: 'trending',
   },
 ];
@@ -401,7 +422,7 @@ export const whatYouCanExpect: readonly ExpectationItem[] = [
   {
     title: 'Thoughtful Solutions',
     description:
-      'Practical scope decisions built around your users and budget without unnecessary complexity.',
+      'Practical scope decisions built around your users and goals without unnecessary complexity.',
     iconName: 'lightbulb',
   },
   {
