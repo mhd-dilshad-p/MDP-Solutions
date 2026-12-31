@@ -330,7 +330,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <ProcessSection />
+      <ProcessSection eyebrow="How I work" />
 
       {/* Bottom Light Warm-Ivory Wave CTA Banner matching reference */}
       <section className="bg-[#FAF8F2] py-14 sm:py-16">

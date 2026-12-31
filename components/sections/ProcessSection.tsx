@@ -37,7 +37,11 @@ const stepVisuals: Record<string, StepVisual> = {
   },
 };
 
-export function ProcessSection() {
+export function ProcessSection({
+  eyebrow = '03 How I work',
+}: {
+  eyebrow?: string;
+} = {}) {
   return (
     <Section
       id="process"
@@ -117,7 +121,7 @@ export function ProcessSection() {
                 aria-hidden="true"
                 className="inline-block h-2 w-2 rounded-full bg-[#8BE85E] shadow-[0_0_8px_rgba(139,232,94,0.8)]"
               />
-              03 How I work
+              {eyebrow}
             </p>
             <h2 className="font-display text-[clamp(2rem,4.3vw,3.35rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white">
               Five clear steps from <br className="hidden sm:inline" />
