@@ -8,10 +8,8 @@ import {
   MapPin,
 } from 'lucide-react';
 import Image from 'next/image';
-import {
-  LottiePlayer,
-  MdpMonogramLottie,
-} from '@/components/motion/LottiePlayer';
+import { LottiePlayer } from '@/components/motion/LottiePlayer';
+import { BusinessCard3D } from '@/components/ui/BusinessCard3D';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
 import { getWhatsAppUrl, siteConfig } from '@/content/site';
@@ -29,33 +27,52 @@ export default function AboutPage() {
   const resumeExists = fs.existsSync(
     path.join(process.cwd(), 'public', 'Mohammed_Dilshad_P.pdf')
   );
-  const portraitPath = ['portrait.webp', 'portrait.jpg', 'portrait.png'].find(
-    (name) => fs.existsSync(path.join(process.cwd(), 'public', 'brand', name))
-  );
 
   return (
     <>
-      <Section band="ivory" compact className="pt-10 sm:pt-14">
-        <Container>
+      <section
+        data-band="ivory"
+        className="relative overflow-hidden bg-gradient-to-br from-[#FBF8F0] via-[#F6FAF0] to-[#EAF5E4] pb-14 pt-8 text-[#102119] sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14"
+      >
+        {/* Subtle studio glow & bottom wave divider matching /work and /services */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-[440px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(195,232,165,0.48)_0%,rgba(220,242,202,0.2)_52%,transparent_76%)]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 96"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-12 w-full text-[var(--mint)] sm:h-16"
+        >
+          <path
+            d="M0 56C280 8 540 94 880 46C1130 10 1310 38 1440 18V96H0V56Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
+            <div className="lg:col-span-6">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"
+                  className="inline-block h-2 w-2 rounded-full bg-[#4F8A18]"
                 />
                 About
               </p>
-              <h1 className="mt-4 font-display text-[clamp(2rem,5vw,3.75rem)] font-bold leading-[1.06] text-[var(--charcoal)]">
-                {siteConfig.about.headline}
+              <h1 className="mt-3.5 font-display text-[clamp(2.05rem,3.6vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#102119]">
+                Building software that{' '}
+                <span className="text-[#4F8A18]">ships and holds up.</span>
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-[var(--charcoal-muted)] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#46594E] sm:text-[17px]">
                 {siteConfig.about.intro}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[var(--deep-green)]">
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <MapPin className="h-4 w-4 text-[var(--emerald-accessible)]" aria-hidden="true" />
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#0B2C1E] sm:text-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4E2D6] bg-white/90 px-3.5 py-1.5 shadow-2xs">
+                  <MapPin className="h-3.5 w-3.5 text-[#4F8A18]" aria-hidden="true" />
                   <span>{siteConfig.location}</span>
                   <LottiePlayer
                     src="/animations/indian-flag.json"
@@ -63,23 +80,27 @@ export default function AboutPage() {
                     fallback={<span className="sr-only">India</span>}
                   />
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Award className="h-4 w-4 text-[var(--emerald-accessible)]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E2D6] bg-white/90 px-3.5 py-1.5 shadow-2xs">
+                  <Award className="h-3.5 w-3.5 text-[#4F8A18]" aria-hidden="true" />
                   {siteConfig.brandName}
                 </span>
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <ButtonLink href="/contact" variant="emerald">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <ButtonLink
+                  href="/contact"
+                  variant="primary"
+                  className="bg-[#0B2C1E] text-white hover:bg-[#154A33]"
+                >
                   Start a Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-[#CEFF63]" aria-hidden="true" />
                 </ButtonLink>
                 {resumeExists ? (
                   <ButtonLink
                     href={siteConfig.resumePath}
                     external
                     variant="outline-light"
-                    className="bg-white"
+                    className="bg-white/95"
                   >
                     <FileText className="h-4 w-4" aria-hidden="true" />
                     Resume PDF
@@ -90,7 +111,7 @@ export default function AboutPage() {
                     href={siteConfig.externalPortfolioUrl}
                     external
                     variant="outline-light"
-                    className="bg-white"
+                    className="bg-white/95"
                   >
                     <FileText className="h-4 w-4" aria-hidden="true" />
                     {siteConfig.externalPortfolioLabel}
@@ -100,65 +121,16 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-3xl border border-[var(--border-sage)] bg-[var(--deep-green)] shadow-[0_24px_48px_-14px_rgba(16,59,43,0.3)]">
-                {portraitPath ? (
-                  <Image
-                    src={`/brand/${portraitPath}`}
-                    alt={siteConfig.ownerName}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 360px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col justify-between p-7 text-[var(--ivory)]">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-[rgba(234,248,239,0.22)] bg-white/8 px-3 py-1 text-xs font-medium text-[var(--mint)]">
-                        Founder &amp; Developer
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 rounded-full bg-[var(--emerald)]"
-                      />
-                    </div>
-
-                    <div className="my-auto flex flex-col items-center text-center">
-                      <MdpMonogramLottie
-                        variant="light-on-dark"
-                        eager
-                        className="h-20 w-32"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="mt-4 flex h-24 w-36 items-center justify-center rounded-2xl bg-[var(--ivory)] p-2 shadow-xs"
-                      >
-                        <Image
-                          src="/illustrations/leadership.svg"
-                          alt=""
-                          width={120}
-                          height={84}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                      <p className="mt-4 font-display text-2xl font-semibold text-[var(--ivory)]">
-                        {siteConfig.ownerName}
-                      </p>
-                      <p className="mt-1 text-sm text-[var(--soft-sage)]">
-                        Flutter &amp; Web Developer · Kerala
-                      </p>
-                    </div>
-
-                    <div className="border-t border-[var(--border-dark)] pt-4 text-center text-xs text-[var(--soft-sage)]">
-                      {siteConfig.brandName}
-                    </div>
-                  </div>
-                )}
-              </div>
+            <div className="lg:col-span-6">
+              <BusinessCard3D
+                frontSrc="/brand/card-front.webp"
+                backSrc="/brand/card-back.webp"
+                ownerName={siteConfig.ownerName}
+              />
             </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
       <Section band="mint" bordered>
         <Container>
