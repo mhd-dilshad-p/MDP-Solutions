@@ -110,34 +110,40 @@ export function PhilosophySpotlight() {
       </div>
 
       {/* Mobile & Tablet swipeable flow */}
-      <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:hidden">
-        {philosophyPrinciples.map((principle) => {
-          const Icon = getPhilosophyIcon(principle.iconName);
-          return (
-            <article
-              key={principle.number}
-              className="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-[26px] border border-[#0F5132]/20 bg-[#0F5132] p-6 text-[#F5F3EC] sm:w-[48%]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#C5F36A] text-[#0B2C1E]">
-                  <Icon className="h-5 w-5" strokeWidth={2} />
-                </span>
-                <span className="font-display text-2xl font-bold text-[#C5F36A]">
-                  {principle.number}
-                </span>
-              </div>
-              <div className="mt-8">
-                <h3 className="font-display text-xl font-bold text-[#F5F3EC]">
-                  {principle.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#D6E6DA]">
-                  {principle.description}
-                </p>
-              </div>
-            </article>
-          );
-        })}
+      <div className="lg:hidden">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+          {philosophyPrinciples.map((principle) => {
+            const Icon = getPhilosophyIcon(principle.iconName);
+            return (
+              <article
+                key={principle.number}
+                className="flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-[26px] border border-[#0F5132]/20 bg-[#0F5132] p-6 text-[#F5F3EC] sm:w-[48%] sm:max-w-none"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#C5F36A] text-[#0B2C1E]">
+                    <Icon className="h-5 w-5" strokeWidth={2} />
+                  </span>
+                  <span className="font-display text-2xl font-bold text-[#C5F36A]">
+                    {principle.number}
+                  </span>
+                </div>
+                <div className="mt-8">
+                  <h3 className="font-display text-xl font-bold text-[#F5F3EC]">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#D6E6DA]">
+                    {principle.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-1 text-right text-xs font-medium text-[#455F4E]">
+          Swipe to explore all 4 principles →
+        </p>
       </div>
     </div>
   );
 }
+
