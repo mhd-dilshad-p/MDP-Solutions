@@ -150,7 +150,7 @@ export const projects: Project[] = [
     ],
     links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.fueldost.fuel_dost',
-      live: 'https://fueldostwebsite.vercel.app/',
+      live: 'https://www.fueldost.co.in/',
       github: 'https://github.com/mhd-dilshad-p/Fuel-Dost',
     },
     screenshots: [
