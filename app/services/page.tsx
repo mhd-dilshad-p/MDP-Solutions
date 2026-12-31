@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import {
-  ArrowUpRight,
-  Check,
-} from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ProcessSection } from '@/components/sections/ProcessSection';
-import { ButtonLink } from '@/components/ui/Button';
-import { Container, Section } from '@/components/ui/Section';
+import { Container } from '@/components/ui/Section';
 import { services } from '@/content/services';
 import { getWhatsAppUrl } from '@/content/site';
 
@@ -24,15 +21,21 @@ const serviceVisualMap: Record<
   string,
   {
     iconSrc: string;
-    lottieSrc?: string;
-    fallbackImg: string;
+    illustrationSrc: string;
+    illustrationAlt: string;
+    cardBg: string;
+    blob: string;
+    border: string;
     badges: { src: string; label: string }[];
   }
 > = {
   'mobile-apps': {
     iconSrc: '/icons/tech/flutter.png',
-    lottieSrc: '/animations/android-logo.json',
-    fallbackImg: '/illustrations/instant-connectivity.svg',
+    illustrationSrc: '/illustrations/services/mobile-apps.png',
+    illustrationAlt: 'Android and iOS smartphones on a soft green stand',
+    cardBg: 'from-[#FFFFFF] via-[#F7FCF8] to-[#E3F4E6]',
+    blob: 'bg-[#CFEAD5]/75',
+    border: 'border-[#D1E6D6] hover:border-[#4F8A18]/55',
     badges: [
       { src: '/icons/tech/android.png', label: 'Android' },
       { src: '/icons/tech/apple-dark.svg', label: 'iOS' },
@@ -41,7 +44,11 @@ const serviceVisualMap: Record<
   },
   'websites-web-apps': {
     iconSrc: '/icons/tech/chrome.svg',
-    fallbackImg: '/illustrations/web-design.svg',
+    illustrationSrc: '/illustrations/services/websites-web-apps.png',
+    illustrationAlt: 'Modern laptop displaying a responsive green website layout',
+    cardBg: 'from-[#FFFFFF] via-[#FFFCF7] to-[#FCEFD9]',
+    blob: 'bg-[#F8E2BC]/70',
+    border: 'border-[#EED8B8] hover:border-[#D97706]/55',
     badges: [
       { src: '/icons/tech/nextjs.svg', label: 'Next.js' },
       { src: '/icons/tech/react.svg', label: 'React' },
@@ -50,8 +57,11 @@ const serviceVisualMap: Record<
   },
   'admin-dashboards': {
     iconSrc: '/icons/tech/figma.svg',
-    lottieSrc: '/animations/ui-specialist.json',
-    fallbackImg: '/illustrations/visual-data.svg',
+    illustrationSrc: '/illustrations/services/admin-dashboards.png',
+    illustrationAlt: 'Forest-green analytics admin dashboard displaying metrics and charts',
+    cardBg: 'from-[#FFFFFF] via-[#F9FCF7] to-[#E7F2E2]',
+    blob: 'bg-[#D5E7CE]/75',
+    border: 'border-[#D3E3CE] hover:border-[#4F8A18]/55',
     badges: [
       { src: '/icons/tech/flutter.png', label: 'Flutter Web' },
       { src: '/icons/tech/nextjs.svg', label: 'Dashboards' },
@@ -59,14 +69,16 @@ const serviceVisualMap: Record<
   },
   'backend-maintenance': {
     iconSrc: '/icons/tech/database.png',
-    lottieSrc: '/animations/firebase.json',
-    fallbackImg: '/illustrations/connect-members.svg',
+    illustrationSrc: '/illustrations/services/backend-maintenance.png',
+    illustrationAlt: 'Firebase and Supabase 3D backend icons on a glowing green platform',
+    cardBg: 'from-[#FFFFFF] via-[#F7FCF6] to-[#E3F4DC]',
+    blob: 'bg-[#D1ECC6]/75',
+    border: 'border-[#D1E5CA] hover:border-[#4F8A18]/55',
     badges: [
       { src: '/icons/tech/firebase.png', label: 'Firebase' },
       { src: '/icons/tech/supabase.png', label: 'Supabase' },
       { src: '/icons/tech/nodejs.svg', label: 'Node.js' },
       { src: '/icons/tech/google.png', label: 'Google Auth' },
-      { src: '/icons/social/facebook.png', label: 'OAuth' },
     ],
   },
 };
@@ -80,35 +92,125 @@ const serviceToFormOption: Record<string, string> = {
 
 export default function ServicesPage() {
   return (
-    <>
-      <Section band="ivory" compact className="pt-10 sm:pt-14">
-        <Container>
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--emerald-accessible)]">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"
-              />
-              Services
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(2rem,5vw,3.75rem)] font-bold leading-[1.06] text-[var(--charcoal)]">
-              Everything needed to take a product from idea to launch.
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--charcoal-muted)] sm:text-lg">
-              Clear scope, clean engineering, and direct communication—whether
-              you need a mobile app, a company website, or an internal dashboard.
-            </p>
+    <div className="bg-[#FAF8F2] text-[#102119]">
+      {/* Compact Editorial Hero matching /work visual language */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FBF8F0] via-[#F6FAF0] to-[#ECF5E5] pb-4 pt-5 sm:pb-6 sm:pt-7 lg:pb-4 lg:pt-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 -top-28 h-[420px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(195,232,165,0.52)_0%,rgba(220,242,202,0.22)_52%,transparent_76%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 h-[260px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(230,243,218,0.6)_0%,transparent_72%)]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 120"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-14 w-full text-[#FAF8F2] sm:h-20"
+        >
+          <path
+            d="M0 72C260 12 520 112 860 58C1120 18 1300 42 1440 24V120H0V72Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        <Container className="relative z-10">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="py-2 lg:col-span-6 lg:py-4">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-2 w-2 rounded-full bg-[#4F8A18]"
+                />
+                Services
+              </p>
+
+              <h1 className="mt-3 font-display text-[clamp(2.15rem,4.6vw,3.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#102119]">
+                Everything needed to take a product from{' '}
+                <span className="text-[#4F8A18]">idea to launch.</span>
+              </h1>
+
+              <p className="mt-3.5 max-w-lg text-base leading-relaxed text-[#46594E] sm:text-[17px]">
+                Clear scope, clean engineering, and direct communication—whether
+                you need a mobile app, a company website, or an internal dashboard.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href="#services-grid"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2C1E] px-6 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(11,44,30,0.48)] transition-all hover:-translate-y-0.5 hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
+                >
+                  <span>Explore Services</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-[#CBD8CE] bg-white/90 px-6 text-sm font-semibold text-[#102119] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#0B2C1E] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
+                >
+                  Start a Project
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative flex justify-center lg:col-span-6 lg:justify-end">
+              <div className="relative w-full max-w-[360px] sm:max-w-[430px] lg:max-w-[470px]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(195,232,165,0.42)_0%,transparent_72%)] blur-xl sm:h-[340px] sm:w-[340px]"
+                />
+                <Image
+                  src="/illustrations/start-project-decoration.png"
+                  alt="3D studio illustration with laptop, code icons, Flutter, Firebase, and Supabase tiles"
+                  width={900}
+                  height={620}
+                  priority
+                  sizes="(max-width: 639px) 340px, (max-width: 1023px) 430px, 470px"
+                  className="relative z-10 mx-auto block h-auto max-h-[300px] w-auto object-contain drop-shadow-[0_20px_36px_rgba(11,44,30,0.14)] sm:max-h-[340px] lg:max-h-[365px]"
+                />
+              </div>
+            </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section band="mint" bordered>
+      {/* Unified Pastel-Gradient Service Cards matching /work */}
+      <section
+        id="services-grid"
+        className="scroll-mt-24 bg-[#FAF8F2] pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24"
+      >
         <Container>
-          <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-5 rounded-full bg-[#4F8A18]"
+                />
+                Core Capabilities
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.55rem)] font-bold leading-[1.08] tracking-tight text-[#102119]">
+                What I Build for{' '}
+                <span className="text-[#4F8A18]">Your Product</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm text-[#4C5E53]">
+              End-to-end delivery from UI screens and backend setup to live store
+              and web launch.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-7">
             {services.map((service) => {
               const visual = serviceVisualMap[service.id] ?? {
                 iconSrc: '/icons/tech/flutter.png',
-                fallbackImg: '/illustrations/web-design.svg',
+                illustrationSrc: '/illustrations/services/mobile-apps.png',
+                illustrationAlt: service.title,
+                cardBg: 'from-[#FFFFFF] via-[#F7FCF8] to-[#E3F4E6]',
+                blob: 'bg-[#CFEAD5]/75',
+                border: 'border-[#D1E6D6] hover:border-[#4F8A18]/55',
                 badges: [],
               };
               const formOption =
@@ -118,11 +220,18 @@ export default function ServicesPage() {
                 <article
                   key={service.id}
                   id={service.id}
-                  className="flex flex-col justify-between rounded-3xl border border-[var(--border-sage)] bg-white p-6 shadow-xs sm:p-8"
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] border bg-gradient-to-br p-6 shadow-[0_14px_34px_-22px_rgba(16,59,43,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_54px_-22px_rgba(16,59,43,0.28)] sm:p-7 ${visual.cardBg} ${visual.border}`}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-sage)] bg-[var(--mint)] p-2 shadow-2xs">
+                  {/* Ambient radial halo behind the 3D illustration */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-10 top-6 h-56 w-56 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 sm:h-64 sm:w-64 ${visual.blob}`}
+                  />
+
+                  <div className="relative z-10">
+                    {/* Top Row: Icon Tile + Step Number Pill */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white p-2 shadow-[0_8px_20px_-8px_rgba(16,59,43,0.18)]">
                         <Image
                           src={visual.iconSrc}
                           alt=""
@@ -132,168 +241,175 @@ export default function ServicesPage() {
                         />
                       </span>
 
-                      <div className="flex items-center gap-3">
-                        <div
-                          aria-hidden="true"
-                          className="flex h-16 w-24 items-center justify-center rounded-2xl border border-[var(--border-sage)] bg-[var(--ivory)] p-1.5"
-                        >
-                          {visual.lottieSrc ? (
-                            <LottiePlayer
-                              src={visual.lottieSrc}
-                              loop
-                              className="h-14 w-20"
-                              fallback={
+                      <span className="inline-flex items-center rounded-full bg-[#0B2C1E] px-3 py-1 font-display text-xs font-bold tracking-wide text-[#CEFF63] shadow-xs">
+                        {service.number}
+                      </span>
+                    </div>
+
+                    {/* Main Split Row: Title/Summary Left + Frameless 3D Illustration Right */}
+                    <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-4">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-2xl font-bold leading-tight text-[#102119] sm:text-[1.65rem]">
+                          {service.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#3F5146] sm:text-[15px]">
+                          {service.summary}
+                        </p>
+
+                        {visual.badges.length > 0 ? (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {visual.badges.map((badge) => (
+                              <span
+                                key={badge.label}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-black/8 bg-white/90 px-2.5 py-1 text-xs font-medium text-[#17231D] shadow-2xs backdrop-blur-xs"
+                              >
                                 <Image
-                                  src={visual.fallbackImg}
+                                  src={badge.src}
                                   alt=""
-                                  width={80}
-                                  height={56}
-                                  className="h-full w-full object-contain"
+                                  width={14}
+                                  height={14}
+                                  className="h-3.5 w-3.5 shrink-0 object-contain"
                                 />
-                              }
-                            />
-                          ) : (
-                            <Image
-                              src={visual.fallbackImg}
-                              alt=""
-                              width={80}
-                              height={56}
-                              className="h-full w-full object-contain"
-                            />
-                          )}
-                        </div>
-                        <span className="font-display text-sm font-bold text-[var(--emerald-accessible)]">
-                          {service.number}
-                        </span>
+                                <span>{badge.label}</span>
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+
+                      <div className="relative flex w-full shrink-0 items-center justify-center sm:w-[40%]">
+                        <Image
+                          src={visual.illustrationSrc}
+                          alt={visual.illustrationAlt}
+                          width={480}
+                          height={360}
+                          sizes="(max-width: 639px) 84vw, (max-width: 1023px) 36vw, 220px"
+                          className="h-[155px] w-full object-contain drop-shadow-[0_14px_24px_rgba(11,44,30,0.14)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[175px]"
+                        />
                       </div>
                     </div>
 
-                    <h2 className="mt-6 font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
-                      {service.title}
-                    </h2>
-                    <p className="mt-2.5 text-base leading-relaxed text-[var(--charcoal-muted)]">
-                      {service.summary}
-                    </p>
-
-                    {visual.badges.length > 0 ? (
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {visual.badges.map((badge) => (
-                          <span
-                            key={badge.label}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-sage)] bg-[var(--ivory)] px-2.5 py-1 text-xs font-medium text-[var(--charcoal)]"
-                          >
-                            <Image
-                              src={badge.src}
-                              alt=""
-                              width={14}
-                              height={14}
-                              className="h-3.5 w-3.5 shrink-0 object-contain"
-                            />
-                            <span>{badge.label}</span>
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    <div className="mt-6 border-t border-[var(--border-light)] pt-5">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--emerald-accessible)]">
+                    {/* Checklist */}
+                    <div className="mt-6 border-t border-black/8 pt-5">
+                      <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F6846]">
                         What you get
-                      </h3>
-                      <ul className="mt-3 space-y-2.5">
+                      </h4>
+                      <ul className="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2.5">
                         {service.includes.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-sm text-[var(--charcoal)] sm:text-base"
+                            className="flex items-start gap-2 text-sm text-[#17231D]"
                           >
-                            <Check
-                              className="mt-1 h-4 w-4 shrink-0 text-[var(--emerald-accessible)]"
+                            <span
                               aria-hidden="true"
-                            />
-                            <span>{item}</span>
+                              className="mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#0B2C1E] text-[#CEFF63]"
+                            >
+                              <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                            </span>
+                            <span className="leading-snug">{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <p className="mt-5 rounded-xl bg-[var(--mint)] px-4 py-3 text-xs leading-relaxed text-[var(--charcoal-muted)] sm:text-sm">
-                      <strong className="font-semibold text-[var(--charcoal)]">
+                    <p className="mt-5 rounded-2xl border border-black/6 bg-white/70 px-4 py-2.5 text-xs leading-relaxed text-[#3F5146] backdrop-blur-xs sm:text-sm">
+                      <strong className="font-semibold text-[#102119]">
                         Good fit for:{' '}
                       </strong>
                       {service.idealFor}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-2">
-                    <ButtonLink
+                  <div className="relative z-10 mt-6 flex items-center justify-between gap-3">
+                    <Link
                       href={`/contact?service=${encodeURIComponent(formOption)}`}
-                      variant="emerald"
-                      className="w-full sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2C1E] px-5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(11,44,30,0.45)] transition-all hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
                     >
-                      Start a Project
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </ButtonLink>
+                      <span>Start a Project</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               );
             })}
           </div>
         </Container>
-      </Section>
+      </section>
 
       <ProcessSection />
 
-      <Section band="ivory" bordered compact>
+      {/* Bottom Dark Forest-Green CTA Banner matching /work */}
+      <section className="bg-[#FAF8F2] py-14 sm:py-16">
         <Container>
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[var(--border-sage)] bg-[var(--mint)] p-7 sm:p-10 lg:flex-row lg:items-center">
-            <div className="flex items-center gap-5">
-              <LottiePlayer
-                src="/animations/our-help.json"
-                loop
-                className="hidden h-24 w-24 shrink-0 sm:block"
-                fallback={
-                  <Image
-                    src="/illustrations/filling-man.svg"
-                    alt=""
-                    width={96}
-                    height={96}
-                    className="h-24 w-24 object-contain"
-                  />
-                }
-              />
-              <div className="max-w-xl">
-                <h2 className="font-display text-2xl font-semibold text-[var(--charcoal)] sm:text-3xl">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#0B2C1E] px-7 py-9 text-white shadow-[0_24px_54px_-22px_rgba(11,44,30,0.45)] sm:px-10 sm:py-11">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 right-20 h-60 w-60 rounded-full bg-[#398126]/45"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#245F32]/50"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 right-4 h-44 w-44 rounded-full bg-[#68AC32]/40"
+            />
+
+            <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-lg">
+                <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-tight text-[#F7FAF4]">
                   Not sure which setup fits best?
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--charcoal-muted)] sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#C6DACB] sm:text-base">
                   Tell me what problem you want to solve and I&apos;ll suggest the
                   simplest reliable approach.
                 </p>
               </div>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" variant="emerald">
-                Start a Project
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink
-                href={getWhatsAppUrl()}
-                external
-                variant="outline-light"
-                className="bg-white"
-              >
-                <Image
-                  src="/icons/social/whatsapp.svg"
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
-                />
-                WhatsApp
-              </ButtonLink>
+
+              <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-7">
+                {/* Frameless Lottie floating over ambient radial glow */}
+                <div
+                  aria-hidden="true"
+                  className="relative hidden items-center justify-center sm:flex"
+                >
+                  <div className="pointer-events-none absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(236,248,228,0.88)_0%,rgba(206,255,99,0.22)_54%,transparent_76%)]" />
+                  <LottiePlayer
+                    src="/animations/our-help.json"
+                    loop
+                    className="relative z-10 h-28 w-28"
+                  />
+                </div>
+
+                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                  <Link
+                    href="/contact"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 text-sm font-semibold text-[#F7FAF4] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
+                  >
+                    <Image
+                      src="/icons/social/whatsapp.svg"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                    />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
-      </Section>
-    </>
+      </section>
+    </div>
   );
 }
