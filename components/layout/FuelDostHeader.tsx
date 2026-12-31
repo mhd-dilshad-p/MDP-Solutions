@@ -16,7 +16,7 @@ const SECTION_LINKS = [
 
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.fueldost.fuel_dost';
-const LIVE_SITE_URL = 'https://fueldostwebsite.vercel.app/';
+const LIVE_SITE_URL = 'https://www.fueldost.co.in/';
 
 export function FuelDostHeader() {
   const prefersReduced = useReducedMotion();
@@ -118,41 +118,37 @@ export function FuelDostHeader() {
       <header
         data-hidden={hidden ? 'true' : 'false'}
         data-scrolled={scrolled ? 'true' : 'false'}
-        className={`fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8 ${
-          prefersReduced ? '' : 'transition-all duration-300 ease-out'
-        } ${
-          hidden
+        className={`fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8 ${prefersReduced ? '' : 'transition-all duration-300 ease-out'
+          } ${hidden
             ? 'pointer-events-none -translate-y-[120%] opacity-0'
             : 'pointer-events-none translate-y-0 opacity-100'
-        }`}
+          }`}
       >
         <div
-          className={`pointer-events-auto mx-auto flex max-w-[1240px] items-center justify-between gap-2 rounded-full border px-2.5 py-2 backdrop-blur-md sm:gap-4 sm:px-3.5 sm:py-2 ${
-            prefersReduced ? '' : 'transition-colors duration-300'
-          } ${
-            scrolled
-              ? 'border-[#CEFF63]/30 bg-[#0B2C1E]/95 shadow-[0_18px_42px_-12px_rgba(0,0,0,0.58)]'
-              : 'border-white/15 bg-[#0F3323]/88 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.45)]'
-          }`}
+          className={`pointer-events-auto mx-auto flex max-w-[1240px] items-center justify-between gap-2 rounded-full border px-2.5 py-2 backdrop-blur-md sm:gap-4 sm:px-3.5 sm:py-2 ${prefersReduced ? '' : 'transition-colors duration-300'
+            } ${scrolled
+              ? 'border-[#C8DAC2] bg-[#FCFCF7]/95 shadow-[0_16px_38px_-14px_rgba(16,59,43,0.2)]'
+              : 'border-[#D5E3CE]/90 bg-[#FCFCF7]/88 shadow-[0_12px_30px_-14px_rgba(16,59,43,0.16)]'
+            }`}
         >
           {/* Left: Back to Work button + FuelDost context badge */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/work"
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 text-xs font-semibold text-[#EDF7F0] transition-colors hover:border-[#CEFF63]/55 hover:bg-white/14 hover:text-[#CEFF63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:px-3.5 sm:text-[13px]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-[#D4E2CE] bg-white px-3 text-xs font-semibold text-[#102119] transition-colors hover:border-[#4F8A18] hover:bg-[#F2F9EC] hover:text-[#0B2C1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:px-3.5 sm:text-[13px]"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Back to Work</span>
               <span className="sm:hidden">Work</span>
             </Link>
 
-            <span aria-hidden="true" className="hidden h-5 w-px bg-white/15 sm:block" />
+            <span aria-hidden="true" className="hidden h-5 w-px bg-[#DCE5DA] sm:block" />
 
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll to top of FuelDost case study"
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-1.5 text-left transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-1.5 text-left transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E]"
             >
               <Image
                 src="/projects/fueldost/logo.png"
@@ -161,7 +157,7 @@ export function FuelDostHeader() {
                 height={24}
                 className="h-6 w-6 shrink-0 object-contain"
               />
-              <span className="font-display text-sm font-bold tracking-tight text-[#CEFF63] sm:text-[15px]">
+              <span className="font-display text-sm font-bold tracking-tight text-[#0C2E20] sm:text-[15px]">
                 FuelDost
               </span>
             </button>
@@ -179,17 +175,16 @@ export function FuelDostHeader() {
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative inline-flex min-h-[38px] items-center rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] ${
-                    isActive
-                      ? 'text-[#CEFF63]'
-                      : 'text-[#C8DFCF] hover:text-[#F7FAF4]'
-                  }`}
+                  className={`relative inline-flex min-h-[38px] items-center rounded-full px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] ${isActive
+                      ? 'text-[#2E6B1E]'
+                      : 'text-[#3C5044] hover:text-[#0C2E20]'
+                    }`}
                 >
                   {item.label}
                   {isActive ? (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#CEFF63]"
+                      className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#4F8A18]"
                     />
                   ) : null}
                 </a>
@@ -197,11 +192,11 @@ export function FuelDostHeader() {
             })}
           </nav>
 
-          {/* Right: Lime CTA (Desktop) & Menu trigger (Mobile/Tablet) */}
+          {/* Right: Forest-Green CTA (Desktop) & Menu trigger (Mobile/Tablet) */}
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/contact"
-              className="hidden min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#CEFF63] px-5 text-[13px] font-semibold text-[#0B2C1E] shadow-[0_10px_24px_-8px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] sm:inline-flex"
+              className="hidden min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#0B2C1E] px-5 text-[13px] font-semibold text-white shadow-[0_10px_22px_-8px_rgba(11,44,30,0.42)] transition-all hover:-translate-y-0.5 hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:inline-flex"
             >
               <span>Start a project</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -214,7 +209,7 @@ export function FuelDostHeader() {
               aria-expanded={menuOpen}
               aria-controls="fueldost-mobile-menu"
               aria-label="Open FuelDost page menu"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#CEFF63] px-3.5 text-xs font-semibold text-[#0B2C1E] transition-colors hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63] lg:hidden"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0B2C1E] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] lg:hidden"
             >
               <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Menu</span>
