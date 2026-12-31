@@ -332,72 +332,113 @@ export default function ServicesPage() {
 
       <ProcessSection />
 
-      {/* Bottom Dark Forest-Green CTA Banner matching /work */}
+      {/* Bottom Light Warm-Ivory Wave CTA Banner matching reference */}
       <section className="bg-[#FAF8F2] py-14 sm:py-16">
         <Container>
-          <div className="relative overflow-hidden rounded-[28px] bg-[#0B2C1E] px-7 py-9 text-white shadow-[0_24px_54px_-22px_rgba(11,44,30,0.45)] sm:px-10 sm:py-11">
+          <div className="relative">
+            {/* Subtle outer lime wave crest peeking behind the upper-right edge */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 right-20 h-60 w-60 rounded-full bg-[#398126]/45"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#245F32]/50"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 right-4 h-44 w-44 rounded-full bg-[#68AC32]/40"
+              className="pointer-events-none absolute -top-4 right-8 z-0 h-20 w-44 rounded-full bg-[radial-gradient(circle,rgba(190,235,140,0.65)_0%,rgba(165,220,120,0.28)_55%,transparent_76%)] sm:right-12 sm:h-24 sm:w-56"
             />
 
-            <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-lg">
-                <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-tight text-[#F7FAF4]">
-                  Not sure which setup fits best?
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#C6DACB] sm:text-base">
-                  Tell me what problem you want to solve and I&apos;ll suggest the
-                  simplest reliable approach.
-                </p>
-              </div>
+            <div className="relative z-10 overflow-hidden rounded-[30px] border border-[#DCE9D6] bg-gradient-to-r from-[#FCFCF7] via-[#F7FBF2] to-[#EEF7E6] px-7 py-8 shadow-[0_22px_50px_-24px_rgba(16,59,43,0.2)] sm:px-10 sm:py-10">
+              {/* Integrated bottom-left organic green wave */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 90"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 left-0 h-16 w-48 sm:h-20 sm:w-60"
+              >
+                <path
+                  d="M0 16C42 28 74 52 128 66C174 78 214 82 260 90H0V16Z"
+                  fill="#6FC24A"
+                  fillOpacity="0.45"
+                />
+                <path
+                  d="M0 38C46 50 92 70 164 90H0V38Z"
+                  fill="#217E3B"
+                  fillOpacity="0.72"
+                />
+              </svg>
 
-              <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-7">
-                {/* Frameless Lottie floating over ambient radial glow */}
-                <div
-                  aria-hidden="true"
-                  className="relative hidden items-center justify-center sm:flex"
-                >
-                  <div className="pointer-events-none absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(236,248,228,0.88)_0%,rgba(206,255,99,0.22)_54%,transparent_76%)]" />
-                  <LottiePlayer
-                    src="/animations/our-help.json"
-                    loop
-                    className="relative z-10 h-28 w-28"
-                  />
+              {/* Integrated right-side layered organic green waves */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 420 180"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 right-0 h-full w-3/4 max-w-[460px] sm:w-[48%]"
+              >
+                <path
+                  d="M90 180C160 112 248 22 420 34V180H90Z"
+                  fill="#B7E58E"
+                  fillOpacity="0.45"
+                />
+                <path
+                  d="M36 180C132 138 228 84 420 96V180H36Z"
+                  fill="#7CCD51"
+                  fillOpacity="0.38"
+                />
+                <path
+                  d="M170 180C244 150 326 128 420 138V180H170Z"
+                  fill="#2C8C42"
+                  fillOpacity="0.65"
+                />
+              </svg>
+
+              <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-md lg:max-w-lg">
+                  <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-[#0C2E20]">
+                    Not sure which setup fits best?
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#46594E] sm:text-base">
+                    Tell me what problem you want to solve and I&apos;ll suggest the
+                    simplest reliable approach.
+                  </p>
                 </div>
 
-                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-6 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
+                <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-8">
+                  {/* Frameless Lottie floating over soft ambient radial dome */}
+                  <div
+                    aria-hidden="true"
+                    className="relative flex items-center justify-center self-center"
                   >
-                    <span>Start a Project</span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </Link>
-
-                  <a
-                    href={getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 text-sm font-semibold text-[#F7FAF4] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
-                  >
-                    <Image
-                      src="/icons/social/whatsapp.svg"
-                      alt=""
-                      width={18}
-                      height={18}
-                      className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                    <div className="pointer-events-none absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(232,248,218,0.95)_0%,rgba(205,240,175,0.42)_55%,transparent_76%)]" />
+                    <LottiePlayer
+                      src="/animations/our-help.json"
+                      loop
+                      className="relative z-10 h-32 w-36 sm:h-36 sm:w-44"
                     />
-                    <span>WhatsApp</span>
-                  </a>
+                  </div>
+
+                  {/* Right Corner Stacked CTAs: WhatsApp on top, Start a Project underneath */}
+                  <div className="flex w-full flex-col gap-2.5 sm:w-[196px] sm:shrink-0">
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#D4E2CE] bg-white/95 px-6 text-sm font-semibold text-[#102119] shadow-[0_8px_18px_-12px_rgba(16,59,43,0.18)] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#4F8A18] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E]"
+                    >
+                      <Image
+                        src="/icons/social/whatsapp.svg"
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="h-4 w-4 shrink-0 rounded-[4px] object-contain"
+                      />
+                      <span>WhatsApp</span>
+                    </a>
+
+                    <Link
+                      href="/contact"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#D8F96D] px-6 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_26px_-10px_rgba(116,184,38,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#E1FC87] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E]"
+                    >
+                      <span>Start a Project</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
