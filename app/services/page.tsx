@@ -342,7 +342,7 @@ export default function ServicesPage() {
               className="pointer-events-none absolute -top-4 right-8 z-0 h-20 w-44 rounded-full bg-[radial-gradient(circle,rgba(190,235,140,0.65)_0%,rgba(165,220,120,0.28)_55%,transparent_76%)] sm:right-12 sm:h-24 sm:w-56"
             />
 
-            <div className="relative z-10 overflow-hidden rounded-[30px] border border-[#DCE9D6] bg-gradient-to-r from-[#FCFCF7] via-[#F7FBF2] to-[#EEF7E6] px-7 py-8 shadow-[0_22px_50px_-24px_rgba(16,59,43,0.2)] sm:px-10 sm:py-10">
+            <div className="relative z-10 overflow-hidden rounded-[30px] border border-[#DCE9D6] bg-gradient-to-r from-[#FCFCF7] via-[#F7FBF2] to-[#EEF7E6] px-7 py-6 shadow-[0_22px_50px_-24px_rgba(16,59,43,0.2)] sm:px-10 sm:py-7">
               {/* Integrated bottom-left organic green wave */}
               <svg
                 aria-hidden="true"
@@ -400,16 +400,15 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-8">
-                  {/* Frameless Lottie floating over soft ambient radial dome */}
+                  {/* Enlarged frameless Lottie with zero background blur/shade */}
                   <div
                     aria-hidden="true"
                     className="relative flex items-center justify-center self-center"
                   >
-                    <div className="pointer-events-none absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(232,248,218,0.95)_0%,rgba(205,240,175,0.42)_55%,transparent_76%)]" />
                     <LottiePlayer
                       src="/animations/our-help.json"
                       loop
-                      className="relative z-10 h-32 w-36 sm:h-36 sm:w-44"
+                      className="h-44 w-52 sm:h-48 sm:w-56 lg:h-52 lg:w-60"
                     />
                   </div>
 

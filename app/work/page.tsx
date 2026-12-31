@@ -146,54 +146,92 @@ export default function WorkPage() {
         <WorkCatalog logoMap={logoMap} />
       </Suspense>
 
-      {/* Bottom Dark Forest-Green CTA Banner */}
+      {/* Bottom Light Warm-Ivory Wave CTA Banner matching /services */}
       <section className="bg-[#FAF8F2] pb-16 pt-12 sm:pb-20 sm:pt-14">
         <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#0B2C1E] px-7 py-9 text-white shadow-[0_24px_54px_-22px_rgba(11,44,30,0.45)] sm:px-10 sm:py-11">
-            {/* Layered green organic accents echoing reference */}
+          <div className="relative">
+            {/* Subtle outer lime wave crest peeking behind the upper-right edge */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 right-20 h-60 w-60 rounded-full bg-[#398126]/45"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#245F32]/50"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 right-4 h-44 w-44 rounded-full bg-[#68AC32]/40"
+              className="pointer-events-none absolute -top-4 right-8 z-0 h-20 w-44 rounded-full bg-[radial-gradient(circle,rgba(190,235,140,0.65)_0%,rgba(165,220,120,0.28)_55%,transparent_76%)] sm:right-12 sm:h-24 sm:w-56"
             />
 
-            <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-md">
-                <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.65rem)] font-bold leading-tight text-[#F7FAF4]">
-                  Have an idea?
-                </h2>
-                <p className="mt-2 text-sm text-[#C6DACB] sm:text-base">
-                  Let&apos;s turn your idea into a powerful application.
-                </p>
-              </div>
+            <div className="relative z-10 overflow-hidden rounded-[30px] border border-[#DCE9D6] bg-gradient-to-r from-[#FCFCF7] via-[#F7FBF2] to-[#EEF7E6] px-7 py-6 shadow-[0_22px_50px_-24px_rgba(16,59,43,0.2)] sm:px-10 sm:py-7">
+              {/* Integrated bottom-left organic green wave */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 90"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 left-0 h-16 w-48 sm:h-20 sm:w-60"
+              >
+                <path
+                  d="M0 16C42 28 74 52 128 66C174 78 214 82 260 90H0V16Z"
+                  fill="#6FC24A"
+                  fillOpacity="0.45"
+                />
+                <path
+                  d="M0 38C46 50 92 70 164 90H0V38Z"
+                  fill="#217E3B"
+                  fillOpacity="0.72"
+                />
+              </svg>
 
-              <div className="flex w-full flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:gap-8">
-                {/* Frameless alternating Lottie animation floating directly over a soft ambient glow */}
-                <div
-                  aria-hidden="true"
-                  className="relative flex items-center justify-center"
-                >
-                  <div className="pointer-events-none absolute inset-0 scale-110 rounded-full bg-[radial-gradient(circle,rgba(236,248,228,0.9)_0%,rgba(206,255,99,0.22)_54%,transparent_76%)]" />
-                  <LottiePlaylist
-                    sources={WORK_CTA_ANIMATIONS}
-                    className="relative z-10 h-32 w-40 sm:h-36 sm:w-44 lg:h-36 lg:w-48"
-                  />
+              {/* Integrated right-side layered organic green waves */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 420 180"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 right-0 h-full w-3/4 max-w-[460px] sm:w-[48%]"
+              >
+                <path
+                  d="M90 180C160 112 248 22 420 34V180H90Z"
+                  fill="#B7E58E"
+                  fillOpacity="0.45"
+                />
+                <path
+                  d="M36 180C132 138 228 84 420 96V180H36Z"
+                  fill="#7CCD51"
+                  fillOpacity="0.38"
+                />
+                <path
+                  d="M170 180C244 150 326 128 420 138V180H170Z"
+                  fill="#2C8C42"
+                  fillOpacity="0.65"
+                />
+              </svg>
+
+              <div className="relative z-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-md lg:max-w-lg">
+                  <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.65rem)] font-bold leading-tight text-[#0C2E20]">
+                    Have an idea?
+                  </h2>
+                  <p className="mt-2 text-sm text-[#46594E] sm:text-base">
+                    Let&apos;s turn your idea into a powerful application.
+                  </p>
                 </div>
 
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#CEFF63] px-7 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_28px_-10px_rgba(206,255,99,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#DCFF88] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CEFF63]"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
+                <div className="flex w-full flex-col items-center gap-5 sm:flex-row sm:justify-between lg:w-auto lg:gap-8">
+                  {/* Enlarged frameless alternating Lottie with zero background blur/shade */}
+                  <div
+                    aria-hidden="true"
+                    className="relative flex items-center justify-center"
+                  >
+                    <LottiePlaylist
+                      sources={WORK_CTA_ANIMATIONS}
+                      className="h-40 w-52 sm:h-44 sm:w-56 lg:h-48 lg:w-64"
+                    />
+                  </div>
+
+                  <Link
+                    href="/contact"
+                    className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#D8F96D] px-7 text-sm font-semibold text-[#0B2C1E] shadow-[0_12px_26px_-10px_rgba(116,184,38,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#E1FC87] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
