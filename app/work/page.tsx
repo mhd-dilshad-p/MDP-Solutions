@@ -150,12 +150,6 @@ export default function WorkPage() {
       <section className="bg-[#FAF8F2] pb-16 pt-12 sm:pb-20 sm:pt-14">
         <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="relative">
-            {/* Subtle outer lime wave crest peeking behind the upper-right edge */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-4 right-8 z-0 h-20 w-44 rounded-full bg-[radial-gradient(circle,rgba(190,235,140,0.65)_0%,rgba(165,220,120,0.28)_55%,transparent_76%)] sm:right-12 sm:h-24 sm:w-56"
-            />
-
             <div className="relative z-10 overflow-hidden rounded-[30px] border border-[#DCE9D6] bg-gradient-to-r from-[#FCFCF7] via-[#F7FBF2] to-[#EEF7E6] px-7 py-6 shadow-[0_22px_50px_-24px_rgba(16,59,43,0.2)] sm:px-10 sm:py-7">
               {/* Integrated bottom-left organic green wave */}
               <svg
