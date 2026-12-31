@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Layers, Server, Rocket } from 'lucide-react';
 import { LottiePlayer } from '@/components/motion/LottiePlayer';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { Container } from '@/components/ui/Section';
@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 const serviceVisualMap: Record<
   string,
   {
-    iconSrc: string;
     illustrationSrc: string;
     illustrationAlt: string;
     cardBg: string;
@@ -30,7 +29,6 @@ const serviceVisualMap: Record<
   }
 > = {
   'mobile-apps': {
-    iconSrc: '/icons/tech/flutter.png',
     illustrationSrc: '/illustrations/services/mobile-apps.png',
     illustrationAlt: 'Android and iOS smartphones on a soft green stand',
     cardBg: 'from-[#FFFFFF] via-[#F7FCF8] to-[#E3F4E6]',
@@ -43,7 +41,6 @@ const serviceVisualMap: Record<
     ],
   },
   'websites-web-apps': {
-    iconSrc: '/icons/tech/chrome.svg',
     illustrationSrc: '/illustrations/services/websites-web-apps.png',
     illustrationAlt: 'Modern laptop displaying a responsive green website layout',
     cardBg: 'from-[#FFFFFF] via-[#FFFCF7] to-[#FCEFD9]',
@@ -56,7 +53,6 @@ const serviceVisualMap: Record<
     ],
   },
   'admin-dashboards': {
-    iconSrc: '/icons/tech/figma.svg',
     illustrationSrc: '/illustrations/services/admin-dashboards.png',
     illustrationAlt: 'Forest-green analytics admin dashboard displaying metrics and charts',
     cardBg: 'from-[#FFFFFF] via-[#F9FCF7] to-[#E7F2E2]',
@@ -68,7 +64,6 @@ const serviceVisualMap: Record<
     ],
   },
   'backend-maintenance': {
-    iconSrc: '/icons/tech/database.png',
     illustrationSrc: '/illustrations/services/backend-maintenance.png',
     illustrationAlt: 'Firebase and Supabase 3D backend icons on a glowing green platform',
     cardBg: 'from-[#FFFFFF] via-[#F7FCF6] to-[#E3F4DC]',
@@ -182,7 +177,7 @@ export default function ServicesPage() {
         className="scroll-mt-24 bg-[#FAF8F2] pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24"
       >
         <Container>
-          <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-8 flex flex-col gap-4 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F6846]">
                 <span
@@ -196,16 +191,32 @@ export default function ServicesPage() {
                 <span className="text-[#4F8A18]">Your Product</span>
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-[#4C5E53]">
-              End-to-end delivery from UI screens and backend setup to live store
-              and web launch.
-            </p>
+
+            {/* Creative End-to-End Delivery Pipeline Strip */}
+            <div
+              aria-label="End-to-end delivery from UI screens and backend setup to live store and web launch"
+              className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#D4E3D1] bg-gradient-to-r from-white via-[#F4FAF0] to-[#EAF5E4] px-3.5 py-2.5 shadow-[0_10px_24px_-16px_rgba(16,59,43,0.16)] sm:gap-2.5 sm:px-4"
+            >
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8E5D4] bg-white px-3 py-1 text-xs font-semibold text-[#102119] shadow-2xs">
+                <Layers className="h-3.5 w-3.5 text-[#4F8A18]" aria-hidden="true" />
+                UI Screens
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#4F8A18]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8E5D4] bg-white px-3 py-1 text-xs font-semibold text-[#102119] shadow-2xs">
+                <Server className="h-3.5 w-3.5 text-[#4F8A18]" aria-hidden="true" />
+                Backend Setup
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#4F8A18]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B2C1E] px-3 py-1 text-xs font-semibold text-[#CEFF63] shadow-2xs">
+                <Rocket className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Store &amp; Web Launch
+              </span>
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:gap-7">
             {services.map((service) => {
               const visual = serviceVisualMap[service.id] ?? {
-                iconSrc: '/icons/tech/flutter.png',
                 illustrationSrc: '/illustrations/services/mobile-apps.png',
                 illustrationAlt: service.title,
                 cardBg: 'from-[#FFFFFF] via-[#F7FCF8] to-[#E3F4E6]',
@@ -225,29 +236,12 @@ export default function ServicesPage() {
                   {/* Ambient radial halo behind the 3D illustration */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -right-10 top-6 h-56 w-56 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 sm:h-64 sm:w-64 ${visual.blob}`}
+                    className={`pointer-events-none absolute -right-10 top-4 h-56 w-56 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 sm:h-64 sm:w-64 ${visual.blob}`}
                   />
 
                   <div className="relative z-10">
-                    {/* Top Row: Icon Tile + Step Number Pill */}
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white p-2 shadow-[0_8px_20px_-8px_rgba(16,59,43,0.18)]">
-                        <Image
-                          src={visual.iconSrc}
-                          alt=""
-                          width={32}
-                          height={32}
-                          className="h-full w-full object-contain"
-                        />
-                      </span>
-
-                      <span className="inline-flex items-center rounded-full bg-[#0B2C1E] px-3 py-1 font-display text-xs font-bold tracking-wide text-[#CEFF63] shadow-xs">
-                        {service.number}
-                      </span>
-                    </div>
-
                     {/* Main Split Row: Title/Summary Left + Frameless 3D Illustration Right */}
-                    <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-4">
+                    <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-4">
                       <div className="min-w-0 flex-1">
                         <h3 className="font-display text-2xl font-bold leading-tight text-[#102119] sm:text-[1.65rem]">
                           {service.title}
