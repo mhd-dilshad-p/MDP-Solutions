@@ -92,19 +92,19 @@ export function FuelDostCaseStudy({
     text: string;
     src: string | undefined;
   }> = [
-    ...FEATURED_SCREENS.map((s) => ({
-      key: s.key,
-      title: s.title,
-      text: s.text,
-      src: screenshotMap[s.key],
-    })),
-    ...EXTRA_APP_CAPABILITIES.map((c) => ({
-      key: c.key,
-      title: c.label,
-      text: c.description,
-      src: screenshotMap[c.key],
-    })),
-  ];
+      ...FEATURED_SCREENS.map((s) => ({
+        key: s.key,
+        title: s.title,
+        text: s.text,
+        src: screenshotMap[s.key],
+      })),
+      ...EXTRA_APP_CAPABILITIES.map((c) => ({
+        key: c.key,
+        title: c.label,
+        text: c.description,
+        src: screenshotMap[c.key],
+      })),
+    ];
 
   const previewCandidates = rawCandidates.filter(
     (item): item is { key: string; title: string; text: string; src: string } =>
@@ -137,68 +137,103 @@ export function FuelDostCaseStudy({
 
   return (
     <>
-      {/* Band 1: Light Warm-Ivory & Sage Editorial Hero (fills initial viewport cleanly behind FuelDostHeader) */}
+      {/* Band 1: Light Warm-Ivory Wave Case Study Hero (top bar unchanged) */}
       <section
         id="top"
         data-band="ivory"
-        className="relative flex min-h-svh items-center overflow-hidden bg-gradient-to-br from-[#FCFBF5] via-[#F4FAF0] to-[#E5F4DC] pb-16 pt-24 text-[#102119] sm:pb-20 sm:pt-28 lg:pb-16 lg:pt-24"
+        className="relative flex min-h-svh items-center overflow-hidden bg-gradient-to-br from-[#FCFBF6] via-[#F4FAF0] to-[#E4F4DC] pb-16 pt-28 text-[#0B2C1E] sm:pb-20 sm:pt-32 lg:pb-20 lg:pt-28"
       >
-        {/* Subtle organic light contour road paths & ambient sage lighting */}
+        {/* Layered Organic Wave Background System */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(195,236,158,0.52)_0%,rgba(220,244,200,0.22)_50%,transparent_76%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 bottom-12 h-[320px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,245,218,0.65)_0%,transparent_74%)]"
-        />
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 720"
-          fill="none"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <path
-            d="M-40 520C220 430 460 610 740 490C990 382 1190 190 1480 150"
-            stroke="#87C86B"
-            strokeWidth="2"
-            strokeDasharray="8 10"
-            strokeOpacity="0.45"
-          />
-          <path
-            d="M-60 580C260 500 520 650 860 540C1140 450 1300 300 1490 250"
-            stroke="#B4DF9B"
-            strokeWidth="1.5"
-            strokeOpacity="0.48"
-          />
-          <path
-            d="M780 -40C900 140 1120 120 1280 280C1360 360 1420 430 1490 470"
-            stroke="#9BD37C"
-            strokeWidth="1.5"
-            strokeOpacity="0.35"
-          />
-        </svg>
+          {/* Upper-right sweeping mint wave & fine contour curve */}
+          <svg
+            viewBox="0 0 1440 520"
+            fill="none"
+            preserveAspectRatio="none"
+            className="absolute inset-x-0 top-0 h-[62%] w-full"
+          >
+            <path
+              d="M680 0C790 120 960 220 1160 210C1290 204 1380 245 1440 310V0H680Z"
+              fill="#D2EEBC"
+              fillOpacity="0.46"
+            />
+            <path
+              d="M840 0C960 95 1110 155 1290 152C1360 151 1408 172 1440 205V0H840Z"
+              fill="#B2E48C"
+              fillOpacity="0.34"
+            />
+            <path
+              d="M520 0C680 165 890 278 1130 272C1270 268 1370 315 1440 390"
+              stroke="#4FA33B"
+              strokeOpacity="0.22"
+              strokeWidth="2"
+            />
+            <path
+              d="M610 0C760 142 960 244 1180 238C1305 234 1390 275 1440 342"
+              stroke="#7AD054"
+              strokeOpacity="0.26"
+              strokeWidth="1.5"
+            />
+          </svg>
 
-        {/* Smooth sweeping bottom wave into #FAF6EC Driving Journey band */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 110"
-          fill="none"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 h-14 w-full text-[#FAF6EC] sm:h-20"
-        >
-          <path
-            d="M0 64C280 8 540 102 880 50C1140 10 1310 38 1440 20V110H0V64Z"
-            fill="currentColor"
-          />
-        </svg>
+          {/* Mid-canvas flowing road-inspired wave ribbons */}
+          <svg
+            viewBox="0 0 1440 280"
+            fill="none"
+            preserveAspectRatio="none"
+            className="absolute left-0 top-[34%] h-[36%] w-full opacity-70"
+          >
+            <path
+              d="M-40 160C190 40 420 260 720 140C1020 20 1240 210 1480 95"
+              stroke="#8CD964"
+              strokeOpacity="0.28"
+              strokeWidth="18"
+              strokeLinecap="round"
+            />
+            <path
+              d="M-40 190C210 72 440 282 740 162C1040 42 1260 228 1480 122"
+              stroke="#2C8A46"
+              strokeOpacity="0.1"
+              strokeWidth="3"
+              strokeDasharray="10 10"
+            />
+          </svg>
+
+          {/* Bottom full-width layered green waves flowing into Band 2 (#FAF6EC) */}
+          <svg
+            viewBox="0 0 1440 190"
+            fill="none"
+            preserveAspectRatio="none"
+            className="absolute bottom-0 left-0 h-32 w-full sm:h-40 lg:h-44"
+          >
+            <path
+              d="M0 92C220 24 440 132 720 84C980 40 1200 112 1440 46V190H0V92Z"
+              fill="#BFE89C"
+              fillOpacity="0.48"
+            />
+            <path
+              d="M0 124C260 66 510 162 820 114C1080 74 1280 130 1440 82V190H0V124Z"
+              fill="#72C650"
+              fillOpacity="0.34"
+            />
+            <path
+              d="M0 146C310 110 560 176 920 142C1160 120 1320 156 1440 126V190H0V146Z"
+              fill="#FAF6EC"
+            />
+          </svg>
+
+          {/* Subtle ambient lime glow on the right behind the 3D illustration */}
+          <div className="absolute -right-12 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(202,240,148,0.48)_0%,rgba(148,224,116,0.18)_48%,transparent_72%)] sm:h-[540px] sm:w-[540px]" />
+        </div>
 
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Copy */}
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4E4CE] bg-white/90 px-3.5 py-1.5 shadow-[0_8px_20px_-12px_rgba(16,59,43,0.16)] backdrop-blur-xs">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C6DFC0] bg-white/90 px-3.5 py-1.5 shadow-[0_8px_20px_-12px_rgba(11,44,30,0.2)] backdrop-blur-xs">
                 {logoSrc ? (
                   <Image
                     src={logoSrc}
@@ -209,22 +244,22 @@ export function FuelDostCaseStudy({
                     className="h-6 w-6 shrink-0 object-contain"
                   />
                 ) : null}
-                <span className="font-display text-sm font-bold tracking-tight text-[#0C2E20]">
+                <span className="font-display text-sm font-bold tracking-tight text-[#0B2C1E]">
                   {project.name}
                 </span>
-                <span aria-hidden="true" className="h-3 w-px bg-[#D4E2CE]" />
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2F6846]">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#4F8A18]" />
+                <span aria-hidden="true" className="h-3 w-px bg-[#C7DBC4]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2F6D3F]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#44A82E]" />
                   Live App
                 </span>
               </div>
 
-              <h1 className="mt-5 font-display text-[clamp(2.15rem,3.45vw,3.15rem)] font-bold leading-[1.04] tracking-[-0.025em]">
-                <span className="block text-[#0C2E20]">Know your fuel cost</span>
-                <span className="block text-[#4F8A18]">before you drive.</span>
+              <h1 className="mt-5 font-display text-[clamp(2.1rem,3.35vw,3.05rem)] font-bold leading-[1.04] tracking-[-0.025em]">
+                <span className="block text-[#0B2C1E]">Know your fuel cost</span>
+                <span className="block text-[#3E8514]">before you drive.</span>
               </h1>
 
-              <p className="mt-4 max-w-[460px] text-base leading-relaxed text-[#42554A] sm:text-[17px]">
+              <p className="mt-4 max-w-[460px] text-base leading-relaxed text-[#3F5347] sm:text-[17px]">
                 Plan what you&apos;ll spend, log trips and fill-ups, and keep vehicle
                 renewals on your radar. All in one Android app.
               </p>
@@ -235,7 +270,7 @@ export function FuelDostCaseStudy({
                     href={project.links.playStore}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2C1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(11,44,30,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2C1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(11,44,30,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#154A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
                   >
                     Get it on Google Play
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[#CEFF63]" aria-hidden="true" />
@@ -247,7 +282,7 @@ export function FuelDostCaseStudy({
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C9D9C8] bg-white/90 px-6 py-3 text-sm font-semibold text-[#102119] shadow-[0_8px_20px_-14px_rgba(16,59,43,0.18)] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#4F8A18] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C5DBC2] bg-white/95 px-6 py-3 text-sm font-semibold text-[#0B2C1E] shadow-[0_8px_18px_-12px_rgba(11,44,30,0.18)] transition-all hover:-translate-y-0.5 hover:border-[#0B2C1E] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C1E] sm:w-auto"
                   >
                     Visit product site
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -255,29 +290,29 @@ export function FuelDostCaseStudy({
                 ) : null}
               </div>
 
-              {/* Clean factual highlight cards for instant scannability */}
-              <dl className="mt-8 grid max-w-md grid-cols-3 gap-2.5">
-                <div className="rounded-2xl border border-[#D7E5D2] bg-white/80 px-3 py-2.5 shadow-2xs backdrop-blur-xs">
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+              {/* Factual feature highlights strip */}
+              <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[#CDE0CA] pt-5">
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2F6846]">
                     Fuel Types
                   </dt>
-                  <dd className="mt-0.5 font-display text-xs font-bold text-[#0C2E20] sm:text-sm">
+                  <dd className="mt-1 font-display text-sm font-bold text-[#0B2C1E]">
                     Petrol · EV
                   </dd>
                 </div>
-                <div className="rounded-2xl border border-[#D7E5D2] bg-white/80 px-3 py-2.5 shadow-2xs backdrop-blur-xs">
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2F6846]">
                     Guest Mode
                   </dt>
-                  <dd className="mt-0.5 font-display text-xs font-bold text-[#0C2E20] sm:text-sm">
+                  <dd className="mt-1 font-display text-sm font-bold text-[#0B2C1E]">
                     Offline Ready
                   </dd>
                 </div>
-                <div className="rounded-2xl border border-[#D7E5D2] bg-white/80 px-3 py-2.5 shadow-2xs backdrop-blur-xs">
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#356949]">
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2F6846]">
                     Platform
                   </dt>
-                  <dd className="mt-0.5 font-display text-xs font-bold text-[#0C2E20] sm:text-sm">
+                  <dd className="mt-1 font-display text-sm font-bold text-[#0B2C1E]">
                     Android + Web
                   </dd>
                 </div>
@@ -286,14 +321,10 @@ export function FuelDostCaseStudy({
 
             {/* Right Main Frameless 3D Showcase Illustration */}
             <div className="relative flex justify-center lg:col-span-7 lg:justify-end">
-              {/* Soft organic sage arc halo behind the 3D illustration */}
+              {/* Soft organic circular studio ring framing the artwork */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(202,238,162,0.58)_0%,rgba(224,245,204,0.28)_55%,transparent_76%)] sm:h-[430px] sm:w-[430px] lg:h-[510px] lg:w-[510px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7EC15E]/28 sm:h-[400px] sm:w-[400px] lg:h-[470px] lg:w-[470px]"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#4FA33B]/20 bg-white/40 sm:h-[400px] sm:w-[400px] lg:h-[465px] lg:w-[465px]"
               />
 
               <div className="relative z-10 w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[590px]">
@@ -304,7 +335,7 @@ export function FuelDostCaseStudy({
                   height={1026}
                   priority
                   sizes="(max-width: 639px) 92vw, (max-width: 1023px) 500px, 590px"
-                  className="mx-auto block h-auto max-h-[430px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(16,59,43,0.16)] sm:max-h-[500px] lg:max-h-[560px]"
+                  className="mx-auto block h-auto max-h-[430px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(11,44,30,0.18)] sm:max-h-[500px] lg:max-h-[560px]"
                 />
               </div>
             </div>
